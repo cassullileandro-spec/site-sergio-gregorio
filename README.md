@@ -25,3 +25,12 @@ Copia a UI/UX do drmarcelopedrocardio.com.br: o CSS está em `src/styles/ref.css
 - **Bloco de urgência:** em vez do SAMU sozinho, mostra o CVV 188 e o SAMU 192.
 - **Agendamento:** pelo WhatsApp, em vez do widget do Doctoralia.
 - **Blog:** ainda não existe; fica para quando houver artigos de verdade.
+
+## Publicar no GitHub Pages
+
+Endereço: https://cassullileandro-spec.github.io/site-sergio-gregorio/ (publicado a partir da branch `gh-pages`).
+Para atualizar, rode `npm run build:pages` e envie a pasta `dist/` para a branch `gh-pages`:
+
+    cd dist && git init -q -b gh-pages && git add -A && git commit -qm deploy && git push -f https://github.com/cassullileandro-spec/site-sergio-gregorio.git gh-pages && rm -rf .git
+
+Quando houver domínio próprio, use `npm run build` (sem subpasta) e remova o `scripts/base-path.mjs`.

@@ -1,0 +1,217 @@
+---
+// Sobre: mesma estrutura e classes da página Sobre da referência (hero, números, trajetória, abordagens, filosofia, links de cuidado, FAQ, localização).
+// Removidos da referência: depoimentos/avaliações Doctoralia (CFP) e blog.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Btn from '../components/Btn.astro';
+import Faq from '../components/Faq.astro';
+import Localizacao from '../components/Localizacao.astro';
+import { pro, whatsapp, marquee, pilares, abordagens, formacao, faqGeral, servicos, areaPorSlug } from '../data/site';
+
+const ab = { 'data-astro-cid-5gtlsymu': '' };
+const st = { 'data-astro-cid-xvvo3qve': '' };
+const tr = { 'data-astro-cid-ttsdanih': '' };
+const ex = { 'data-astro-cid-7rrl4jym': '' };
+const ph = { 'data-astro-cid-hr2hunob': '' };
+const ca = { 'data-astro-cid-jhzwbbuy': '' };
+
+const iconesMarquee = ['users-round', 'cloud-sun', 'heart-handshake', 'brain', 'ear', 'laptop'];
+const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
+const imgPilares = ['area-autoconhecimento', 'servico-neuropsicologia', 'area-desenvolvimento-emocional', 'area-relacionamentos'];
+const itensMarquee = [...marquee, ...marquee];
+const numeros = [
+  { valor: '10+', rotulo: 'anos em desenvolvimento humano' },
+  { valor: '3', rotulo: 'abordagens terapêuticas' },
+  { valor: '4', rotulo: 'formações acadêmicas' },
+];
+const imgAbordagens = [
+  { src: '/img/cerebro.webp', w: 800, h: 800, alt: 'Ilustração de um cérebro, imagem ilustrativa' },
+  { src: '/img/passos/passo-3.webp', w: 640, h: 640, alt: 'Caderno de anotações e xícara de chá, imagem ilustrativa' },
+  { src: '/img/passos/passo-2.webp', w: 640, h: 640, alt: 'Duas poltronas e uma xícara de chá, imagem ilustrativa' },
+];
+const paraQuem = servicos.filter((s) => s.slug !== 'neuropsicologia');
+const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSlug);
+---
+<Base
+  title="Sobre Sérgio da Silva Gregório | Psicólogo em Fortaleza"
+  description="Conheça a trajetória de Sérgio da Silva Gregório, psicólogo clínico e neuropsicólogo (CRP 11/15165), com formação em Neuropsicologia, Filosofia e Ciências da Religião."
+  mainCid="hr2hunob"
+>
+  <section class="about-section section-padding on-dark about-is-hero" id="sobre" aria-labelledby="about-title" {...ab}>
+    <div class="about-bg-wrap" aria-hidden="true" {...ab}>
+      <picture class="about-picture" {...ab}>
+        <img src="/img/hero.webp" alt="" width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async" class="about-bg-media" {...ab} />
+      </picture>
+    </div>
+    <div class="site-container about-inner" {...ab}>
+      <div class="about-grid" {...ab}>
+        <div class="about-visual-spacer" aria-hidden="true" {...ab}></div>
+        <div class="about-content" {...ab}>
+          <nav class="about-breadcrumb" aria-label="Você está em" {...ab}>
+            <a href="/" {...ab}>Início</a><span {...ab}>/</span><span aria-current="page" {...ab}>Sobre</span>
+          </nav>
+          <p class="hero-credentials" {...ab}>{pro.nome} · PSICÓLOGO · {pro.crp} · Neuropsicologia</p>
+          <h1 id="about-title" class="about-title" {...ab}>{pro.nomeCurto}</h1>
+          <h2 class="about-subtitle" {...ab}>Psicólogo em Fortaleza, com um olhar integrado sobre o ser humano</h2>
+          <p class="about-intro" {...ab}>Psicólogo clínico e neuropsicólogo, com uma trajetória dedicada à compreensão do comportamento humano, da saúde mental e do desenvolvimento humano. {pro.frase}</p>
+          <div class="hero-schedule" {...ab}>
+            <Btn href={whatsapp()} icon="calendar-days">Agendar sessão</Btn>
+          </div>
+          <div class="highlights-grid" {...ab}>
+            {pilares.map((p, i) => (
+              <article class="highlight-card" {...ab}>
+                <Icon name={iconesPilares[i]} size={24} cid="5gtlsymu" />
+                <div {...ab}><h3 class="highlight-title" {...ab}>{p.titulo}</h3><p {...ab}>{p.texto}</p></div>
+              </article>
+            ))}
+          </div>
+          <div class="about-footer" {...ab}>
+            <Btn href="/consulta/" variant="secondary" cid="5gtlsymu">Conhecer o atendimento</Btn>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section stats-compact" aria-label="Formação e experiência" {...st}>
+    <div class="marquee-strip" aria-label="Sobre o atendimento" {...st}>
+      <div class="marquee-track" {...st}>
+        {itensMarquee.map((t, i) => (
+          <div class="marquee-item" aria-hidden={i >= marquee.length ? 'true' : undefined} {...st}>
+            <span class="marquee-icon" aria-hidden="true" {...st}><Icon name={iconesMarquee[i % marquee.length]} cid="xvvo3qve" /></span>
+            <span {...st}>{t}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="site-container" {...st}>
+      <dl class="stats-grid" {...st}>
+        {numeros.map((n) => (
+          <div class="stat-item" {...st}><dt class="stat-label" {...st}>{n.rotulo}</dt><dd class="stat-value" data-stat-value={n.valor} {...st}>{n.valor}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="trajectory section-padding" id="trajetoria" aria-labelledby="trajectory-title" {...tr}>
+    <div class="site-container trajectory-layout" {...tr}>
+      <div class="trajectory-heading" {...tr}>
+        <h2 id="trajectory-title" {...tr}>Uma trajetória<br {...tr} /> dedicada à<br {...tr} /> <span {...tr}>compreensão do ser humano.</span></h2>
+        <p {...tr}>Psicologia, Neuropsicologia e Ciências Humanas: mais de dez anos no campo do desenvolvimento humano.</p>
+        <a href="#abordagens" {...tr}>Conheça as abordagens <span aria-hidden="true" {...tr}>↓</span></a>
+      </div>
+      <ol class="trajectory-list" {...tr}>
+        {formacao.map((f, i) => (
+          <li {...tr}>
+            {/* Anos ainda não informados: numeração no lugar do ano. */}
+            <div class="trajectory-year" {...tr}>{f.ano || String(i + 1).padStart(2, '0')}</div>
+            <div class="trajectory-detail" {...tr}><h3 {...tr}>{f.titulo}</h3><p {...tr}>{f.local}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="hospital-experience section-padding on-dark" id="abordagens" aria-labelledby="experience-title" data-hospital-experience {...ex}>
+    <div class="site-container" {...ex}>
+      <div class="experience-heading" {...ex}>
+        <h2 id="experience-title" {...ex}>Três abordagens.<br {...ex} /><span {...ex}>Escolhidas para cada pessoa.</span></h2>
+        <p {...ex}>A abordagem é definida conforme a demanda, a história e as características de quem chega.</p>
+      </div>
+      <div class="experience-layout" {...ex}>
+        <div class="experience-visual" aria-hidden="true" {...ex}>
+          {imgAbordagens.map((m, i) => (
+            <div class:list={['experience-image', { 'is-active': i === 0 }]} data-experience-image={i} {...ex}>
+              <img src={m.src} alt="" width={m.w} height={m.h} loading="lazy" decoding="async" {...ex} />
+            </div>
+          ))}
+        </div>
+        <div class="experience-accordion" {...ex}>
+          {abordagens.map((a, i) => (
+            <details class="experience-item" name="abordagens" open={i === 0} data-experience-item {...ex}>
+              <summary {...ex}><h3 {...ex}>{a.nome}</h3></summary>
+              <div class="experience-description" {...ex}>
+                <p class="experience-location" {...ex}>{a.sigla ? `${a.sigla} · ` : ''}Psicoterapia</p>
+                <p {...ex}>{a.resumo}</p>
+                <div class="experience-mobile-image" {...ex}>
+                  <img src={imgAbordagens[i].src} alt={imgAbordagens[i].alt} width={imgAbordagens[i].w} height={imgAbordagens[i].h} loading="lazy" decoding="async" {...ex} />
+                </div>
+              </div>
+            </details>
+          ))}
+          <p class="experience-takeaway" {...ex}>A formação em Neuropsicologia, Filosofia e Ciências da Religião amplia o olhar clínico em cada uma delas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="philosophy-section section-padding" id="filosofia" aria-labelledby="philosophy-title" {...ph}>
+    <div class="site-container" {...ph}>
+      <div class="section-intro" {...ph}>
+        <h2 id="philosophy-title" {...ph}>Escuta, critério e respeito à singularidade.</h2>
+        <p class="section-lead" {...ph}>O cuidado psicológico vai além de identificar sintomas. Ele considera a história, as relações e os contextos de cada pessoa.</p>
+      </div>
+      <div class="principles-grid" {...ph}>
+        {pilares.map((p, i) => (
+          <article class="principle-card" {...ph}>
+            <img src={`/img/icones/${imgPilares[i]}.webp`} alt="" width="64" height="64" loading="lazy" decoding="async" class="principle-icon" {...ph} />
+            <h3 {...ph}>{p.titulo}</h3>
+            <p {...ph}>{p.texto}</p>
+          </article>
+        ))}
+      </div>
+      <div class="commitments-wrap" {...ph}>
+        <div class="commitments-header" {...ph}>
+          <h3 {...ph}>Para quem é o acompanhamento?</h3>
+          <p {...ph}>O atendimento considera a fase de vida, a história e o formato que faz sentido para você:</p>
+        </div>
+        <div class="commitments-grid" {...ph}>
+          {paraQuem.map((s) => (
+            <div class="commitment-item" {...ph}>
+              <span class="commitment-check" aria-hidden="true" {...ph}><Icon name="circle-check" cid="hr2hunob" /></span>
+              <div {...ph}><h4 {...ph}><a href={`/servicos/${s.slug}/`} {...ph}>{s.nome}</a></h4><p {...ph}>{s.curto}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-care section-padding" aria-labelledby="care-links-title" {...ca}>
+    <div class="site-container" {...ca}>
+      <div class="care-layout" {...ca}>
+        <div class="care-heading" {...ca}>
+          <h2 id="care-links-title" {...ca}>Sua história.<br {...ca} /><span {...ca}>Seu cuidado.</span></h2>
+          <p {...ca}>O acompanhamento começa pela compreensão do que faz sentido para você.</p>
+          <a class="all-areas" href="/areas-de-atuacao/" {...ca}>Todas as áreas de atuação <Icon name="arrow-up-right" cid="jhzwbbuy" /></a>
+        </div>
+        <div class="care-list" {...ca}>
+          {cuidados.map((a) => (
+            <a href={`/areas-de-atuacao/${a.slug}/`} {...ca}><div {...ca}><h3 {...ca}>{a.nome}</h3><p {...ca}>{a.curto}</p></div><Icon name="arrow-up-right" cid="jhzwbbuy" /></a>
+          ))}
+        </div>
+      </div>
+      <div class="care-services" {...ca}>
+        <p {...ca}>Atendimentos</p>
+        <nav aria-label="Serviços de psicologia" {...ca}>
+          {servicos.slice(0, 4).map((s) => <a href={`/servicos/${s.slug}/`} {...ca}>{s.nome}</a>)}
+          <a class="all-services" href="/areas-de-atuacao/#servicos" {...ca}>Ver todos <Icon name="arrow-up-right" cid="jhzwbbuy" /></a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <Faq itens={faqGeral.slice(0, 6)} nome="sobre-faq" />
+  <Localizacao />
+</Base>
+
+<script>
+  // Troca a imagem ao abrir cada abordagem (equivalente ao script HospitalExperience da referência).
+  document.querySelectorAll<HTMLElement>('[data-hospital-experience]').forEach((sec) => {
+    const itens = Array.from(sec.querySelectorAll<HTMLDetailsElement>('[data-experience-item]'));
+    const imgs = sec.querySelectorAll('[data-experience-image]');
+    itens.forEach((d, i) => d.addEventListener('toggle', () => {
+      if (d.open) imgs.forEach((m, j) => m.classList.toggle('is-active', i === j));
+    }));
+  });
+</script>

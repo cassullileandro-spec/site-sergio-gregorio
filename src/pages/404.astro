@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Btn from '../components/Btn.astro';
+---
+<Base title="Página não encontrada | Sérgio Gregório" description="Página não encontrada.">
+  <section class="section-padding texto-simples centro">
+    <div class="site-container">
+      <h1>Página não encontrada</h1>
+      <p>O endereço pode ter mudado.</p>
+      <Btn href="/" icon="house">Voltar ao início</Btn>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .texto-simples { padding-top: 160px; }
+  .texto-simples .site-container { max-width: 800px; }
+  .texto-simples h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -.04em; margin-bottom: 24px; }
+  .texto-simples p { line-height: 1.6; margin-bottom: 12px; }
+  .texto-simples.centro { text-align: center; }
+  .texto-simples.centro .button { margin-top: 24px; }
+</style>

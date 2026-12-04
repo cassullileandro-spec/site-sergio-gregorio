@@ -1,0 +1,8 @@
+---
+// Botão da referência: .button + camadas btn-fill / btn-label / btn-icon.
+import Icon from './Icon.astro';
+interface Props { href: string; variant?: 'primary' | 'outline' | 'secondary'; icon?: string; cid?: string; externo?: boolean; class?: string }
+const { href, variant = 'primary', icon = 'arrow-right', cid, externo = href.startsWith('http'), class: extra = '' } = Astro.props;
+const c = cid ? { [`data-astro-cid-${cid}`]: '' } : {};
+---
+<a class={`button button-${variant} ${extra}`.trim()} href={href} {...(externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...c}><span class="btn-fill" aria-hidden="true" {...c}></span><span class="btn-label" {...c}><slot /></span><span class="btn-icon" aria-hidden="true" {...c}><Icon name={icon} cid={cid} /></span></a>

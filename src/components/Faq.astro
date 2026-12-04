@@ -1,0 +1,41 @@
+---
+// FAQ da referência: lista de <details> + cartão lateral de contato.
+import Icon from './Icon.astro';
+import Btn from './Btn.astro';
+import { whatsapp, faqGeral, type Faq } from '../data/site';
+interface Props { itens?: Faq[]; titulo?: string; nome?: string }
+const { itens = faqGeral, titulo = 'Perguntas frequentes', nome = 'faq' } = Astro.props;
+const c = { 'data-astro-cid-gfo3rpqg': '' };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: itens.map((i) => ({ '@type': 'Question', name: i.p, acceptedAnswer: { '@type': 'Answer', text: i.r } })),
+};
+---
+<section class="faq-section section-padding" id="faq" aria-labelledby="faq-title" {...c}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <div class="site-container" {...c}>
+    <div class="faq-heading" {...c}>
+      <h2 id="faq-title" {...c}>{titulo}</h2>
+      <p class="faq-intro" {...c}>Informações para você chegar ao primeiro atendimento com mais tranquilidade.</p>
+    </div>
+    <div class="faq-grid" {...c}>
+      <div class="faq-sidebar" {...c}>
+        <aside class="contact-card" {...c}>
+          <img src="/img/passos/passo-2.webp" alt="" width="640" height="640" loading="lazy" decoding="async" class="contact-photo" {...c} />
+          <h3 {...c}>Ainda tem dúvidas?</h3>
+          <p {...c}>Chame no WhatsApp para conversar sobre o atendimento e os horários disponíveis.</p>
+          <Btn href={whatsapp()} icon="message-circle">Falar pelo WhatsApp</Btn>
+        </aside>
+      </div>
+      <div class="faq-list" {...c}>
+        {itens.map((i, n) => (
+          <details name={nome} open={n === 0} {...c}>
+            <summary {...c}><span {...c}>{i.p}</span><span class="faq-toggle" aria-hidden="true" {...c}><Icon name="plus" cid="gfo3rpqg" /><Icon name="minus" cid="gfo3rpqg" /></span></summary>
+            <div class="faq-answer" {...c}><p {...c}>{i.r}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

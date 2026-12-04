@@ -1,0 +1,26 @@
+---
+// Localização da referência (mapa carregado só ao chegar perto, via data-map-src).
+import Icon from './Icon.astro';
+import Btn from './Btn.astro';
+import { pro, whatsapp } from '../data/site';
+const c = { 'data-astro-cid-hl7kou4x': '' };
+const mapa = 'https://www.google.com/maps?q=Av.%20Santos%20Dumont%2C%201267%2C%20Aldeota%2C%20Fortaleza%20-%20CE&output=embed&hl=pt-BR';
+---
+<section class="location-section section-padding on-dark" id="localizacao" aria-labelledby="location-title" data-booking-contrast {...c}>
+  <div class="site-container" {...c}>
+    <div class="location-heading" {...c}>
+      <h2 id="location-title" {...c}>Seu psicólogo<br {...c} />na <span {...c}>Aldeota</span></h2>
+      <address class="location-address" {...c}>
+        <Icon name="map-pin" cid="hl7kou4x" />
+        <div {...c}><strong {...c}>Consultório</strong><p {...c}>Av. Santos Dumont, 1267</p><p {...c}>Aldeota · Fortaleza/CE · também online</p></div>
+      </address>
+    </div>
+    <div class="location-map" {...c}>
+      <iframe title="Localização do consultório do Sérgio Gregório na Aldeota, em Fortaleza" data-map-src={mapa} hidden width="1200" height="480" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen {...c}></iframe>
+    </div>
+    <div class="location-bottom" {...c}>
+      <Btn href={pro.mapsUrl} variant="outline" icon="navigation" cid="hl7kou4x" class="location-route">Como chegar</Btn>
+      <Btn href={whatsapp()} icon="calendar-days">Agendar sessão</Btn>
+    </div>
+  </div>
+</section>

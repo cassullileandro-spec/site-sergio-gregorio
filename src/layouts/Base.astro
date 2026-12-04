@@ -1,0 +1,171 @@
+---
+// Layout copiado da referência (header com menus, rodapé, botão flutuante), com a paleta e os dados do Sérgio.
+import '../styles/ref.css';
+import { pro, whatsapp, areas, servicos } from '../data/site';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import { instagram, whatsappLogo } from '../components/marcas';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: object[];
+  overlay?: boolean; // header transparente sobre hero escuro (só na home)
+  mainClass?: string;
+  mainCid?: string;
+}
+const { title, description, schema = [], overlay = false, mainClass, mainCid } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const atual = Astro.url.pathname;
+const h = { 'data-astro-cid-isef26zo': '' };
+const f = { 'data-astro-cid-oenwriqq': '' };
+const mainAttrs = mainCid ? { [`data-astro-cid-${mainCid}`]: '' } : {};
+
+const negocio = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: `${pro.nome} · Psicólogo em ${pro.cidade}`,
+  url: pro.site,
+  telephone: '+55 85 99814-6550',
+  email: pro.email,
+  address: { '@type': 'PostalAddress', streetAddress: 'Av. Santos Dumont, 1267', addressLocality: 'Fortaleza', addressRegion: 'CE', addressCountry: 'BR' },
+  areaServed: 'Fortaleza',
+  sameAs: [pro.instagram],
+  founder: { '@type': 'Person', name: pro.nome, jobTitle: 'Psicólogo Clínico e Neuropsicólogo', identifier: pro.crp },
+};
+
+const links = [
+  { href: '/', rotulo: 'Início', icone: 'house' },
+  { href: '/sobre/', rotulo: 'Sobre', icone: 'user-round' },
+  { drop: 'areas', rotulo: 'Áreas de atuação', icone: 'brain' },
+  { drop: 'servicos', rotulo: 'Serviços', icone: 'heart-handshake' },
+  { href: '/consulta/', rotulo: 'Consulta', icone: 'messages-square' },
+  { href: '/contato/', rotulo: 'Contato', icone: 'mail' },
+];
+const drops = {
+  areas: { itens: areas.map((a) => ({ href: `/areas-de-atuacao/${a.slug}/`, nome: a.nome, texto: a.curto, img: `/img/icones/area-${a.slug}.webp` })), todos: { href: '/areas-de-atuacao/', rotulo: 'Ver todas as áreas de atuação' } },
+  servicos: { itens: servicos.map((s) => ({ href: `/servicos/${s.slug}/`, nome: s.nome, texto: s.curto, img: `/img/icones/servico-${s.slug}.webp` })), todos: { href: '/areas-de-atuacao/#servicos', rotulo: 'Ver todos os serviços' } },
+};
+const cta = whatsapp();
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="theme-color" content="#004E64" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify([negocio, ...schema])} />
+  </head>
+  <body>
+    <header class={`site-header${overlay ? ' header-overlay' : ''}`} data-site-header {...h}>
+      <div class="header-shell" {...h}>
+        <div class="header-brand" {...h}>
+          <a class="header-logo" href="/" aria-label="Sérgio Gregório, ir ao início" {...h}>
+            <span class="logo-color" aria-hidden="true" {...h}><Logo tom="cor" /></span>
+            <span class="logo-light" aria-hidden="true" {...h}><Logo tom="claro" /></span>
+          </a>
+        </div>
+        <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal" data-header-nav {...h}>
+          <ul {...h}>
+            {links.map((l) => l.drop ? (
+              <li class="areas-nav" data-dropdown-nav {...h}>
+                <button class="nav-item areas-toggle" type="button" aria-expanded="false" aria-controls={`${l.drop}-dropdown`} data-dropdown-toggle {...h}>
+                  <span class="nav-item-icon" aria-hidden="true" {...h}><Icon name={l.icone} size={18} cid="isef26zo" /></span>
+                  <span class="nav-item-label" {...h}>{l.rotulo}<span class="nav-item-underline" aria-hidden="true" {...h}></span></span>
+                  <Icon name="chevron-down" size={16} cid="isef26zo" />
+                  <span class="nav-item-pill" aria-hidden="true" {...h}></span>
+                </button>
+                <div class={`areas-dropdown${l.drop === 'servicos' ? ' services-dropdown' : ''}`} id={`${l.drop}-dropdown`} data-dropdown-panel hidden {...h}>
+                  <div class="areas-dropdown-grid" {...h}>
+                    {drops[l.drop as 'areas' | 'servicos'].itens.map((i) => (
+                      <a class="areas-dropdown-link" href={i.href} data-nav-link {...h}>
+                        <img src={i.img} alt="" loading="lazy" decoding="async" width="48" height="48" {...h} />
+                        <div class="areas-dropdown-copy" {...h}><strong {...h}>{i.nome}</strong><span class="areas-dropdown-description" {...h}>{i.texto}</span></div>
+                      </a>
+                    ))}
+                  </div>
+                  <a class="areas-all-link" href={drops[l.drop as 'areas' | 'servicos'].todos.href} data-nav-link {...h}>{drops[l.drop as 'areas' | 'servicos'].todos.rotulo} <Icon name="arrow-right" size={16} cid="isef26zo" /></a>
+                </div>
+              </li>
+            ) : (
+              <li {...h}>
+                <a href={l.href} data-nav-link class="nav-item" aria-current={atual === l.href ? 'page' : undefined} {...h}>
+                  <span class="nav-item-icon" aria-hidden="true" {...h}><Icon name={l.icone} size={18} cid="isef26zo" /></span>
+                  <span class="nav-item-label" {...h}>{l.rotulo}<span class="nav-item-underline" aria-hidden="true" {...h}></span></span>
+                  <span class="nav-item-pill" aria-hidden="true" {...h}></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="mobile-schedule" {...h}>
+            <a href={cta} target="_blank" rel="noopener noreferrer" class="cta-nucleo" {...h}><span class="cta-nucleo-bg" aria-hidden="true" {...h}></span><span class="cta-nucleo-label" {...h}>Agendar sessão</span><span class="cta-nucleo-icon" aria-hidden="true" {...h}><Icon name="calendar-days" cid="isef26zo" /></span></a>
+          </div>
+        </nav>
+        <div class="desktop-schedule" {...h}>
+          <a href={cta} target="_blank" rel="noopener noreferrer" class="cta-nucleo" {...h}><span class="cta-nucleo-bg" aria-hidden="true" {...h}></span><span class="cta-nucleo-label" {...h}>Agendar sessão</span><span class="cta-nucleo-icon" aria-hidden="true" {...h}><Icon name="calendar-days" cid="isef26zo" /></span></a>
+        </div>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Abrir menu" data-menu-toggle {...h}>
+          <span class="menu-icon" {...h}><Icon name="menu" size={24} cid="isef26zo" /></span>
+          <span class="close-icon" {...h}><Icon name="x" size={24} cid="isef26zo" /></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="conteudo" class={mainClass} {...mainAttrs}>
+      <slot />
+    </main>
+
+    <footer class="site-footer" id="contato" {...f}>
+      <div class="site-container footer-main" {...f}>
+        <div class="footer-grid" {...f}>
+          <div class="footer-brand" {...f}>
+            <a href="/" aria-label="Sérgio Gregório, voltar ao início" {...f}><Logo tom="claro" /></a>
+            <p {...f}>{pro.frase}</p>
+            <small {...f}>{pro.titulo} · {pro.crp}</small>
+            <nav class="footer-profiles" aria-label="Perfis do Sérgio Gregório" {...f}>
+              <a href={pro.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${pro.instagramUser}`} {...f}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" {...f}><path d={instagram} /></svg>Instagram</a>
+              <a href={cta} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${pro.whatsappExibicao}`} {...f}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" {...f}><path d={whatsappLogo} /></svg>WhatsApp</a>
+              <a href={pro.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label="Localização no Google Maps" {...f}><Icon name="map-pin" size={18} cid="oenwriqq" />Google</a>
+            </nav>
+            <small class="footer-copyright" {...f}>© {new Date().getFullYear()} {pro.nome}. Todos os direitos reservados.</small>
+          </div>
+          <nav class="footer-column" aria-label="Navegação do rodapé" {...f}>
+            <h2 {...f}>Navegação</h2>
+            <ul {...f}>
+              {[['/', 'Início'], ['/sobre/', 'Sobre'], ['/areas-de-atuacao/', 'Áreas de atuação'], ['/areas-de-atuacao/#servicos', 'Serviços'], ['/consulta/', 'Consulta'], ['/contato/', 'Contato'], ['/consulta/#faq', 'Perguntas frequentes']].map(([href, r]) => <li {...f}><a href={href} {...f}>{r}</a></li>)}
+            </ul>
+          </nav>
+          <div class="footer-column" {...f}>
+            <h2 {...f}>Onde atendo</h2>
+            <a class="footer-contact-item" href={pro.mapsUrl} target="_blank" rel="noopener noreferrer" {...f}><Icon name="map-pin" cid="oenwriqq" /><span {...f}><strong {...f}>Consultório na Aldeota</strong>Av. Santos Dumont, 1267<br {...f} />Aldeota • Fortaleza/CE</span></a>
+            <h2 class="footer-sub-heading" {...f}>Agendamento</h2>
+            <a class="footer-contact-item" href={cta} target="_blank" rel="noopener noreferrer" {...f}><Icon name="calendar-days" cid="oenwriqq" /><span {...f}><strong {...f}>WhatsApp</strong>{pro.whatsappExibicao}</span></a>
+            <a class="footer-contact-item" href={`mailto:${pro.email}`} {...f}><Icon name="mail" cid="oenwriqq" /><span class="footer-email" {...f}>{pro.email}</span></a>
+          </div>
+        </div>
+        <div class="footer-legal" {...f}>
+          <span {...f}>Responsável técnico: {pro.nome}, Psicólogo · {pro.crp}. Em situação de crise, ligue para o CVV 188 ou o SAMU 192.</span>
+          <a class="footer-legal-link" href="/privacidade/" {...f}>Política de privacidade</a>
+          <div class="footer-development" {...f}><span {...f}>Site desenvolvido pela LeanX</span></div>
+        </div>
+      </div>
+      <div class="site-container footer-watermark" aria-hidden="true" {...f}>
+        <svg viewBox="0 0 1000 130" {...f}><text x="500" y="108" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="128" letter-spacing="-4" fill="currentColor">Sérgio Gregório</text></svg>
+      </div>
+    </footer>
+
+    <a class="floating-booking" href={cta} target="_blank" rel="noopener noreferrer" aria-label="Agendar sessão pelo WhatsApp" data-astro-cid-3lajmgsi><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d={whatsappLogo} /></svg></a>
+
+    <script src="../scripts/site.js"></script>
+  </body>
+</html>

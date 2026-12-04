@@ -1,0 +1,177 @@
+---
+// Home: mesma estrutura e classes da referência (hero, faixa, áreas, sobre, números, etapas, FAQ, localização).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Btn from '../components/Btn.astro';
+import Faq from '../components/Faq.astro';
+import Localizacao from '../components/Localizacao.astro';
+import { pro, whatsapp, marquee, areas, pilares, processo } from '../data/site';
+
+const hero = { 'data-astro-cid-yodha2z4': '' };
+const st = { 'data-astro-cid-xvvo3qve': '' };
+const ar = { 'data-astro-cid-h5slglmj': '' };
+const card = { 'data-astro-cid-s6kczcl3': '' };
+const ab = { 'data-astro-cid-5gtlsymu': '' };
+const hx = { 'data-astro-cid-h2gzczkc': '' };
+const ap = { 'data-astro-cid-boxoifss': '' };
+
+// Onda calma (no lugar do eletro da referência): amplitude que cresce e diminui, como uma respiração.
+const onda = Array.from({ length: 24 }, (_, i) => {
+  const amp = 14 + 30 * Math.sin((i / 23) * Math.PI);
+  return `Q${i * 50 + 25} ${100 + (i % 2 ? amp : -amp)} ${(i + 1) * 50} 100`;
+}).join(' ');
+
+const iconesMarquee = ['users-round', 'cloud-sun', 'heart-handshake', 'brain', 'ear', 'laptop'];
+const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
+const iconesPassos = ['message-circle', 'armchair', 'compass', 'calendar-check'];
+const numeros = [
+  { valor: '10+', rotulo: 'anos dedicados ao desenvolvimento humano' },
+  { valor: '3', rotulo: 'abordagens terapêuticas' },
+  { valor: '4', rotulo: 'formações acadêmicas' },
+];
+const itensMarquee = [...marquee, ...marquee];
+---
+<Base
+  title="Sérgio Gregório · Psicólogo na Aldeota, Fortaleza | CRP 11/15165"
+  description="Psicoterapia para crianças, adolescentes e adultos na Aldeota, em Fortaleza, e online. Sérgio da Silva Gregório, psicólogo clínico e neuropsicólogo, CRP 11/15165."
+  overlay
+  mainClass="defer-rendering"
+>
+  <section class="hero-shell on-dark hero-with-portrait hero-with-identification" id="inicio" aria-labelledby="hero-title" {...hero}>
+    <div class="hero-ecg" aria-hidden="true" {...hero}>
+      <svg viewBox="0 0 1200 180" fill="none" preserveAspectRatio="none" {...hero}>
+        <defs {...hero}><path id="hero-ecg-trace" pathLength="1200" d={`M0 100 ${onda}`} {...hero} /></defs>
+        <use href="#hero-ecg-trace" class="ecg-baseline" {...hero} />
+        <use href="#hero-ecg-trace" class="ecg-sweep" {...hero} />
+      </svg>
+    </div>
+    <div class="hero-media-wrap" {...hero}>
+      <picture class="hero-picture" {...hero}>
+        <img src="/img/hero.webp" alt="" width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async" class="hero-media" {...hero} />
+      </picture>
+      <div class="hero-overlay" {...hero}></div>
+    </div>
+    <div class="site-container hero-inner" {...hero}>
+      <div class="hero-content" {...hero}>
+        <p class="hero-identification" {...hero}>{pro.nome} · PSICÓLOGO · {pro.crp} · Neuropsicologia</p>
+        <h1 id="hero-title" {...hero}>Psicólogo na Aldeota, para crianças, adolescentes e adultos.</h1>
+        <p class="hero-subtitle" {...hero}>Psicoterapia com escuta qualificada e base científica. Atendimento presencial em Fortaleza (CE) e online, com abordagem escolhida conforme a necessidade de cada pessoa.</p>
+        <div class="hero-actions" {...hero}>
+          <Btn href={whatsapp()} icon="calendar-days">Agendar sessão</Btn>
+          <Btn href="#sobre" variant="outline" icon="arrow-down">Saiba mais</Btn>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section stats-marquee-only" aria-label="Sobre o atendimento" {...st}>
+    <div class="marquee-strip" aria-label="Sobre o atendimento" {...st}>
+      <div class="marquee-track" {...st}>
+        {itensMarquee.map((t, i) => (
+          <div class="marquee-item" aria-hidden={i >= marquee.length ? 'true' : undefined} {...st}>
+            <span class="marquee-icon" aria-hidden="true" {...st}><Icon name={iconesMarquee[i % marquee.length]} cid="xvvo3qve" /></span>
+            <span {...st}>{t}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="areas-section section-padding" id="areas-de-atuacao" aria-labelledby="areas-title" {...ar}>
+    <div class="site-container" {...ar}>
+      <div class="areas-heading" {...ar}>
+        <div {...ar}><h2 id="areas-title" {...ar}>Acompanhamento psicológico para o que pesa no&nbsp;dia&nbsp;a&nbsp;dia</h2></div>
+        <div class="areas-intro" {...ar}>
+          <p {...ar}>Da ansiedade às questões de relacionamento, cada acompanhamento parte da história de quem chega.</p>
+          <Btn href="/areas-de-atuacao/#servicos" cid="h5slglmj">Ver todos os serviços</Btn>
+        </div>
+      </div>
+      <div class="areas-grid" data-areas-track tabindex="0" role="region" aria-label="Áreas de atuação" {...ar}>
+        {areas.slice(0, 8).map((a) => (
+          <a class="area-card" href={`/areas-de-atuacao/${a.slug}/`} {...card}>
+            <div class="area-card-top" {...card}><span class="area-icon area-icon-render" {...card}><img src={`/img/icones/area-${a.slug}.webp`} alt="" loading="lazy" decoding="async" width="80" height="80" {...card} /></span></div>
+            <h3 {...card}>{a.nome}</h3>
+            <p {...card}>{a.resumo}</p>
+            <div class="area-card-cta" {...card}><span class="area-card-cta-label" {...card}>Saiba mais</span><span class="area-card-cta-icon" aria-hidden="true" {...card}><Icon name="arrow-right" cid="s6kczcl3" /></span></div>
+          </a>
+        ))}
+      </div>
+      <div class="areas-controls" aria-label="Controles das áreas de atuação" {...ar}>
+        <button type="button" data-areas-prev aria-label="Área anterior" disabled {...ar}><Icon name="arrow-left" cid="h5slglmj" /></button>
+        <span data-areas-count aria-live="polite" {...ar}>1 / 8</span>
+        <button type="button" data-areas-next aria-label="Próxima área" {...ar}><Icon name="arrow-right" cid="h5slglmj" /></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section section-padding on-dark about-with-heart" id="sobre" aria-labelledby="about-title" {...ab}>
+    <div class="site-container about-inner" {...ab}>
+      <div class="about-grid" {...ab}>
+        <div class="about-heart" {...ab}>
+          <div class="heart-experience has-entered" {...hx}>
+            <img class="heart-poster cerebro-img" src="/img/cerebro.webp" alt="" width="800" height="800" loading="lazy" decoding="async" {...hx} />
+          </div>
+        </div>
+        <div class="about-content" {...ab}>
+          <h2 id="about-title" class="about-title" {...ab}>{pro.nome}</h2>
+          <h3 class="about-subtitle" {...ab}>{pro.titulo}</h3>
+          <p class="about-intro" {...ab}>Psicologia, neuropsicologia e desenvolvimento humano. Com formação também em Filosofia e Ciências da Religião, Sérgio olha para cada pessoa considerando sua história, seus contextos e suas relações. A abordagem é escolhida conforme a necessidade de cada caso, entre a psicoterapia de orientação analítica, a TCC e a DBT.</p>
+          <div class="highlights-grid" {...ab}>
+            {pilares.map((p, i) => (
+              <article class="highlight-card" {...ab}>
+                <Icon name={iconesPilares[i]} size={24} cid="5gtlsymu" />
+                <div {...ab}><h4 class="highlight-title" {...ab}>{p.titulo}</h4><p {...ab}>{p.texto}</p></div>
+              </article>
+            ))}
+          </div>
+          <div class="about-footer" {...ab}>
+            <p class="credentials" {...ab}>PSICÓLOGO · {pro.crp} · Especialização em Neuropsicologia (UNESC)</p>
+            <Btn href="/sobre/" variant="secondary" cid="5gtlsymu">Conhecer a trajetória</Btn>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section stats-badge" aria-label="Formação e experiência" {...st}>
+    <div class="site-container" {...st}>
+      <dl class="stats-grid" {...st}>
+        {numeros.map((n) => (
+          <div class="stat-item" {...st}><dt class="stat-label" {...st}>{n.rotulo}</dt><dd class="stat-value" data-stat-value={n.valor} {...st}>{n.valor}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="approach-section section-padding" id="consulta" aria-labelledby="approach-title" {...ap}>
+    <div class="site-container approach-layout" {...ap}>
+      <div class="approach-heading" {...ap}>
+        <h2 id="approach-title" {...ap}>Do primeiro contato ao acompanhamento, com clareza em cada etapa</h2>
+        <p {...ap}>Você sabe o que esperar de cada momento, no seu ritmo.</p>
+        <div class="approach-cta" {...ap}>
+          <Btn href={whatsapp()} icon="calendar-days">Agendar sessão</Btn>
+          <a class="consultation-details" href="/consulta/" {...ap}>Veja como funcionam as sessões, o atendimento online e o agendamento</a>
+        </div>
+      </div>
+      <ol class="steps-grid" {...ap}>
+        {processo.map((p, i) => (
+          <li class="step-card" style={`--stack-index: ${i}`} {...ap}>
+            <div class="step-content" {...ap}>
+              <div class="step-figure" {...ap}><Icon name={iconesPassos[i]} size={44} cid="boxoifss" /></div>
+              <div class="step-body" {...ap}><h3 {...ap}>{p.titulo}</h3><p {...ap}>{p.texto}</p></div>
+            </div>
+            <div class="step-visual" {...ap}><img src={`/img/passos/passo-${i + 1}.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" class="step-visual-image" {...ap} /></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Faq nome="home-faq" />
+  <Localizacao />
+</Base>
+
+<style is:global>
+  /* O cérebro ocupa o lugar do coração 3D da referência. */
+  .cerebro-img { position: relative !important; aspect-ratio: 1; height: auto !important; mix-blend-mode: lighten; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+</style>

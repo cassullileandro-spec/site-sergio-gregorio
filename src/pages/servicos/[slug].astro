@@ -1,0 +1,160 @@
+---
+// Página de serviço: estrutura da página de área da referência (hero, visão geral, para quem, como funciona, FAQ, aviso de crise, relacionados, localização).
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Btn from '../../components/Btn.astro';
+import Faq from '../../components/Faq.astro';
+import Localizacao from '../../components/Localizacao.astro';
+import { pro, servicos, whatsapp, faqGeral, type Servico } from '../../data/site';
+
+export function getStaticPaths() {
+  return servicos.map((s) => ({ params: { slug: s.slug }, props: { servico: s } }));
+}
+const { servico } = Astro.props as { servico: Servico };
+const ehNeuro = servico.slug === 'neuropsicologia';
+const msg = `Olá, Sérgio! Vim pelo site, pela página de ${servico.nome}, e gostaria de saber os horários disponíveis.`;
+const agendar = whatsapp(msg);
+const rotuloAgendar = ehNeuro ? 'Agendar psicoterapia' : 'Agendar sessão';
+const icone = `/img/icones/servico-${servico.slug}.webp`;
+
+const sh = { 'data-astro-cid-qjnkzyix': '' };
+const pg = { 'data-astro-cid-ph2xne7k': '' };
+const card = { 'data-astro-cid-s6kczcl3': '' };
+
+const iconesParaQuem = ['heart-handshake', 'sprout', 'users-round', 'brain', 'ear', 'compass'];
+// Neuropsicologia: fala da formação e do olhar clínico, sem oferecer avaliação neuropsicológica.
+const resumo = ehNeuro
+  ? [
+      { t: 'O que é', d: servico.curto },
+      { t: 'Na prática', d: 'O conhecimento em neuropsicologia amplia o olhar dentro da psicoterapia.' },
+      { t: 'Importante', d: 'A avaliação neuropsicológica não está disponível no momento.' },
+    ]
+  : [
+      { t: 'O objetivo', d: servico.curto },
+      { t: 'A abordagem', d: 'Orientação analítica, TCC ou DBT, conforme a demanda de cada pessoa.' },
+      { t: 'O formato', d: 'Presencial na Aldeota, em Fortaleza, ou online. Agendamento pelo WhatsApp.' },
+    ];
+const relacionados = servicos.filter((s) => s.slug !== servico.slug).slice(0, 3);
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `${servico.nome} em Fortaleza | ${pro.nomeCurto}`,
+  description: servico.resumo,
+  inLanguage: 'pt-BR',
+}];
+---
+<Base
+  title={`${servico.nome} em Fortaleza | Psicólogo Sérgio Gregório`}
+  description={`${servico.resumo.slice(0, 140)}… Aldeota, Fortaleza.`}
+  schema={schema}
+>
+  <article class="prevention-page" {...pg}>
+    <header class="service-hero on-dark" style="--hero-position:60% 50%;--hero-mobile-position:center 28%;--hero-copy-width:55%" {...sh}>
+      <div class="site-container hero-grid" {...sh}>
+        <div class="hero-copy" {...sh}>
+          <img src={icone} alt="" loading="eager" decoding="async" width="88" height="88" class="hero-emblem" {...sh} />
+          <nav aria-label="Você está em" class="breadcrumb" {...sh}><a href="/" {...sh}>Início</a><span {...sh}>/</span><a href="/areas-de-atuacao/#servicos" {...sh}>Serviços</a></nav>
+          <p class="identification" {...sh}>{pro.nome} · PSICÓLOGO<br {...sh} />{pro.crp} · Neuropsicologia</p>
+          <h1 {...sh}>{servico.nome}<span {...sh}> em Fortaleza</span></h1>
+          <p class="hero-description" {...sh}>{servico.resumo}</p>
+          <div class="hero-actions" {...sh}>
+            <Btn href={agendar} icon="calendar-days">{rotuloAgendar}</Btn>
+            <a href="#em-resumo" class="hero-more" {...sh}>{ehNeuro ? 'Entenda a formação' : 'Entenda o atendimento'} <Icon name="arrow-down" cid="qjnkzyix" /></a>
+          </div>
+          <p class="hero-location" {...sh}>Presencial na Aldeota, Fortaleza · Online para outras cidades</p>
+        </div>
+        <div class="hero-photo" {...sh}>
+          <img src="/img/hero.webp" alt="" loading="eager" fetchpriority="high" decoding="async" width="1600" height="1067" {...sh} />
+        </div>
+      </div>
+    </header>
+
+    <section id="em-resumo" class="digest" aria-labelledby="visao-geral-title" {...pg}>
+      <div class="site-container digest-grid" {...pg}>
+        <h2 id="visao-geral-title" {...pg}>Visão geral: {servico.nome}</h2>
+        {resumo.map((r) => (<div {...pg}><h3 {...pg}>{r.t}</h3><p {...pg}>{r.d}</p></div>))}
+      </div>
+    </section>
+
+    <section class="section-padding risk-section" aria-labelledby="risk-title" {...pg}>
+      <div class="site-container" {...pg}>
+        <div class="section-intro" {...pg}>
+          <h2 id="risk-title" {...pg}>{ehNeuro ? 'O que a neuropsicologia estuda.' : 'Para quem é indicado.'}</h2>
+          <p {...pg}>{ehNeuro ? 'Alguns pontos que a formação em neuropsicologia ajuda a compreender na clínica.' : 'Alguns motivos para procurar esse acompanhamento. Não é preciso esperar uma crise para buscar ajuda.'}</p>
+        </div>
+        <div class="risk-grid" {...pg}>
+          {servico.paraQuem.map((p, i) => (
+            <article class="risk-card" {...pg}>
+              <span class="risk-icon" aria-hidden="true"><Icon name={iconesParaQuem[i % iconesParaQuem.length]} size={28} /></span>
+              <h3 {...pg}>{p.titulo}</h3>
+              <p {...pg}>{p.texto}</p>
+            </article>
+          ))}
+        </div>
+        <div class="center-action" {...pg}><Btn href={agendar} icon="calendar-days">{rotuloAgendar}</Btn></div>
+      </div>
+    </section>
+
+    <section class="section-padding prevention-explained on-dark" id="como-funciona" aria-labelledby="prevention-title" {...pg}>
+      <div class="site-container explained-grid" {...pg}>
+        <div {...pg}>
+          <img src={icone} alt="" loading="lazy" decoding="async" width="112" height="112" class="section-emblem" {...pg} />
+          <h2 id="prevention-title" {...pg}>{ehNeuro ? 'Na prática clínica' : 'Como funciona o acompanhamento'}</h2>
+          <p {...pg}>{ehNeuro ? 'A formação faz parte do olhar clínico. O atendimento oferecido hoje é a psicoterapia.' : 'Cada etapa respeita o seu ritmo. A frequência e os caminhos são combinados com você.'}</p>
+          <Btn href={agendar} icon="calendar-days">{rotuloAgendar}</Btn>
+        </div>
+        <div class="editorial-list" {...pg}>
+          {servico.comoFunciona.map((c, i) => (
+            <article {...pg}><span {...pg}>{String(i + 1).padStart(2, '0')}</span><div {...pg}><p {...pg}>{c}</p></div></article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Faq itens={[...servico.faq, ...faqGeral]} titulo={`Dúvidas sobre ${servico.nome.toLowerCase()}`} nome="servico-faq" />
+
+    <section class="crise-aviso" aria-labelledby="crise-title">
+      <div class="site-container">
+        <aside class="crise-box" role="note">
+          <Icon name="phone" size={22} />
+          <div>
+            <h2 id="crise-title">Em crise ou em risco agora?</h2>
+            <p>Psicoterapia não é atendimento de emergência. Procure ajuda imediata: <a href="tel:188">CVV 188</a> (24 horas, gratuito), <a href="tel:192">SAMU 192</a> ou o pronto-atendimento mais próximo.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-padding related-section" aria-labelledby="related-title" {...pg}>
+      <div class="site-container" {...pg}>
+        <div class="section-intro" {...pg}>
+          <h2 id="related-title" {...pg}>Cuidados que se conectam.</h2>
+          <p {...pg}>Conheça outros serviços que podem fazer parte do seu acompanhamento.</p>
+        </div>
+        <div class="related-grid" {...pg}>
+          {relacionados.map((s) => (
+            <a class="area-card" href={`/servicos/${s.slug}/`} {...card}>
+              <div class="area-card-top" {...card}><span class="area-icon area-icon-render" {...card}><img src={`/img/icones/servico-${s.slug}.webp`} alt="" loading="lazy" decoding="async" width="80" height="80" {...card} /></span></div>
+              <h3 {...card}>{s.nome}</h3>
+              <p {...card}>{s.curto}</p>
+              <div class="area-card-cta" {...card}><span class="area-card-cta-label" {...card}>Saiba mais</span><span class="area-card-cta-icon" aria-hidden="true" {...card}><Icon name="arrow-right" cid="s6kczcl3" /></span></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+  <Localizacao />
+</Base>
+
+<style>
+  /* Ícone lucide no lugar do ícone 3D de cada cartão (a referência usa <img> de 64px). */
+  .risk-icon { display: inline-grid; place-items: center; width: 52px; height: 52px; margin-bottom: 20px; border-radius: 14px; background: #def6f3; color: var(--brand-petrol, #004e64); }
+  /* Aviso de crise: não existe na referência. */
+  .crise-aviso { padding-block: 0 48px; }
+  .crise-box { display: flex; gap: 16px; align-items: flex-start; padding: 24px 28px; border: 1px solid var(--color-line); border-left: 4px solid #c2410c; border-radius: 16px; background: #fff7ed; }
+  .crise-box svg { flex: 0 0 auto; margin-top: 4px; color: #c2410c; }
+  .crise-box h2 { margin: 0 0 6px; font-size: 18px; }
+  .crise-box p { margin: 0; font-size: 14px; color: var(--color-body); }
+  .crise-box a { font-weight: 600; color: inherit; }
+</style>

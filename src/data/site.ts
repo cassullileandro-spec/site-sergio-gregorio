@@ -1,0 +1,430 @@
+// Conteúdo do site. Fonte: briefing do Sérgio de 03/12/2026 (conversa-inicio/2026-12-03-briefing-do-sergio.md).
+// Regras CFP: texto informativo, sem promessa de resultado, sem depoimento de paciente.
+
+export const pro = {
+  nome: 'Sérgio da Silva Gregório',
+  nomeCurto: 'Sérgio Gregório',
+  titulo: 'Psicólogo Clínico | Neuropsicólogo',
+  crp: 'CRP 11/15165',
+  linha: 'Psicologia, Neuropsicologia e Desenvolvimento Humano',
+  frase: 'Compreender o ser humano é reconhecer que cada história importa.',
+  cidade: 'Fortaleza',
+  bairro: 'Aldeota',
+  endereco: 'Av. Santos Dumont, 1267 · Aldeota · Fortaleza-CE', // a confirmar: sala e CEP
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Santos+Dumont,+1267,+Aldeota,+Fortaleza-CE',
+  whatsappNumero: '5585998146550',
+  whatsappExibicao: '(85) 99814-6550',
+  email: 'sergiogregoriopsi@gmail.com',
+  instagram: 'https://www.instagram.com/psicologosergiogregorio/',
+  instagramUser: '@psicologosergiogregorio',
+  horarios: 'Horários a confirmar', // TODO: pedir ao Sérgio
+  site: 'https://psicologosergiogregorio.com.br',
+};
+
+export const whatsapp = (texto = 'Olá, Sérgio! Vim pelo site e gostaria de saber os horários disponíveis para atendimento.') =>
+  `https://wa.me/${pro.whatsappNumero}?text=${encodeURIComponent(texto)}`;
+
+export const marquee = [
+  'Psicoterapia para crianças, adolescentes e adultos',
+  'Ansiedade e depressão',
+  'Regulação emocional e DBT',
+  'Terapia Cognitivo-Comportamental',
+  'Escuta qualificada',
+  'Atendimento presencial e online',
+];
+
+export const pilares = [
+  { titulo: 'Escuta qualificada', texto: 'Cada atendimento começa pela sua história, seus contextos e suas relações.' },
+  { titulo: 'Base científica', texto: 'Psicologia clínica e neuropsicologia como fundamento do cuidado.' },
+  { titulo: 'Olhar humano', texto: 'Formação em Filosofia e Ciências da Religião ampliando a compreensão da experiência humana.' },
+  { titulo: 'Cuidado singular', texto: 'Abordagem e recursos escolhidos conforme a necessidade de cada pessoa.' },
+];
+
+export const numeros = [
+  { valor: '+10 anos', rotulo: 'dedicados ao desenvolvimento humano' },
+  { valor: '3 públicos', rotulo: 'crianças, adolescentes e adultos' },
+  { valor: '2 formatos', rotulo: 'presencial na Aldeota e online' },
+];
+
+export const processo = [
+  { titulo: 'Primeiro contato', texto: 'Você chama no WhatsApp, tira dúvidas sobre o atendimento e escolhe um horário.' },
+  { titulo: 'Acolhimento', texto: 'No primeiro encontro, a conversa é sobre o que trouxe você até aqui, sua história e o que espera do acompanhamento.' },
+  { titulo: 'Compreensão da demanda', texto: 'Com o tempo, construímos juntos um entendimento do que está acontecendo e de quais recursos fazem sentido.' },
+  { titulo: 'Acompanhamento', texto: 'As sessões seguem num ritmo combinado, com espaço para rever caminhos sempre que for preciso.' },
+];
+
+export type Abordagem = { slug: string; nome: string; sigla?: string; resumo: string };
+export const abordagens: Abordagem[] = [
+  {
+    slug: 'orientacao-analitica',
+    nome: 'Psicoterapia de orientação analítica',
+    resumo: 'Busca compreender os processos psíquicos, os conflitos internos, a história pessoal e os aspectos subjetivos envolvidos na experiência de cada pessoa.',
+  },
+  {
+    slug: 'tcc',
+    nome: 'Terapia Cognitivo-Comportamental',
+    sigla: 'TCC',
+    resumo: 'Trabalha a relação entre pensamentos, emoções e comportamentos, ajudando a identificar padrões e a desenvolver estratégias de enfrentamento.',
+  },
+  {
+    slug: 'dbt',
+    nome: 'Terapia Comportamental Dialética',
+    sigla: 'DBT',
+    resumo: 'Trabalha habilidades de regulação emocional, tolerância ao mal-estar, atenção plena e efetividade nas relações.',
+  },
+];
+
+export type Faq = { p: string; r: string };
+
+export type Area = {
+  slug: string;
+  nome: string;
+  curto: string;
+  resumo: string;
+  objetivo: string;
+  sinaisTitulo: string;
+  sinais: { titulo: string; texto: string }[];
+  abordagens: string[];
+  faq: Faq[];
+  relacionadas: string[];
+};
+
+// Áreas de atuação = demandas clínicas que o Sérgio listou.
+export const areas: Area[] = [
+  {
+    slug: 'ansiedade',
+    nome: 'Ansiedade',
+    curto: 'Preocupação constante, tensão e crises de ansiedade.',
+    resumo: 'Acompanhamento psicológico para quem convive com preocupação excessiva, tensão, crises de ansiedade ou medo que atrapalha a rotina.',
+    objetivo: 'Entender como a ansiedade aparece na sua vida, o que a mantém e quais caminhos ajudam você a lidar melhor com ela.',
+    sinaisTitulo: 'Quando a ansiedade passa a pesar no dia a dia',
+    sinais: [
+      { titulo: 'Preocupação que não desliga', texto: 'Pensamentos repetitivos sobre o futuro, difíceis de interromper.' },
+      { titulo: 'Sintomas no corpo', texto: 'Aperto no peito, coração acelerado, falta de ar ou tensão muscular.' },
+      { titulo: 'Crises de ansiedade', texto: 'Episódios intensos de medo ou desconforto que surgem de repente.' },
+      { titulo: 'Evitação', texto: 'Deixar de ir a lugares ou fazer coisas por medo de passar mal.' },
+      { titulo: 'Sono e concentração', texto: 'Dificuldade para dormir, cansaço e foco prejudicado.' },
+      { titulo: 'Irritabilidade', texto: 'Impaciência e sensação de estar sempre no limite.' },
+    ],
+    abordagens: ['tcc', 'dbt', 'orientacao-analitica'],
+    faq: [
+      { p: 'Ansiedade é sempre um transtorno?', r: 'Não. A ansiedade é uma reação natural. Ela merece atenção quando fica intensa, frequente ou passa a limitar a rotina, o trabalho ou as relações.' },
+      { p: 'Preciso de diagnóstico para começar a terapia?', r: 'Não. Você pode procurar atendimento a partir do que está sentindo. A compreensão do quadro é construída ao longo do acompanhamento.' },
+      { p: 'A psicoterapia substitui o acompanhamento psiquiátrico?', r: 'Não. São cuidados diferentes que podem caminhar juntos. Quando há indicação, a avaliação médica é recomendada.' },
+    ],
+    relacionadas: ['depressao', 'toc', 'regulacao-emocional'],
+  },
+  {
+    slug: 'depressao',
+    nome: 'Depressão',
+    curto: 'Tristeza persistente, desânimo e perda de interesse.',
+    resumo: 'Acompanhamento psicológico para quem vive tristeza persistente, desânimo, perda de interesse ou sensação de vazio.',
+    objetivo: 'Oferecer um espaço de escuta para compreender o sofrimento, sua história e os fatores que contribuem para ele, construindo caminhos de cuidado.',
+    sinaisTitulo: 'Sinais que merecem atenção',
+    sinais: [
+      { titulo: 'Tristeza persistente', texto: 'Um peso que dura semanas e não passa com o descanso.' },
+      { titulo: 'Perda de interesse', texto: 'Atividades que antes davam prazer deixam de fazer sentido.' },
+      { titulo: 'Cansaço', texto: 'Falta de energia mesmo para tarefas simples.' },
+      { titulo: 'Alterações no sono e no apetite', texto: 'Dormir ou comer muito mais, ou muito menos, que o habitual.' },
+      { titulo: 'Culpa e autocrítica', texto: 'Sensação de inutilidade ou de ser um peso para os outros.' },
+      { titulo: 'Isolamento', texto: 'Afastamento de amigos, família e compromissos.' },
+    ],
+    abordagens: ['orientacao-analitica', 'tcc'],
+    faq: [
+      { p: 'Tristeza e depressão são a mesma coisa?', r: 'Não. A tristeza faz parte da vida. A depressão envolve um conjunto de sinais que persistem e afetam o funcionamento do dia a dia.' },
+      { p: 'Quem toma medicação também faz psicoterapia?', r: 'Pode e muitas vezes é indicado. Psicoterapia e acompanhamento psiquiátrico são cuidados que se complementam.' },
+      { p: 'E se eu tiver pensamentos de morte?', r: 'Procure ajuda imediata: CVV pelo 188 (24 horas, gratuito), SAMU 192 ou o pronto-atendimento mais próximo. Você não precisa passar por isso sozinho.' },
+    ],
+    relacionadas: ['ansiedade', 'bipolaridade', 'autoconhecimento'],
+  },
+  {
+    slug: 'bipolaridade',
+    nome: 'Transtorno bipolar',
+    curto: 'Oscilações de humor que afetam a vida e as relações.',
+    resumo: 'Acompanhamento psicológico para pessoas com transtorno afetivo bipolar e para quem vive oscilações importantes de humor.',
+    objetivo: 'Apoiar a compreensão das variações de humor, o reconhecimento de sinais e a organização da rotina, em conjunto com o acompanhamento psiquiátrico.',
+    sinaisTitulo: 'O que costuma trazer pessoas ao consultório',
+    sinais: [
+      { titulo: 'Oscilações de humor', texto: 'Períodos de muita energia alternados com fases de desânimo.' },
+      { titulo: 'Impulsividade', texto: 'Decisões tomadas no calor do momento, com consequências depois.' },
+      { titulo: 'Sono irregular', texto: 'Fases de dormir pouco sem sentir cansaço.' },
+      { titulo: 'Relações afetadas', texto: 'Conflitos com família, trabalho ou parceiros ligados às mudanças de humor.' },
+      { titulo: 'Diagnóstico recente', texto: 'Necessidade de entender o diagnóstico e o que muda na vida.' },
+      { titulo: 'Família', texto: 'Familiares que buscam orientação sobre como apoiar.' },
+    ],
+    abordagens: ['dbt', 'tcc', 'orientacao-analitica'],
+    faq: [
+      { p: 'A psicoterapia substitui a medicação?', r: 'Não. No transtorno bipolar, o acompanhamento psiquiátrico é fundamental. A psicoterapia caminha junto, como parte do cuidado.' },
+      { p: 'Familiares podem participar?', r: 'Quando faz sentido para o acompanhamento e com o consentimento do paciente, a participação da família pode ser combinada.' },
+      { p: 'Atende quem ainda não tem diagnóstico?', r: 'Sim. A conversa começa pelo que você está vivendo. Quando necessário, é indicada a avaliação psiquiátrica.' },
+    ],
+    relacionadas: ['depressao', 'regulacao-emocional', 'borderline'],
+  },
+  {
+    slug: 'borderline',
+    nome: 'Transtorno de personalidade borderline',
+    curto: 'Emoções intensas, instabilidade nas relações e impulsividade.',
+    resumo: 'Acompanhamento psicológico para pessoas com transtorno de personalidade borderline ou que vivem emoções muito intensas e relações instáveis.',
+    objetivo: 'Desenvolver habilidades de regulação emocional, tolerância ao mal-estar e efetividade nas relações, com base, quando indicado, na DBT.',
+    sinaisTitulo: 'Quando as emoções parecem grandes demais',
+    sinais: [
+      { titulo: 'Emoções intensas', texto: 'Reações emocionais fortes e difíceis de acalmar.' },
+      { titulo: 'Medo de abandono', texto: 'Angústia diante da possibilidade de ser deixado.' },
+      { titulo: 'Relações instáveis', texto: 'Alternância entre idealizar e se decepcionar com pessoas próximas.' },
+      { titulo: 'Impulsividade', texto: 'Ações no impulso que trazem arrependimento depois.' },
+      { titulo: 'Sensação de vazio', texto: 'Um vazio interno que acompanha por muito tempo.' },
+      { titulo: 'Identidade', texto: 'Dúvidas frequentes sobre quem se é e o que se quer.' },
+    ],
+    abordagens: ['dbt', 'orientacao-analitica'],
+    faq: [
+      { p: 'O que é DBT?', r: 'A Terapia Comportamental Dialética é uma abordagem que trabalha habilidades de regulação emocional, tolerância ao mal-estar, atenção plena e efetividade interpessoal.' },
+      { p: 'Preciso ter o diagnóstico para procurar atendimento?', r: 'Não. Você pode procurar atendimento a partir do que vive. A compreensão do quadro é construída com cuidado.' },
+      { p: 'E em momentos de crise?', r: 'Em situação de risco, procure ajuda imediata: CVV 188, SAMU 192 ou o pronto-atendimento mais próximo.' },
+    ],
+    relacionadas: ['regulacao-emocional', 'bipolaridade', 'relacionamentos'],
+  },
+  {
+    slug: 'toc',
+    nome: 'TOC',
+    curto: 'Pensamentos intrusivos e rituais que tomam tempo.',
+    resumo: 'Acompanhamento psicológico para quem convive com pensamentos intrusivos e comportamentos repetitivos que tomam tempo e geram sofrimento.',
+    objetivo: 'Compreender o ciclo entre pensamentos, ansiedade e rituais e construir formas de lidar com ele, com base, quando indicado, na TCC.',
+    sinaisTitulo: 'Como o TOC pode aparecer',
+    sinais: [
+      { titulo: 'Pensamentos intrusivos', texto: 'Ideias indesejadas que surgem repetidamente e causam angústia.' },
+      { titulo: 'Rituais', texto: 'Verificar, limpar, contar ou organizar de forma repetida.' },
+      { titulo: 'Tempo perdido', texto: 'Rituais que ocupam muito tempo do dia.' },
+      { titulo: 'Necessidade de certeza', texto: 'Dificuldade em tolerar dúvida ou imperfeição.' },
+      { titulo: 'Evitação', texto: 'Evitar situações que disparam os pensamentos.' },
+      { titulo: 'Vergonha', texto: 'Esconder os sintomas de pessoas próximas.' },
+    ],
+    abordagens: ['tcc', 'orientacao-analitica'],
+    faq: [
+      { p: 'Ser organizado é ter TOC?', r: 'Não. O TOC envolve pensamentos intrusivos e rituais que causam sofrimento e tomam tempo, o que é diferente de gostar de organização.' },
+      { p: 'Crianças podem ter TOC?', r: 'Sim. Nesses casos, o acompanhamento considera as particularidades da infância e a participação da família.' },
+      { p: 'A psicoterapia pode ser feita junto com medicação?', r: 'Sim. Quando há indicação médica, os dois cuidados caminham juntos.' },
+    ],
+    relacionadas: ['ansiedade', 'regulacao-emocional', 'depressao'],
+  },
+  {
+    slug: 'regulacao-emocional',
+    nome: 'Regulação emocional',
+    curto: 'Dificuldade em lidar com emoções intensas.',
+    resumo: 'Acompanhamento psicológico para quem sente que as emoções tomam conta, com reações difíceis de controlar e arrependimento depois.',
+    objetivo: 'Desenvolver habilidades para reconhecer, nomear e lidar com as emoções de forma mais equilibrada.',
+    sinaisTitulo: 'Quando as emoções dirigem as escolhas',
+    sinais: [
+      { titulo: 'Explosões', texto: 'Reações intensas desproporcionais à situação.' },
+      { titulo: 'Arrependimento', texto: 'Culpa depois de agir no impulso.' },
+      { titulo: 'Dificuldade de nomear', texto: 'Não saber bem o que está sentindo.' },
+      { titulo: 'Conflitos frequentes', texto: 'Brigas que se repetem em casa ou no trabalho.' },
+      { titulo: 'Evitar sentir', texto: 'Usar distrações ou comportamentos de risco para não sentir.' },
+      { titulo: 'Cansaço emocional', texto: 'Sensação de estar sempre esgotado.' },
+    ],
+    abordagens: ['dbt', 'tcc'],
+    faq: [
+      { p: 'Regulação emocional é só para quem tem diagnóstico?', r: 'Não. Muitas pessoas sem diagnóstico se beneficiam de aprender a lidar melhor com as próprias emoções.' },
+      { p: 'Atende crianças e adolescentes com essa dificuldade?', r: 'Sim. O acompanhamento é adaptado à idade, com participação da família quando necessário.' },
+    ],
+    relacionadas: ['borderline', 'ansiedade', 'relacionamentos'],
+  },
+  {
+    slug: 'relacionamentos',
+    nome: 'Questões comportamentais e relacionais',
+    curto: 'Conflitos nas relações e padrões que se repetem.',
+    resumo: 'Acompanhamento psicológico para dificuldades nos relacionamentos, padrões de comportamento que se repetem e conflitos em família, no trabalho ou a dois.',
+    objetivo: 'Compreender os padrões que se repetem nas relações e construir novas formas de se relacionar.',
+    sinaisTitulo: 'Quando as relações pesam',
+    sinais: [
+      { titulo: 'Conflitos repetidos', texto: 'As mesmas brigas voltando com pessoas diferentes.' },
+      { titulo: 'Dificuldade de dizer não', texto: 'Colocar as necessidades dos outros sempre na frente.' },
+      { titulo: 'Isolamento', texto: 'Dificuldade em criar ou manter vínculos.' },
+      { titulo: 'Ciúme e insegurança', texto: 'Medo constante de perder pessoas importantes.' },
+      { titulo: 'Comportamento', texto: 'Hábitos ou reações que você gostaria de mudar.' },
+      { titulo: 'Família', texto: 'Tensões e mudanças na dinâmica familiar.' },
+    ],
+    abordagens: ['orientacao-analitica', 'dbt', 'tcc'],
+    faq: [
+      { p: 'Faz terapia de casal?', r: 'O atendimento é individual. Questões do relacionamento são trabalhadas a partir da sua experiência.' },
+    ],
+    relacionadas: ['regulacao-emocional', 'autoconhecimento', 'borderline'],
+  },
+  {
+    slug: 'desenvolvimento-emocional',
+    nome: 'Desenvolvimento emocional',
+    curto: 'Dificuldades emocionais ao longo do crescimento.',
+    resumo: 'Acompanhamento psicológico para dificuldades no desenvolvimento emocional de crianças, adolescentes e adultos.',
+    objetivo: 'Considerar a fase de vida, a história e o contexto de cada pessoa para cuidar das dificuldades emocionais que surgem no desenvolvimento.',
+    sinaisTitulo: 'Sinais que pais e pacientes costumam relatar',
+    sinais: [
+      { titulo: 'Mudanças de comportamento', texto: 'Alterações bruscas na escola, em casa ou com amigos.' },
+      { titulo: 'Medos e inseguranças', texto: 'Medos que limitam a rotina e a autonomia.' },
+      { titulo: 'Autoestima', texto: 'Insegurança e autocrítica intensa.' },
+      { titulo: 'Transições', texto: 'Mudanças de escola, cidade, separação ou perdas.' },
+      { titulo: 'Socialização', texto: 'Dificuldade em fazer ou manter amizades.' },
+      { titulo: 'Expressão emocional', texto: 'Dificuldade em falar sobre o que sente.' },
+    ],
+    abordagens: ['orientacao-analitica', 'tcc'],
+    faq: [
+      { p: 'Os pais participam do atendimento infantil?', r: 'Sim, quando necessário. A participação da família é combinada conforme a idade e a demanda.' },
+    ],
+    relacionadas: ['regulacao-emocional', 'ansiedade', 'autoconhecimento'],
+  },
+  {
+    slug: 'autoconhecimento',
+    nome: 'Autoconhecimento e conflitos pessoais',
+    curto: 'Escolhas, sentido e conflitos internos.',
+    resumo: 'Um espaço de escuta para quem quer se conhecer melhor, atravessar conflitos pessoais ou repensar escolhas e caminhos.',
+    objetivo: 'Refletir sobre a própria história, valores e escolhas, com escuta qualificada e sem julgamento.',
+    sinaisTitulo: 'O que leva pessoas a buscar esse espaço',
+    sinais: [
+      { titulo: 'Momento de mudança', texto: 'Decisões importantes sobre carreira, relações ou vida.' },
+      { titulo: 'Conflitos internos', texto: 'Sensação de estar dividido entre caminhos.' },
+      { titulo: 'Sentido', texto: 'Questionamentos sobre propósito e significado.' },
+      { titulo: 'Repetição', texto: 'Perceber que certas situações sempre se repetem.' },
+      { titulo: 'Luto e perdas', texto: 'Elaborar perdas e despedidas.' },
+      { titulo: 'Desejo de cuidar de si', texto: 'Querer um espaço próprio, mesmo sem uma crise.' },
+    ],
+    abordagens: ['orientacao-analitica'],
+    faq: [
+      { p: 'Preciso estar em crise para fazer terapia?', r: 'Não. Muitas pessoas procuram a psicoterapia para se conhecer melhor e cuidar de si.' },
+    ],
+    relacionadas: ['relacionamentos', 'depressao', 'ansiedade'],
+  },
+];
+
+export type Servico = {
+  slug: string;
+  nome: string;
+  curto: string;
+  resumo: string;
+  paraQuem: { titulo: string; texto: string }[];
+  comoFunciona: string[];
+  faq: Faq[];
+};
+
+export const servicos: Servico[] = [
+  {
+    slug: 'psicoterapia-infantil',
+    nome: 'Psicoterapia infantil',
+    curto: 'Cuidado emocional na infância, com a família por perto.',
+    resumo: 'Acompanhamento psicológico voltado às necessidades emocionais, comportamentais e relacionais da infância, considerando as particularidades do desenvolvimento e a participação da família quando necessária.',
+    paraQuem: [
+      { titulo: 'Emoções e comportamento', texto: 'Birras intensas, medos, ansiedade ou tristeza.' },
+      { titulo: 'Escola', texto: 'Dificuldades de adaptação ou de convivência.' },
+      { titulo: 'Mudanças na família', texto: 'Separação, nascimento de irmãos, mudanças e perdas.' },
+      { titulo: 'Socialização', texto: 'Dificuldade em fazer amigos ou se expressar.' },
+    ],
+    comoFunciona: [
+      'Conversa inicial com os responsáveis sobre a história e a demanda.',
+      'Sessões com a criança, com recursos adequados à idade, como o brincar.',
+      'Encontros periódicos de orientação com a família.',
+    ],
+    faq: [
+      { p: 'A partir de que idade atende?', r: 'A idade é combinada no primeiro contato, conforme a demanda. Chame no WhatsApp para conversar.' },
+      { p: 'Os pais participam das sessões?', r: 'A participação da família é combinada conforme a idade e a necessidade de cada caso.' },
+    ],
+  },
+  {
+    slug: 'psicoterapia-adolescentes',
+    nome: 'Psicoterapia para adolescentes',
+    curto: 'Escuta para as transformações da adolescência.',
+    resumo: 'Um espaço de escuta e acompanhamento das transformações emocionais, sociais e comportamentais da adolescência, incluindo identidade, autoestima, ansiedade, relacionamentos e saúde mental.',
+    paraQuem: [
+      { titulo: 'Identidade e autoestima', texto: 'Dúvidas sobre quem se é e como se vê.' },
+      { titulo: 'Ansiedade e tristeza', texto: 'Sofrimento emocional que afeta escola e convivência.' },
+      { titulo: 'Relacionamentos', texto: 'Conflitos com amigos, família ou relacionamentos afetivos.' },
+      { titulo: 'Regulação emocional', texto: 'Emoções intensas e comportamentos impulsivos.' },
+    ],
+    comoFunciona: [
+      'Conversa inicial com o adolescente e os responsáveis.',
+      'Sessões individuais com sigilo, nos limites do Código de Ética.',
+      'Diálogo com a família quando faz sentido para o acompanhamento.',
+    ],
+    faq: [
+      { p: 'O que é conversado na sessão fica em sigilo?', r: 'Sim. O sigilo é garantido pelo Código de Ética, com exceções previstas em lei para situações de risco.' },
+    ],
+  },
+  {
+    slug: 'psicoterapia-adultos',
+    nome: 'Psicoterapia para adultos',
+    curto: 'Acompanhamento para o sofrimento emocional na vida adulta.',
+    resumo: 'Acompanhamento de pessoas que enfrentam sofrimento emocional, transtornos psicológicos, conflitos pessoais, dificuldades nos relacionamentos e desafios da vida cotidiana.',
+    paraQuem: [
+      { titulo: 'Ansiedade e depressão', texto: 'Sofrimento que pesa na rotina e no trabalho.' },
+      { titulo: 'Transtornos psicológicos', texto: 'Bipolaridade, borderline, TOC e outros quadros.' },
+      { titulo: 'Relações', texto: 'Conflitos em família, no trabalho ou a dois.' },
+      { titulo: 'Momentos de mudança', texto: 'Perdas, transições e decisões importantes.' },
+    ],
+    comoFunciona: [
+      'Primeiro encontro para conhecer sua história e sua demanda.',
+      'Sessões regulares, com frequência combinada.',
+      'Abordagem escolhida conforme a necessidade: analítica, TCC ou DBT.',
+    ],
+    faq: [
+      { p: 'Quanto tempo dura o acompanhamento?', r: 'Depende de cada pessoa e da demanda. O ritmo é conversado e revisto ao longo do processo.' },
+    ],
+  },
+  {
+    slug: 'atendimento-online',
+    nome: 'Atendimento online',
+    curto: 'Psicoterapia por vídeo, de onde você estiver.',
+    resumo: 'Sessões de psicoterapia por chamada de vídeo, com o mesmo cuidado do atendimento presencial, para quem está fora de Fortaleza ou prefere a praticidade.',
+    paraQuem: [
+      { titulo: 'Fora de Fortaleza', texto: 'Quem mora em outra cidade ou viaja com frequência.' },
+      { titulo: 'Rotina corrida', texto: 'Quem precisa encaixar a sessão no dia sem deslocamento.' },
+      { titulo: 'Continuidade', texto: 'Quem já faz acompanhamento e precisa manter o ritmo.' },
+      { titulo: 'Preferência', texto: 'Quem se sente mais à vontade em casa.' },
+    ],
+    comoFunciona: [
+      'Agendamento pelo WhatsApp, como no presencial.',
+      'Sessão por videochamada em plataforma segura.',
+      'Escolha um lugar reservado e com boa conexão.',
+    ],
+    faq: [
+      { p: 'O atendimento online tem a mesma qualidade?', r: 'O cuidado, o sigilo e a ética são os mesmos. A escolha entre online e presencial é conversada conforme cada caso.' },
+    ],
+  },
+  {
+    slug: 'neuropsicologia',
+    nome: 'Neuropsicologia',
+    curto: 'Formação que amplia a compreensão do comportamento.',
+    resumo: 'A Neuropsicologia estuda a relação entre o funcionamento do cérebro, as funções cognitivas e o comportamento. A formação do Sérgio em avaliação e reabilitação neuropsicológica pela UNESC amplia o olhar clínico sobre atenção, memória, funções executivas e desenvolvimento.',
+    paraQuem: [
+      { titulo: 'Funções cognitivas', texto: 'Atenção, memória, linguagem e funções executivas.' },
+      { titulo: 'Desenvolvimento', texto: 'Como o desenvolvimento cognitivo se relaciona com emoções e comportamento.' },
+      { titulo: 'Olhar integrado', texto: 'A clínica considerando aspectos emocionais e cognitivos juntos.' },
+      { titulo: 'Reabilitação', texto: 'Conhecimento sobre estratégias de reabilitação neuropsicológica.' },
+    ],
+    comoFunciona: [
+      'Na psicoterapia, o conhecimento em neuropsicologia ajuda a compreender cada caso de forma mais ampla.',
+      'A avaliação neuropsicológica não está disponível no momento.',
+    ],
+    faq: [
+      { p: 'Você faz avaliação neuropsicológica?', r: 'Não no momento. Hoje o atendimento é de psicoterapia. A formação em neuropsicologia faz parte do olhar clínico.' },
+    ],
+  },
+];
+
+export const faqGeral: Faq[] = [
+  { p: 'Como agendar uma sessão?', r: 'Pelo WhatsApp (85) 99814-6550. Você tira dúvidas, conversa sobre a demanda e escolhe um horário.' },
+  { p: 'Onde é o consultório?', r: 'Na Av. Santos Dumont, 1267, Aldeota, Fortaleza-CE. Também há atendimento online.' },
+  { p: 'Atende crianças, adolescentes e adultos?', r: 'Sim. O acompanhamento é adaptado a cada fase da vida, com participação da família quando necessário.' },
+  { p: 'Como é a primeira sessão?', r: 'É um momento de acolhimento: você conta o que trouxe você até aqui e tira dúvidas sobre como o acompanhamento funciona.' },
+  { p: 'Atende por convênio?', r: 'Informações sobre valores e convênios são passadas pelo WhatsApp.' }, // TODO: confirmar com o Sérgio
+  { p: 'Qual abordagem é usada?', r: 'Psicoterapia de orientação analítica, TCC e DBT. A escolha considera a demanda e as características de cada pessoa.' },
+  { p: 'A psicoterapia substitui o psiquiatra?', r: 'Não. São cuidados diferentes que podem caminhar juntos quando há indicação.' },
+  { p: 'O que é falado na sessão fica em sigilo?', r: 'Sim. O sigilo é garantido pelo Código de Ética Profissional do Psicólogo, com exceções previstas para situações de risco.' },
+  { p: 'Estou em crise. O que faço?', r: 'Em situação de risco, procure ajuda imediata: CVV 188 (24 horas, gratuito), SAMU 192 ou o pronto-atendimento mais próximo.' },
+];
+
+export const formacao = [
+  { ano: '', titulo: 'Graduação em Psicologia', local: 'Instituição a confirmar' }, // TODO
+  { ano: '', titulo: 'Especialização em Neuropsicologia', local: 'Avaliação e reabilitação neuropsicológica · UNESC' },
+  { ano: '', titulo: 'Graduação em Filosofia', local: 'Universidade Estadual do Ceará (UECE)' },
+  { ano: '', titulo: 'Graduação em Ciências da Religião', local: 'Universidade Estadual Vale do Acaraú (UVA)' },
+  { ano: '', titulo: 'Formação em DBT', local: 'Terapia Comportamental Dialética' }, // TODO: nome do curso
+];
+
+export const areaPorSlug = (s: string) => areas.find((a) => a.slug === s)!;
+export const abordagemPorSlug = (s: string) => abordagens.find((a) => a.slug === s)!;

@@ -1,0 +1,13 @@
+---
+// Ícone Lucide inline, no mesmo formato que a referência usa (class="lucide lucide-x").
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+
+interface Props { name: string; size?: number; cid?: string; class?: string }
+const { name, size = 20, cid, class: extra = '' } = Astro.props;
+const require = createRequire(import.meta.url);
+const raw = readFileSync(require.resolve(`lucide-static/icons/${name}.svg`), 'utf8');
+const inner = raw.slice(raw.indexOf('>', raw.indexOf('<svg')) + 1, raw.lastIndexOf('</svg>'));
+const cidAttr = cid ? { [`data-astro-cid-${cid}`]: '' } : {};
+---
+<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={`lucide lucide-${name} ${extra}`.trim()} aria-hidden="true" {...cidAttr} set:html={inner} />

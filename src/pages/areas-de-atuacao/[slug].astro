@@ -1,0 +1,196 @@
+---
+// Página de área: mesma estrutura e classes de areas-de-atuacao_prevencao-infarto-avc.html da referência.
+// Sem exam-section, depoimentos e blog (CFP / não se aplica); aviso de crise com CVV e SAMU.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Btn from '../../components/Btn.astro';
+import Faq from '../../components/Faq.astro';
+import Localizacao from '../../components/Localizacao.astro';
+import { pro, areas, areaPorSlug, abordagemPorSlug, whatsapp, faqGeral, processo, pilares, type Area } from '../../data/site';
+
+export function getStaticPaths() {
+  return areas.map((a) => ({ params: { slug: a.slug }, props: { area: a } }));
+}
+const { area } = Astro.props as { area: Area };
+const msg = `Olá, Sérgio! Vim pelo site, pela página de ${area.nome}, e gostaria de saber os horários disponíveis.`;
+const agendar = whatsapp(msg);
+const icone = `/img/icones/area-${area.slug}.webp`;
+
+const hx = { 'data-astro-cid-qjnkzyix': '' };
+const p = { 'data-astro-cid-ph2xne7k': '' };
+const card = { 'data-astro-cid-s6kczcl3': '' };
+const ab = { 'data-astro-cid-5gtlsymu': '' };
+const hh = { 'data-astro-cid-h2gzczkc': '' };
+const iconesSinais = ['circle-alert', 'activity', 'cloud-rain', 'moon', 'users-round', 'sparkles'];
+const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
+---
+<Base
+  title={`${area.nome} em Fortaleza | Psicólogo Sérgio Gregório`}
+  description={`${area.resumo} Psicólogo na Aldeota, Fortaleza, presencial e online.`}
+>
+  <article class="prevention-page" {...p}>
+    <header class="service-hero on-dark" style="--hero-position:60% 50%;--hero-mobile-position:center 28%;--hero-copy-width:55%" {...hx}>
+      <div class="site-container hero-grid" {...hx}>
+        <div class="hero-copy" {...hx}>
+          <img src={icone} alt="" loading="eager" decoding="async" width="88" height="88" class="hero-emblem" {...hx} />
+          <nav aria-label="Você está em" class="breadcrumb" {...hx}>
+            <a href="/" {...hx}>Início</a><span {...hx}>/</span><a href="/areas-de-atuacao/" {...hx}>Áreas de atuação</a>
+          </nav>
+          <p class="identification" {...hx}>{pro.nome} · PSICÓLOGO<br {...hx} />{pro.crp} · Neuropsicologia</p>
+          <h1 {...hx}>{area.nome}<span {...hx}> em Fortaleza</span></h1>
+          <p class="hero-description" {...hx}>{area.resumo}</p>
+          <div class="hero-actions" {...hx}>
+            <Btn href={agendar} icon="calendar-days">Agendar sessão</Btn>
+            <a href="#em-resumo" class="hero-more" {...hx}>Entenda o acompanhamento <Icon name="arrow-down" cid="qjnkzyix" /></a>
+          </div>
+          <p class="hero-location" {...hx}>Consultório na Aldeota · Fortaleza/CE · também online</p>
+        </div>
+        <div class="hero-photo" {...hx}>
+          <img src="/img/hero.webp" alt="" width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async" {...hx} />
+        </div>
+      </div>
+    </header>
+
+    <section id="em-resumo" class="digest" aria-labelledby="visao-geral-title" {...p}>
+      <div class="site-container digest-grid" {...p}>
+        <h2 id="visao-geral-title" {...p}>Visão geral: {area.nome}</h2>
+        <div {...p}><h3 {...p}>Para quem é</h3><p {...p}>{area.curto}</p></div>
+        <div {...p}><h3 {...p}>A escuta</h3><p {...p}>Compreender sua história, o contexto e como a dificuldade aparece no dia a dia.</p></div>
+        <div {...p}><h3 {...p}>O acompanhamento</h3><p {...p}>Sessões em ritmo combinado, com abordagem escolhida conforme a sua necessidade.</p></div>
+      </div>
+    </section>
+
+    <section class="section-padding risk-section" aria-labelledby="risk-title" {...p}>
+      <div class="site-container" {...p}>
+        <div class="section-intro" {...p}>
+          <h2 id="risk-title" {...p}>{area.sinaisTitulo}</h2>
+          <p {...p}>Alguns sinais que podem indicar que vale conversar com um psicólogo. Só uma avaliação cuidadosa permite entender cada caso.</p>
+        </div>
+        <div class="risk-grid" {...p}>
+          {area.sinais.map((s, i) => (
+            <article class="risk-card" {...p}>
+              <Icon name={iconesSinais[i % iconesSinais.length]} size={40} cid="ph2xne7k" class="risk-icon" />
+              <h3 {...p}>{s.titulo}</h3>
+              <p {...p}>{s.texto}</p>
+            </article>
+          ))}
+        </div>
+        <div class="center-action" {...p}><Btn href={agendar} icon="message-circle">Quero conversar sobre isso</Btn></div>
+      </div>
+    </section>
+
+    <section class="section-padding prevention-explained on-dark" aria-labelledby="explained-title" {...p}>
+      <div class="site-container explained-grid" {...p}>
+        <div {...p}>
+          <img src={icone} alt="" loading="lazy" decoding="async" width="112" height="112" class="section-emblem" {...p} />
+          <h2 id="explained-title" {...p}>O que o acompanhamento busca</h2>
+          <p {...p}>{area.objetivo}</p>
+          <Btn href={agendar} icon="calendar-days">Agendar sessão</Btn>
+        </div>
+        <div class="editorial-list" {...p}>
+          {area.abordagens.map(abordagemPorSlug).map((a, i) => (
+            <article {...p}>
+              <span {...p}>{String(i + 1).padStart(2, '0')}</span>
+              <div {...p}><h3 {...p}>{a.nome}{a.sigla && ` (${a.sigla})`}</h3><p {...p}>{a.resumo}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding consultation-section" aria-labelledby="consultation-title" {...p}>
+      <div class="site-container" {...p}>
+        <div class="section-intro" {...p}>
+          <h2 id="consultation-title" {...p}>Do primeiro contato ao acompanhamento.</h2>
+          <p {...p}>Você sabe o que esperar de cada etapa, no seu ritmo.</p>
+        </div>
+        <div class="consultation-grid" {...p}>
+          <img src="/img/passos/passo-2.webp" alt="Duas poltronas e uma xícara de chá, imagem ilustrativa" width="640" height="640" loading="lazy" decoding="async" class="consultation-photo" {...p} />
+          <ol class="steps" {...p}>
+            {processo.map((s, i) => (
+              <li {...p}>
+                <img src={`/img/passos/passo-${i + 1}.webp`} alt="" width="56" height="56" loading="lazy" decoding="async" {...p} />
+                <div {...p}><h3 {...p}>{s.titulo}</h3><p {...p}>{s.texto}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section section-padding on-dark about-with-heart" id="sobre" aria-labelledby="about-title" {...ab}>
+      <div class="site-container about-inner" {...ab}>
+        <div class="about-grid" {...ab}>
+          <div class="about-heart" {...ab}>
+            <div class="heart-experience has-entered" {...hh}>
+              <img class="heart-poster cerebro-img" src="/img/cerebro.webp" alt="" width="800" height="800" loading="lazy" decoding="async" {...hh} />
+            </div>
+          </div>
+          <div class="about-content" {...ab}>
+            <h2 id="about-title" class="about-title" {...ab}>{pro.nome}</h2>
+            <h3 class="about-subtitle" {...ab}>{pro.titulo}</h3>
+            <p class="about-intro" {...ab}>Psicologia, neuropsicologia e desenvolvimento humano. Sérgio olha para cada pessoa considerando sua história, seus contextos e suas relações, e escolhe a abordagem conforme a necessidade de cada caso.</p>
+            <div class="highlights-grid" {...ab}>
+              {pilares.map((x, i) => (
+                <article class="highlight-card" {...ab}>
+                  <Icon name={iconesPilares[i]} size={24} cid="5gtlsymu" />
+                  <div {...ab}><h4 class="highlight-title" {...ab}>{x.titulo}</h4><p {...ab}>{x.texto}</p></div>
+                </article>
+              ))}
+            </div>
+            <div class="about-footer" {...ab}>
+              <p class="credentials" {...ab}>PSICÓLOGO · {pro.crp} · Especialização em Neuropsicologia (UNESC)</p>
+              <Btn href="/sobre/" variant="secondary" cid="5gtlsymu">Conhecer a trajetória</Btn>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Faq itens={[...area.faq, ...faqGeral.slice(0, 2)]} titulo={`Dúvidas sobre ${area.nome.toLowerCase()}`} nome="area-faq" />
+
+    <aside class="emergency" {...p}>
+      <div class="site-container emergency-grid" {...p}>
+        <div {...p}>
+          <h2 {...p}>Em crise? Procure ajuda agora.</h2>
+          <p {...p}>Pensamentos de morte, risco de se machucar ou uma crise intensa exigem atendimento imediato. Não espere uma sessão agendada. Ligue para o CVV (188, 24 horas, gratuito), para o SAMU (192) ou procure o pronto-atendimento mais próximo.</p>
+        </div>
+        <div class="emergency-calls" {...p}>
+          <a class="emergency-call" href="tel:188" {...p}><Icon name="phone-call" cid="ph2xne7k" />CVV · 188</a>
+          <a class="emergency-call" href="tel:192" {...p}><Icon name="phone-call" cid="ph2xne7k" />SAMU · 192</a>
+        </div>
+      </div>
+    </aside>
+
+    <section class="section-padding related-section" aria-labelledby="related-title" {...p}>
+      <div class="site-container" {...p}>
+        <div class="section-intro" {...p}>
+          <h2 id="related-title" {...p}>Cuidados que se conectam.</h2>
+          <p {...p}>Conheça outras áreas que podem fazer parte do seu acompanhamento.</p>
+        </div>
+        <div class="related-grid" {...p}>
+          {area.relacionadas.map(areaPorSlug).map((r) => (
+            <a class="area-card" href={`/areas-de-atuacao/${r.slug}/`} {...card}>
+              <div class="area-card-top" {...card}><span class="area-icon area-icon-render" {...card}><img src={`/img/icones/area-${r.slug}.webp`} alt="" loading="lazy" decoding="async" width="80" height="80" {...card} /></span></div>
+              <h3 {...card}>{r.nome}</h3>
+              <p {...card}>{r.resumo}</p>
+              <div class="area-card-cta" {...card}><span class="area-card-cta-label" {...card}>Saiba mais</span><span class="area-card-cta-icon" aria-hidden="true" {...card}><Icon name="arrow-right" cid="s6kczcl3" /></span></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <Localizacao />
+</Base>
+
+<style is:global>
+  /* Mesmo tratamento do cérebro da home (no lugar do retrato da referência). */
+  .cerebro-img { position: relative !important; aspect-ratio: 1; height: auto !important; mix-blend-mode: lighten; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
+  /* Ícone lucide no lugar das imagens 64px dos cards de risco; dois telefones de emergência. */
+  .risk-card .risk-icon { display: inline-block; margin-bottom: 20px; color: var(--color-primary); }
+  .emergency-calls { display: flex; flex-wrap: wrap; gap: 12px; }
+  /* Os ícones 3D têm fundo branco: sobre fundo escuro viram um selo arredondado. */
+  .prevention-page .hero-emblem, .prevention-page .section-emblem { border-radius: 22%; }
+</style>

@@ -1,0 +1,251 @@
+---
+// Consulta: mesma estrutura e classes de consulta.html da referência (hero, visão geral, etapas, abordagens, preparo, atendimento, agendamento, FAQ, localização).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Btn from '../components/Btn.astro';
+import Faq from '../components/Faq.astro';
+import Localizacao from '../components/Localizacao.astro';
+import { pro, whatsapp, processo, abordagens, faqGeral } from '../data/site';
+
+const sh = { 'data-astro-cid-qjnkzyix': '' };
+const pg = { 'data-astro-cid-po5xseg2': '' };
+const ap = { 'data-astro-cid-boxoifss': '' };
+const ex = { 'data-astro-cid-b3msrhgb': '' };
+const bk = { 'data-astro-cid-q2q3yh4j': '' };
+
+const iconesPassos = ['message-circle', 'armchair', 'compass', 'calendar-check'];
+const iconesAbordagens = ['book-open-text', 'repeat', 'scale'];
+const preparo = [
+  { t: 'O que trouxe você', d: 'Não precisa ter tudo organizado. O que vier já é um bom começo para a conversa.' },
+  { t: 'Suas dúvidas anotadas', d: 'Anote o que gostaria de perguntar sobre o atendimento, a frequência e a abordagem.' },
+  { t: 'Medicamentos em uso', d: 'Se você toma alguma medicação, informe na primeira sessão. Vale levar a receita ou uma lista.' },
+  { t: 'Relatórios anteriores', d: 'Se já fez acompanhamento psicológico, psiquiátrico ou outro, pode trazer relatórios, se tiver.' },
+];
+const passosAgenda = [
+  'Chame no WhatsApp e conte, em poucas palavras, o que procura.',
+  'Escolha entre presencial e online, conforme a disponibilidade.',
+  'A sessão é confirmada pelo próprio WhatsApp.',
+];
+---
+<Base
+  title="Consulta com psicólogo na Aldeota, Fortaleza | Sérgio Gregório"
+  description="Como funciona a primeira sessão de psicoterapia com Sérgio Gregório, psicólogo na Aldeota, Fortaleza: agendamento pelo WhatsApp, atendimento presencial e online."
+  mainClass="defer-rendering"
+  mainCid="po5xseg2"
+>
+  <header class="service-hero on-dark" style="--hero-position:75% 50%;--hero-mobile-position:100% 50%;--hero-copy-width:55%" {...sh}>
+    <div class="site-container hero-grid" {...sh}>
+      <div class="hero-copy" {...sh}>
+        <img src="/img/icones/servico-psicoterapia-adultos.webp" alt="" loading="eager" decoding="async" width="88" height="88" class="hero-emblem" {...sh} />
+        <nav aria-label="Você está em" class="breadcrumb" {...sh}><a href="/" {...sh}>Início</a><span {...sh}>/</span><a href="/areas-de-atuacao/#servicos" {...sh}>Serviços</a></nav>
+        <p class="identification" {...sh}>{pro.nome} · PSICÓLOGO<br {...sh} />{pro.crp} · Neuropsicologia</p>
+        <h1 {...sh}>Consulta com psicólogo<span {...sh}> na Aldeota</span></h1>
+        <p class="hero-description" {...sh}>Um espaço com tempo para ouvir sua história e entender, junto com você, o que faz sentido para o seu cuidado. Da primeira sessão ao acompanhamento, cada etapa tem um propósito.</p>
+        <div class="hero-actions" {...sh}>
+          <Btn href={whatsapp()} icon="calendar-days">Agendar sessão</Btn>
+          <a href="#consulta" class="hero-more" {...sh}>Como funciona <Icon name="arrow-down" cid="qjnkzyix" /></a>
+        </div>
+        <p class="hero-location" {...sh}>Presencial na Aldeota, Fortaleza · Online para outras cidades</p>
+      </div>
+      <div class="hero-photo" {...sh}>
+        <img src="/img/hero.webp" alt="" loading="eager" fetchpriority="high" decoding="async" width="1600" height="1067" {...sh} />
+      </div>
+    </div>
+  </header>
+
+  <section class="consultation-overview section-padding" aria-labelledby="overview-title" {...pg}>
+    <div class="site-container" {...pg}>
+      <div class="section-heading" {...pg}>
+        <h2 id="overview-title" {...pg}>Um cuidado que começa<br {...pg} />pela sua história.</h2>
+        <p {...pg}>Você pode chegar com uma questão específica, com um mal-estar difícil de nomear ou com vontade de se conhecer melhor. A sessão parte do seu momento de vida.</p>
+      </div>
+      <div class="consultation-types-grid" {...pg}>
+        <article class="consultation-type" {...pg}>
+          <img src="/img/icones/area-autoconhecimento.webp" alt="" loading="lazy" decoding="async" width="72" height="72" {...pg} />
+          <h3 {...pg}>Primeira sessão</h3>
+          <p {...pg}>Momento de acolhimento: você conta o que trouxe você até aqui, conhecemos sua história e combinamos como o acompanhamento vai funcionar.</p>
+          <span class="type-note" {...pg}>Entender o contexto antes de definir o caminho.</span>
+        </article>
+        <article class="consultation-type" {...pg}>
+          <img src="/img/icones/area-desenvolvimento-emocional.webp" alt="" loading="lazy" decoding="async" width="72" height="72" {...pg} />
+          <h3 {...pg}>Acompanhamento</h3>
+          <p {...pg}>Sessões regulares, com frequência combinada, e espaço para rever caminhos ao longo do processo.</p>
+          <span class="type-note" {...pg}>Um processo que acompanha as suas necessidades.</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="approach-section section-padding" id="consulta" aria-labelledby="approach-title" {...ap}>
+    <div class="site-container approach-layout" {...ap}>
+      <div class="approach-heading" {...ap}>
+        <h2 id="approach-title" {...ap}>Do primeiro contato ao acompanhamento, com clareza em cada etapa</h2>
+        <p {...ap}>Você sabe o que esperar de cada momento, no seu ritmo.</p>
+        <div class="approach-cta" {...ap}>
+          <Btn href={whatsapp()} icon="calendar-days">Agendar sessão</Btn>
+          <a class="consultation-details" href="#o-que-levar" {...ap}>Veja como se preparar para a primeira sessão</a>
+        </div>
+      </div>
+      <ol class="steps-grid" {...ap}>
+        {processo.map((p, i) => (
+          <li class="step-card" style={`--stack-index: ${i}`} {...ap}>
+            <div class="step-content" {...ap}>
+              <div class="step-figure" {...ap}><Icon name={iconesPassos[i]} size={44} cid="boxoifss" /></div>
+              <div class="step-body" {...ap}><h3 {...ap}>{p.titulo}</h3><p {...ap}>{p.texto}</p></div>
+            </div>
+            <div class="step-visual" {...ap}><img src={`/img/passos/passo-${i + 1}.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" class="step-visual-image" {...ap} /></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="exam-section section-padding" aria-labelledby="exams-title" data-exam-explorer {...ex}>
+    <div class="site-container exam-layout" {...ex}>
+      <div class="exam-copy" {...ex}>
+        <h2 id="exams-title" {...ex}>Abordagem escolhida<br {...ex} />para cada pessoa.</h2>
+        <p {...ex}>O ponto de partida é você: sua história, o que trouxe você e o seu momento. A abordagem entra para responder a essa necessidade.</p>
+        <div class="clinical-flow" aria-label="A escuta inicial orienta a escolha da abordagem" {...ex}>
+          <div class="clinical-record" {...ex}>
+            <Icon name="clipboard-check" cid="b3msrhgb" />
+            <div {...ex}><strong {...ex}>Escuta inicial</strong><span {...ex}>Sua história + sua demanda</span></div>
+            <Icon name="check" cid="b3msrhgb" />
+          </div>
+          <div class="flow-connection" aria-hidden="true" {...ex}><span {...ex}></span></div>
+          <div class="clinical-decision" {...ex}>
+            <span class="decision-dot" aria-hidden="true" {...ex}></span>
+            <strong {...ex}>Abordagem indicada</strong>
+            <span {...ex}>O que faz sentido para você?</span>
+          </div>
+        </div>
+        <a class="consultation-link" href="/areas-de-atuacao/#servicos" {...ex}>Conheça os serviços <Icon name="arrow-right" cid="b3msrhgb" /></a>
+      </div>
+      <div class="exam-interface" {...ex}>
+        <div class="interface-heading" {...ex}>
+          <span class="status-dot" aria-hidden="true" {...ex}></span>
+          <span {...ex}>Abordagens terapêuticas</span>
+          <span class="interface-caption" {...ex}>Explore as abordagens</span>
+        </div>
+        <div class="exam-choices" aria-label="Conheça cada abordagem" {...ex}>
+          {abordagens.map((a, i) => (
+            <button type="button" class="exam-choice" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`exam-description-${i}`} data-exam-choice={i} {...ex}>
+              <span class="exam-symbol" {...ex}><Icon name={iconesAbordagens[i]} cid="b3msrhgb" /></span>
+              <span {...ex}><strong {...ex}>{a.sigla ?? 'Orientação analítica'}</strong><small {...ex}>{a.sigla ? a.nome : 'Psicoterapia'}</small></span>
+              <Icon name="chevron-right" cid="b3msrhgb" />
+            </button>
+          ))}
+        </div>
+        <div class="exam-description-area" aria-live="polite" aria-atomic="true" {...ex}>
+          {abordagens.map((a, i) => (
+            <div id={`exam-description-${i}`} class="exam-description" data-exam-description={i} hidden={i !== 0} {...ex}>
+              <h3 {...ex}>{a.nome}</h3>
+              <p {...ex}>{a.resumo}</p>
+            </div>
+          ))}
+        </div>
+        <p class="interface-note" {...ex}>Abordagem conforme a necessidade.<br {...ex} /><strong {...ex}>Sem um modelo único para todos.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="preparation-section section-padding" id="o-que-levar" aria-labelledby="bring-title" {...pg}>
+    <div class="site-container preparation-layout" {...pg}>
+      <div class="preparation-heading" {...pg}>
+        <img src="/img/icones/area-autoconhecimento.webp" alt="" loading="lazy" decoding="async" width="88" height="88" {...pg} />
+        <h2 id="bring-title" {...pg}>Como se preparar<br {...pg} />para a primeira sessão</h2>
+        <p {...pg}>Não há nada que você precise saber antes. Estes pontos só ajudam a aproveitar melhor a conversa.</p>
+        <aside class="preparation-note" {...pg}>Sessão online? Escolha um lugar reservado, com boa conexão à internet e, se puder, fones de ouvido. O link da videochamada é enviado pelo WhatsApp.</aside>
+      </div>
+      <ul class="preparation-list" {...pg}>
+        {preparo.map((p) => (
+          <li {...pg}>
+            <span class="preparation-check" aria-hidden="true" {...pg}><Icon name="check" cid="po5xseg2" /></span>
+            <div {...pg}><h3 {...pg}>{p.t}</h3><p {...pg}>{p.d}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="attendance-section section-padding" id="informacoes" aria-labelledby="attendance-title" {...pg}>
+    <div class="site-container attendance-layout" {...pg}>
+      <div class="attendance-copy" {...pg}>
+        <h2 id="attendance-title" {...pg}>Atendimento presencial<br {...pg} />na Aldeota e online.</h2>
+        <p {...pg}>O atendimento presencial acontece no consultório da Aldeota, em Fortaleza, para crianças, adolescentes e adultos.</p>
+        <p {...pg}>Quem está em outra cidade, ou prefere a praticidade, pode fazer as sessões online, por videochamada.</p>
+        <Btn href={whatsapp()} icon="calendar-days">Agendar sessão</Btn>
+      </div>
+      <div class="attendance-details" {...pg}>
+        <article {...pg}>
+          <img src="/img/icones/servico-psicoterapia-adultos.webp" alt="" loading="lazy" decoding="async" width="64" height="64" {...pg} />
+          <div {...pg}>
+            <h3 {...pg}>Consultório na Aldeota</h3>
+            <p {...pg}>Atendimento presencial em {pro.endereco}.</p>
+            <a href={pro.mapsUrl} target="_blank" rel="noopener noreferrer" {...pg}>Ver no mapa <Icon name="arrow-right" cid="po5xseg2" /></a>
+          </div>
+        </article>
+        <div class="practical-detail" {...pg}>
+          <h3 {...pg}>Horários de atendimento</h3>
+          <p {...pg}>A confirmar pelo WhatsApp. Valores e convênios também são informados por lá.</p>
+        </div>
+        <div class="practical-detail" {...pg}>
+          <h3 {...pg}>Atendimento online</h3>
+          <p {...pg}>Sessões por videochamada, com o mesmo cuidado e sigilo do atendimento presencial.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agendamento" class="booking-section section-padding" aria-labelledby="booking-title" {...bk}>
+    <div class="site-container" {...bk}>
+      <div class="booking-layout" {...bk}>
+        <div class="booking-copy" {...bk}>
+          <span class="booking-eyebrow" {...bk}>Agendamento pelo WhatsApp</span>
+          <h2 id="booking-title" {...bk}>Escolha um horário<br {...bk} />para cuidar de você.</h2>
+          <p {...bk}>Converse sobre o que procura e combine o melhor horário pelo WhatsApp.</p>
+          <details class="booking-details" open {...bk}>
+            <summary {...bk}>Como agendar e outras informações</summary>
+            <ol class="booking-steps" {...bk}>
+              {passosAgenda.map((t) => (<li {...bk}><Icon name="check" cid="q2q3yh4j" /><span {...bk}>{t}</span></li>))}
+            </ol>
+            <p class="booking-location" {...bk}><Icon name="map-pin" cid="q2q3yh4j" />Presencial na Aldeota, Fortaleza-CE, ou online.</p>
+            <p class="booking-help" {...bk}>Prefere e-mail? Escreva para {pro.email}.</p>
+            <a class="booking-direct" href={whatsapp()} target="_blank" rel="noopener noreferrer" {...bk}>Abrir conversa no WhatsApp <Icon name="arrow-up-right" cid="q2q3yh4j" /></a>
+          </details>
+          <img src="/img/passos/passo-4.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" width="640" height="640" class="booking-room" {...bk} />
+        </div>
+        <div class="booking-agenda" id="calendario-agendamento" {...bk}>
+          <div class="agenda-whats">
+            <img src="/img/passos/passo-1.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
+            <h3>Fale com o Sérgio</h3>
+            <p>{pro.whatsappExibicao} · resposta pelo próprio WhatsApp</p>
+            <Btn href={whatsapp()} icon="message-circle">Agendar pelo WhatsApp</Btn>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq itens={faqGeral} titulo="Dúvidas sobre a consulta" />
+  <Localizacao />
+</Base>
+
+<script>
+  // Seletor das abordagens (equivalente ao ExamExplorer da referência).
+  document.querySelectorAll<HTMLElement>('[data-exam-explorer]').forEach((sec) => {
+    const botoes = sec.querySelectorAll<HTMLButtonElement>('[data-exam-choice]');
+    const textos = sec.querySelectorAll<HTMLElement>('[data-exam-description]');
+    botoes.forEach((b) => b.addEventListener('click', () => {
+      botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      textos.forEach((t) => (t.hidden = t.dataset.examDescription !== b.dataset.examChoice));
+    }));
+  });
+</script>
+
+<style>
+  /* Cartão de WhatsApp no lugar do widget do Doctoralia. */
+  .agenda-whats { display: grid; justify-items: center; gap: 12px; width: 100%; padding: 24px; text-align: center; }
+  .agenda-whats img { width: min(240px, 70%); height: auto; border-radius: 20px; }
+  .agenda-whats h3 { margin: 8px 0 0; }
+  .agenda-whats p { margin: 0 0 8px; color: var(--color-muted); font-size: 14px; }
+</style>

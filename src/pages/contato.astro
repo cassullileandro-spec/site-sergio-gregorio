@@ -1,0 +1,90 @@
+---
+// Contato: mesma estrutura e classes da página Contato da referência (canais, perfis oficiais, FAQ, localização).
+// Removidos: widget Doctoralia (agendamento só pelo WhatsApp) e blog.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import Localizacao from '../components/Localizacao.astro';
+import { instagram, whatsappLogo } from '../components/marcas';
+import { pro, whatsapp, faqGeral } from '../data/site';
+
+const c = { 'data-astro-cid-in7yjviz': '' };
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<Base
+  title="Contato e agendamento | Sérgio Gregório, psicólogo em Fortaleza"
+  description="Agende sua sessão com Sérgio Gregório, psicólogo na Aldeota, Fortaleza, pelo WhatsApp (85) 99814-6550. Atendimento presencial e online."
+  mainCid="in7yjviz"
+>
+  <section class="contact-section section-padding" id="canais-de-contato" aria-labelledby="contact-title" {...c}>
+    <div class="site-container contact-layout" {...c}>
+      <div class="contact-channels" {...c}>
+        <h1 id="contact-title" {...c}>Contato e agendamento<br {...c} /><span {...c}>em Fortaleza.</span></h1>
+        <p class="contact-intro" {...c}>Agendamento pelo WhatsApp, para atendimento presencial na Aldeota ou online.</p>
+        <a class="contact-channel" href={whatsapp()} {...ext} {...c}>
+          <span class="channel-icon" {...c}><Icon name="calendar-days" cid="in7yjviz" /></span>
+          <div {...c}><span class="channel-label" {...c}>Agendamento pelo WhatsApp</span><strong {...c}>{pro.whatsappExibicao}</strong></div>
+          <Icon name="arrow-up-right" cid="in7yjviz" />
+        </a>
+        <a class="contact-channel email-channel" href={`mailto:${pro.email}`} {...c}>
+          <span class="channel-icon" {...c}><Icon name="mail" cid="in7yjviz" /></span>
+          <div {...c}><span class="channel-label" {...c}>E-mail</span><strong {...c}>{pro.email}</strong></div>
+          <Icon name="arrow-up-right" cid="in7yjviz" />
+        </a>
+      </div>
+      <div class="contact-practical" {...c}>
+        <div class="practical-block" {...c}>
+          <span class="practical-label" {...c}>Atendimento presencial</span>
+          <h3 {...c}>Consultório na Aldeota</h3>
+          <address {...c}>Av. Santos Dumont, 1267<br {...c} />Aldeota · Fortaleza/CE</address>
+          <a href={pro.mapsUrl} {...ext} {...c}>Traçar rota no Google Maps <Icon name="arrow-up-right" cid="in7yjviz" /></a>
+        </div>
+        <div class="practical-block" {...c}>
+          <span class="practical-label" {...c}>Atendimento online</span>
+          <p class="hours" {...c}><span {...c}>Sessões por videochamada.</span><span {...c}>Para quem está em Fortaleza ou em outra cidade.</span></p>
+          <p class="practical-note" {...c}>Consulte os horários disponíveis pelo WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="official-section section-padding" aria-labelledby="official-title" {...c}>
+    <div class="site-container" {...c}>
+      <div class="official-heading" {...c}>
+        <h2 id="official-title" {...c}>Encontre o Sérgio<br {...c} />também por lá.</h2>
+        <p {...c}>Canais oficiais para conversar, acompanhar os conteúdos e localizar o consultório.</p>
+      </div>
+      <nav class="official-profiles" aria-label="Canais oficiais de Sérgio Gregório" {...c}>
+        <a href={whatsapp()} {...ext} {...c}>
+          <span class="profile-icon" {...c}><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" {...c}><path d={whatsappLogo} /></svg></span>
+          <div {...c}><h3 {...c}>WhatsApp</h3><p {...c}>{pro.whatsappExibicao}</p></div>
+          <Icon name="arrow-up-right" cid="in7yjviz" />
+        </a>
+        <a href={pro.instagram} {...ext} {...c}>
+          <span class="profile-icon" {...c}><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" {...c}><path d={instagram} /></svg></span>
+          <div {...c}><h3 {...c}>Instagram</h3><p {...c}>{pro.instagramUser}</p></div>
+          <Icon name="arrow-up-right" cid="in7yjviz" />
+        </a>
+        <a href={`mailto:${pro.email}`} {...c}>
+          <span class="profile-icon" {...c}><Icon name="mail" size={22} cid="in7yjviz" /></span>
+          <div {...c}><h3 {...c}>E-mail</h3><p {...c}>{pro.email}</p></div>
+          <Icon name="arrow-up-right" cid="in7yjviz" />
+        </a>
+        <a href={pro.mapsUrl} {...ext} {...c}>
+          <span class="profile-icon" {...c}><Icon name="map-pin" size={22} cid="in7yjviz" /></span>
+          <div {...c}><h3 {...c}>Google Maps</h3><p {...c}>Localização do consultório</p></div>
+          <Icon name="arrow-up-right" cid="in7yjviz" />
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <Faq itens={faqGeral.slice(0, 5)} nome="contato-faq" />
+  <Localizacao />
+</Base>
+
+<style is:global>
+  /* A referência tem 3 perfis; aqui são 4 canais, então 4 colunas (2 no tablet). */
+  @media (width >= 768px) { .official-profiles[data-astro-cid-in7yjviz] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (width >= 1200px) { .official-profiles[data-astro-cid-in7yjviz] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

@@ -1,0 +1,101 @@
+---
+// Áreas de atuação e serviços: mesma estrutura e classes de areas-de-atuacao.html da referência
+// (service-hero, atalhos, clinical-group, services-group com bloco de abordagens no lugar dos exames, localização).
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Btn from '../../components/Btn.astro';
+import Localizacao from '../../components/Localizacao.astro';
+import { pro, whatsapp, areas, servicos, abordagens } from '../../data/site';
+
+const hx = { 'data-astro-cid-qjnkzyix': '' };
+const d = { 'data-astro-cid-cfnrizzt': '' };
+const card = { 'data-astro-cid-s6kczcl3': '' };
+const iconesAbordagens: Record<string, string> = { 'orientacao-analitica': 'book-open-text', tcc: 'brain', dbt: 'heart-handshake' };
+---
+<Base
+  title="Áreas de atuação e serviços em Fortaleza | Sérgio Gregório, psicólogo"
+  description="Psicoterapia para ansiedade, depressão, transtorno bipolar, borderline, TOC e regulação emocional, para crianças, adolescentes e adultos, na Aldeota e online."
+>
+  <header class="service-hero on-dark" style="--hero-position:70% 50%;--hero-mobile-position:78% 50%;--hero-copy-width:55%" {...hx}>
+    <div class="site-container hero-grid" {...hx}>
+      <div class="hero-copy" {...hx}>
+        <nav aria-label="Você está em" class="breadcrumb" {...hx}>
+          <a href="/" {...hx}>Início</a><span {...hx}>/</span><span aria-current="page" {...hx}>Áreas de atuação</span>
+        </nav>
+        <p class="identification" {...hx}>{pro.nome} · PSICÓLOGO<br {...hx} />{pro.crp} · Neuropsicologia</p>
+        <h1 {...hx}>Áreas de atuação e serviços<span {...hx}> em Fortaleza</span></h1>
+        <p class="hero-description" {...hx}>Acompanhamento psicológico para diferentes demandas e fases da vida. Conheça as áreas e os serviços para encontrar o que faz sentido para você.</p>
+        <div class="hero-actions" {...hx}>
+          <Btn href={whatsapp()} icon="calendar-days">Agendar sessão</Btn>
+          <a href="#cuidados" class="hero-more" {...hx}>Encontrar um cuidado <Icon name="arrow-down" cid="qjnkzyix" /></a>
+        </div>
+        <p class="hero-location" {...hx}>Consultório na Aldeota · Fortaleza/CE · também online</p>
+      </div>
+      <div class="hero-photo" {...hx}>
+        <img src="/img/hero.webp" alt="" width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async" {...hx} />
+      </div>
+    </div>
+  </header>
+
+  <div class="service-directory" {...d}>
+    <nav class="directory-shortcuts site-container" aria-label="Navegar pelos atendimentos" {...d}>
+      <a href="#cuidados" {...d}><strong {...d}>Áreas de atuação</strong><span {...d}>Demandas clínicas</span><Icon name="arrow-down" cid="cfnrizzt" /></a>
+      <a href="#servicos" {...d}><strong {...d}>Serviços</strong><span {...d}>Crianças, adolescentes, adultos e online</span><Icon name="arrow-down" cid="cfnrizzt" /></a>
+    </nav>
+
+    <section class="clinical-group section-padding" id="cuidados" aria-labelledby="clinical-title" {...d}>
+      <div class="site-container" {...d}>
+        <div class="directory-heading" {...d}>
+          <h2 id="clinical-title" {...d}>Áreas de atuação<br {...d} />em psicologia clínica</h2>
+          <p {...d}>Da ansiedade às questões de relacionamento. Encontre a área relacionada ao que você deseja compreender ou cuidar.</p>
+        </div>
+        <div class="areas-grid" {...d}>
+          {areas.map((a) => (
+            <a class="area-card" href={`/areas-de-atuacao/${a.slug}/`} {...card}>
+              <div class="area-card-top" {...card}><span class="area-icon area-icon-render" {...card}><img src={`/img/icones/area-${a.slug}.webp`} alt="" loading="lazy" decoding="async" width="80" height="80" {...card} /></span></div>
+              <h3 {...card}>{a.nome}</h3>
+              <p {...card}>{a.resumo}</p>
+              <div class="area-card-cta" {...card}><span class="area-card-cta-label" {...card}>Saiba mais</span><span class="area-card-cta-icon" aria-hidden="true" {...card}><Icon name="arrow-right" cid="s6kczcl3" /></span></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="services-group section-padding" id="servicos" aria-labelledby="directory-services-title" {...d}>
+      <div class="site-container" {...d}>
+        <div class="directory-heading" {...d}>
+          <h2 id="directory-services-title" {...d}>Atendimentos<br {...d} />para cada fase da vida.</h2>
+          <p {...d}>Conheça cada serviço, veja como funciona e chame no WhatsApp para saber os horários disponíveis.</p>
+        </div>
+        <h3 class="group-title" {...d}>Serviços</h3>
+        <div class="areas-grid" {...d}>
+          {servicos.map((s) => (
+            <a class="area-card" href={`/servicos/${s.slug}/`} {...card}>
+              <div class="area-card-top" {...card}><span class="area-icon area-icon-render" {...card}><img src={`/img/icones/servico-${s.slug}.webp`} alt="" loading="lazy" decoding="async" width="80" height="80" {...card} /></span></div>
+              <h3 {...card}>{s.nome}</h3>
+              <p {...card}>{s.curto}</p>
+              <div class="area-card-cta" {...card}><span class="area-card-cta-label" {...card}>Saiba mais</span><span class="area-card-cta-icon" aria-hidden="true" {...card}><Icon name="arrow-right" cid="s6kczcl3" /></span></div>
+            </a>
+          ))}
+        </div>
+
+        <section class="exams-section" id="abordagens" aria-labelledby="directory-approaches-title" {...d}>
+          <h3 class="group-title" id="directory-approaches-title" {...d}>Abordagens terapêuticas</h3>
+          <div class="areas-grid" {...d}>
+            {abordagens.map((a) => (
+              <article class="area-card" {...card}>
+                <div class="area-card-top" {...card}><span class="area-icon" {...card}><Icon name={iconesAbordagens[a.slug] ?? 'sprout'} size={28} cid="s6kczcl3" /></span></div>
+                <h3 {...card}>{a.nome}{a.sigla && ` (${a.sigla})`}</h3>
+                <p {...card}>{a.resumo}</p>
+              </article>
+            ))}
+          </div>
+          <p class="complementary-note" {...d}>A abordagem é escolhida conforme a demanda e as características de cada pessoa, e pode ser revista ao longo do acompanhamento.</p>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <Localizacao />
+</Base>

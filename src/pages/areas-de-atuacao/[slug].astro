@@ -2,6 +2,7 @@
 // Página de área: mesma estrutura e classes de areas-de-atuacao_prevencao-infarto-avc.html da referência.
 // Sem exam-section, depoimentos e blog (CFP / não se aplica); aviso de crise com CVV e SAMU.
 import Base from '../../layouts/Base.astro';
+import Cerebro from '../../components/Cerebro.astro';
 import Icon from '../../components/Icon.astro';
 import Btn from '../../components/Btn.astro';
 import Faq from '../../components/Faq.astro';
@@ -20,7 +21,6 @@ const hx = { 'data-astro-cid-qjnkzyix': '' };
 const p = { 'data-astro-cid-ph2xne7k': '' };
 const card = { 'data-astro-cid-s6kczcl3': '' };
 const ab = { 'data-astro-cid-5gtlsymu': '' };
-const hh = { 'data-astro-cid-h2gzczkc': '' };
 const iconesSinais = ['circle-alert', 'activity', 'cloud-rain', 'moon', 'users-round', 'sparkles'];
 const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
 ---
@@ -109,7 +109,7 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
           <ol class="steps" {...p}>
             {processo.map((s, i) => (
               <li {...p}>
-                <img src={`/img/passos/passo-${i + 1}.webp`} alt="" width="56" height="56" loading="lazy" decoding="async" {...p} />
+                <img src={`/img/icones/passo-icone-${i + 1}.webp`} alt="" width="56" height="56" loading="lazy" decoding="async" {...p} />
                 <div {...p}><h3 {...p}>{s.titulo}</h3><p {...p}>{s.texto}</p></div>
               </li>
             ))}
@@ -122,9 +122,7 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
       <div class="site-container about-inner" {...ab}>
         <div class="about-grid" {...ab}>
           <div class="about-heart" {...ab}>
-            <div class="heart-experience has-entered" {...hh}>
-              <img class="heart-poster cerebro-img" src="/img/cerebro.webp" alt="" width="800" height="800" loading="lazy" decoding="async" {...hh} />
-            </div>
+            <Cerebro />
           </div>
           <div class="about-content" {...ab}>
             <h2 id="about-title" class="about-title" {...ab}>{pro.nome}</h2>
@@ -187,10 +185,7 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
 
 <style is:global>
   /* Mesmo tratamento do cérebro da home (no lugar do retrato da referência). */
-  .cerebro-img { position: relative !important; aspect-ratio: 1; height: auto !important; mix-blend-mode: lighten; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
   /* Ícone lucide no lugar das imagens 64px dos cards de risco; dois telefones de emergência. */
   .risk-card .risk-icon { display: inline-block; margin-bottom: 20px; color: var(--color-primary); }
   .emergency-calls { display: flex; flex-wrap: wrap; gap: 12px; }
-  /* Os ícones 3D têm fundo branco: sobre fundo escuro viram um selo arredondado. */
-  .prevention-page .hero-emblem, .prevention-page .section-emblem { border-radius: 22%; }
 </style>

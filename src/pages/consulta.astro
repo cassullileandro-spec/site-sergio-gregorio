@@ -13,7 +13,6 @@ const ap = { 'data-astro-cid-boxoifss': '' };
 const ex = { 'data-astro-cid-b3msrhgb': '' };
 const bk = { 'data-astro-cid-q2q3yh4j': '' };
 
-const iconesPassos = ['message-circle', 'armchair', 'compass', 'calendar-check'];
 const iconesAbordagens = ['book-open-text', 'repeat', 'scale'];
 const preparo = [
   { t: 'O que trouxe você', d: 'Não precisa ter tudo organizado. O que vier já é um bom começo para a conversa.' },
@@ -90,7 +89,7 @@ const passosAgenda = [
         {processo.map((p, i) => (
           <li class="step-card" style={`--stack-index: ${i}`} {...ap}>
             <div class="step-content" {...ap}>
-              <div class="step-figure" {...ap}><Icon name={iconesPassos[i]} size={44} cid="boxoifss" /></div>
+              <div class="step-figure" {...ap}><img src={`/img/icones/passo-icone-${i + 1}.webp`} alt="" width="60" height="60" loading="lazy" decoding="async" {...ap} /></div>
               <div class="step-body" {...ap}><h3 {...ap}>{p.titulo}</h3><p {...ap}>{p.texto}</p></div>
             </div>
             <div class="step-visual" {...ap}><img src={`/img/passos/passo-${i + 1}.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" class="step-visual-image" {...ap} /></div>

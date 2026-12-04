@@ -14,3 +14,13 @@ var e=document.querySelector(`.floating-booking`),t=document.getElementById(`age
 (()=>{ // Location
 var e=document.querySelectorAll(`iframe[data-map-src]`),t=new IntersectionObserver(e=>{for(let n of e){if(!n.isIntersecting)continue;let e=n.target.querySelector(`iframe[data-map-src]`);e?.dataset.mapSrc&&(e.src=e.dataset.mapSrc,e.hidden=!1),t.unobserve(n.target)}},{rootMargin:`400px 0px`});e.forEach(e=>{e.parentElement&&t.observe(e.parentElement)});
 })();
+(()=>{ // Cérebro do "sobre": desenha a onda ao entrar na tela e só anima enquanto visível (como o HeartModel da referência)
+document.querySelectorAll('[data-cerebro]').forEach((el)=>{
+  if(!('IntersectionObserver'in window)){el.classList.add('has-entered','is-active');return}
+  new IntersectionObserver(([e])=>{
+    const visivel=!!(e?.isIntersecting&&e.intersectionRatio>.1);
+    if(visivel)el.classList.add('has-entered');
+    el.classList.toggle('is-active',visivel&&!document.hidden);
+  },{threshold:[0,.15]}).observe(el);
+});
+})();

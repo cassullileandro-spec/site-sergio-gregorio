@@ -1,6 +1,7 @@
 ---
 // Home: mesma estrutura e classes da referência (hero, faixa, áreas, sobre, números, etapas, FAQ, localização).
 import Base from '../layouts/Base.astro';
+import Cerebro from '../components/Cerebro.astro';
 import Icon from '../components/Icon.astro';
 import Btn from '../components/Btn.astro';
 import Faq from '../components/Faq.astro';
@@ -12,7 +13,6 @@ const st = { 'data-astro-cid-xvvo3qve': '' };
 const ar = { 'data-astro-cid-h5slglmj': '' };
 const card = { 'data-astro-cid-s6kczcl3': '' };
 const ab = { 'data-astro-cid-5gtlsymu': '' };
-const hx = { 'data-astro-cid-h2gzczkc': '' };
 const ap = { 'data-astro-cid-boxoifss': '' };
 
 // Onda calma (no lugar do eletro da referência): amplitude que cresce e diminui, como uma respiração.
@@ -23,11 +23,10 @@ const onda = Array.from({ length: 24 }, (_, i) => {
 
 const iconesMarquee = ['users-round', 'cloud-sun', 'heart-handshake', 'brain', 'ear', 'laptop'];
 const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
-const iconesPassos = ['message-circle', 'armchair', 'compass', 'calendar-check'];
 const numeros = [
-  { valor: '10+', rotulo: 'anos dedicados ao desenvolvimento humano' },
-  { valor: '3', rotulo: 'abordagens terapêuticas' },
-  { valor: '4', rotulo: 'formações acadêmicas' },
+  { valor: '10+', rotulo: 'anos de trajetória' },
+  { valor: '3', rotulo: 'abordagens' },
+  { valor: '4', rotulo: 'formações' },
 ];
 const itensMarquee = [...marquee, ...marquee];
 ---
@@ -108,9 +107,7 @@ const itensMarquee = [...marquee, ...marquee];
     <div class="site-container about-inner" {...ab}>
       <div class="about-grid" {...ab}>
         <div class="about-heart" {...ab}>
-          <div class="heart-experience has-entered" {...hx}>
-            <img class="heart-poster cerebro-img" src="/img/cerebro.webp" alt="" width="800" height="800" loading="lazy" decoding="async" {...hx} />
-          </div>
+          <Cerebro />
         </div>
         <div class="about-content" {...ab}>
           <h2 id="about-title" class="about-title" {...ab}>{pro.nome}</h2>
@@ -157,7 +154,7 @@ const itensMarquee = [...marquee, ...marquee];
         {processo.map((p, i) => (
           <li class="step-card" style={`--stack-index: ${i}`} {...ap}>
             <div class="step-content" {...ap}>
-              <div class="step-figure" {...ap}><Icon name={iconesPassos[i]} size={44} cid="boxoifss" /></div>
+              <div class="step-figure" {...ap}><img src={`/img/icones/passo-icone-${i + 1}.webp`} alt="" width="60" height="60" loading="lazy" decoding="async" {...ap} /></div>
               <div class="step-body" {...ap}><h3 {...ap}>{p.titulo}</h3><p {...ap}>{p.texto}</p></div>
             </div>
             <div class="step-visual" {...ap}><img src={`/img/passos/passo-${i + 1}.webp`} alt="" width="640" height="640" loading="lazy" decoding="async" class="step-visual-image" {...ap} /></div>
@@ -171,7 +168,3 @@ const itensMarquee = [...marquee, ...marquee];
   <Localizacao />
 </Base>
 
-<style is:global>
-  /* O cérebro ocupa o lugar do coração 3D da referência. */
-  .cerebro-img { position: relative !important; aspect-ratio: 1; height: auto !important; mix-blend-mode: lighten; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
-</style>

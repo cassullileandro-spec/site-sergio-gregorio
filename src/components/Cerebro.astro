@@ -1,0 +1,18 @@
+---
+// Cérebro do bloco "sobre", no lugar do coração 3D da referência: mesma linha que se desenha e pulsa (agora uma onda cerebral).
+const c = { 'data-astro-cid-h2gzczkc': '' };
+const onda = 'M0 150 H90 Q98 165 106 150 Q113 132 121 150 Q130 167 139 150 Q149 136 159 150 Q169 163 178 150 Q186 136 193 150 Q205 166 217 150 Q226 136 234 150 Q247 168 259 150 Q269 133 278 150 Q285 170 293 150 Q301 130 310 150 Q318 165 326 150 Q338 134 349 150 Q360 166 370 150 Q380 129 389 150 Q396 172 404 150 Q412 132 420 150 Q430 179 439 150 Q450 122 460 150 Q469 186 478 150 Q489 100 500 150 Q511 194 521 150 Q533 90 546 150 Q554 228 563 150 Q571 56 579 150 Q590 222 602 150 Q612 89 621 150 Q632 204 643 150 Q654 68 664 150 Q673 228 682 150 Q693 86 703 150 Q713 201 723 150 Q735 101 748 150 Q759 183 770 150 Q781 129 792 150 Q805 175 818 150 Q827 127 836 150 Q847 168 858 150 Q868 136 877 150 Q885 165 893 150 Q901 136 910 150 H1000';
+---
+<div class="heart-experience" data-cerebro {...c}>
+  <svg class="heart-ecg" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" focusable="false" {...c}>
+    <path class="ecg-trace" d={onda} pathLength="1000" {...c} />
+    <path class="ecg-pulse" d={onda} pathLength="1000" {...c} />
+  </svg>
+  <img class="heart-poster cerebro-img" src="/img/cerebro.webp" alt="" width="800" height="800" loading="lazy" decoding="async" {...c} />
+</div>
+
+<style is:global>
+  .cerebro-img { position: relative !important; aspect-ratio: 1; height: auto !important; mix-blend-mode: lighten; -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); animation: cerebro-flutua 9s ease-in-out infinite; }
+  @keyframes cerebro-flutua { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-12px) rotate(-1.5deg); } }
+  @media (prefers-reduced-motion: reduce) { .cerebro-img { animation: none; } }
+</style>

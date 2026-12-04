@@ -20,9 +20,9 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
 const imgPilares = ['area-autoconhecimento', 'servico-neuropsicologia', 'area-desenvolvimento-emocional', 'area-relacionamentos'];
 const itensMarquee = [...marquee, ...marquee];
 const numeros = [
-  { valor: '10+', rotulo: 'anos em desenvolvimento humano' },
-  { valor: '3', rotulo: 'abordagens terapêuticas' },
-  { valor: '4', rotulo: 'formações acadêmicas' },
+  { valor: '10+', rotulo: 'anos de trajetória' },
+  { valor: '3', rotulo: 'abordagens' },
+  { valor: '4', rotulo: 'formações' },
 ];
 const imgAbordagens = [
   { src: '/img/cerebro.webp', w: 800, h: 800, alt: 'Ilustração de um cérebro, imagem ilustrativa' },
@@ -40,7 +40,7 @@ const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSl
   <section class="about-section section-padding on-dark about-is-hero" id="sobre" aria-labelledby="about-title" {...ab}>
     <div class="about-bg-wrap" aria-hidden="true" {...ab}>
       <picture class="about-picture" {...ab}>
-        <img src="/img/hero.webp" alt="" width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async" class="about-bg-media" {...ab} />
+        <img src="/img/hero.webp" alt="" width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async" class="about-bg-media sobre-hero-espelho" {...ab} />
       </picture>
     </div>
     <div class="site-container about-inner" {...ab}>
@@ -215,3 +215,10 @@ const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSl
     }));
   });
 </script>
+
+<style is:global>
+  /* A cabeça fica à esquerda olhando para o texto, como o retrato da referência. */
+  @media (min-width: 1024px) { .sobre-hero-espelho { transform: scaleX(-1); object-position: 70% center !important; }
+    /* sem corte reto onde a foto (52%) encontra o fundo preto */
+    .about-is-hero .about-bg-wrap { -webkit-mask-image: linear-gradient(to right, #000 62%, transparent); mask-image: linear-gradient(to right, #000 62%, transparent); } }
+</style>

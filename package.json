@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "build:pages": "SITE_URL=https://cassullileandro-spec.github.io BASE_PATH=/site-sergio-gregorio astro build && BASE_PATH=/site-sergio-gregorio node scripts/base-path.mjs && touch dist/.nojekyll"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

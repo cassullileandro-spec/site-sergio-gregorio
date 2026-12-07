@@ -21,8 +21,8 @@ details[open] .faq-toggle .lucide-minus { display: block; }
   main#conteudo .step-figure { justify-content: center; }
 
   /* Topo das páginas de serviço e de área: menos faixa escura, ícone dentro do cartão, trilha acima dele. */
-  .service-hero[data-astro-cid-qjnkzyix] { padding-top: 250px; }
-  .service-hero .hero-photo { height: 330px; }
+  .service-hero[data-astro-cid-qjnkzyix] { padding-top: 160px; }
+  .service-hero .hero-photo { height: 240px; }
   .service-hero .hero-copy { position: relative; }
   .service-hero .hero-emblem[data-astro-cid-qjnkzyix] { position: static; transform: none; display: block; margin: 0 auto 12px; width: 60px; height: 60px; }
   .service-hero .breadcrumb[data-astro-cid-qjnkzyix] { position: absolute; top: -34px; left: 0; right: 0; }
@@ -34,4 +34,12 @@ details[open] .faq-toggle .lucide-minus { display: block; }
   .floating-booking[data-astro-cid-3lajmgsi] { width: 50px; height: 50px; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
   .floating-booking[data-astro-cid-3lajmgsi] svg { width: 22px; height: 22px; }
   .site-footer { padding-bottom: 84px; }
+}
+
+/* Notebook pequeno (1024–1199px): logo e menu juntos sem encostar. */
+@media (width>=1024px) and (width<=1199px) {
+  .brand-logo[data-astro-cid-qmbhzs4e] { width: 148px; }
+  .primary-nav[data-astro-cid-isef26zo] ul[data-astro-cid-isef26zo] { gap: 12px; }
+  .nav-item[data-astro-cid-isef26zo] { font-size: 14px; }
+  .header-shell[data-astro-cid-isef26zo] { gap: 24px; }
 }

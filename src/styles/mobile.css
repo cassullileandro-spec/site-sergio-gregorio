@@ -1,0 +1,37 @@
+/* Ajustes do site do Sérgio por cima do ref.css (pedido do Leandro, 07/12/2026). */
+
+/* FAQ: só o "+" com a pergunta fechada; "−" quando aberta (vale em todas as larguras). */
+.faq-toggle .lucide-minus { display: none; }
+details[open] .faq-toggle .lucide-plus { display: none; }
+details[open] .faq-toggle .lucide-minus { display: block; }
+
+@media (width<=767px) {
+  /* Centralizado só em títulos e aberturas; listas, FAQ, linha do tempo e blocos com borda/ícone à esquerda. */
+  main#conteudo summary > span:first-child,
+  main#conteudo .faq-answer,
+  main#conteudo .faq-answer p,
+  main#conteudo .digest-grid > div,
+  main#conteudo .digest-grid > div :is(h3, p),
+  main#conteudo .trajectory-list,
+  main#conteudo .trajectory-list :is(li, h3, p, div) { text-align: left; margin-inline: 0; }
+  main#conteudo .location-address { justify-content: flex-start; text-align: left; }
+  main#conteudo .location-address p { margin-inline: 0; }
+
+  main#conteudo .contact-channel, main#conteudo .contact-channel :is(div, span, strong) { text-align: left; }
+  main#conteudo .step-figure { justify-content: center; }
+
+  /* Topo das páginas de serviço e de área: menos faixa escura, ícone dentro do cartão, trilha acima dele. */
+  .service-hero[data-astro-cid-qjnkzyix] { padding-top: 250px; }
+  .service-hero .hero-photo { height: 330px; }
+  .service-hero .hero-copy { position: relative; }
+  .service-hero .hero-emblem[data-astro-cid-qjnkzyix] { position: static; transform: none; display: block; margin: 0 auto 12px; width: 60px; height: 60px; }
+  .service-hero .breadcrumb[data-astro-cid-qjnkzyix] { position: absolute; top: -34px; left: 0; right: 0; }
+
+  /* Linha do ECG ao lado do cérebro: entra e sai suave dentro da tela. */
+  .hero-ecg[data-astro-cid-yodha2z4] { left: 0; right: 0; }
+
+  /* Botão do WhatsApp menor e mais afastado da borda; espaço no fim da página para ele não cobrir nada. */
+  .floating-booking[data-astro-cid-3lajmgsi] { width: 50px; height: 50px; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .floating-booking[data-astro-cid-3lajmgsi] svg { width: 22px; height: 22px; }
+  .site-footer { padding-bottom: 84px; }
+}

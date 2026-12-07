@@ -10,14 +10,14 @@ export const pro = {
   frase: 'Compreender o ser humano é reconhecer que cada história importa.',
   cidade: 'Fortaleza',
   bairro: 'Aldeota',
-  endereco: 'Av. Santos Dumont, 1267 · Aldeota · Fortaleza-CE',
+  endereco: 'Av. Santos Dumont, 1267, sala 807 (entrada pela Rua Isac Meyer, 40) · Aldeota · Fortaleza-CE',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Santos+Dumont,+1267,+Aldeota,+Fortaleza-CE',
   whatsappNumero: '5585998146550',
   whatsappExibicao: '(85) 99814-6550',
   email: 'sergiogregoriopsi@gmail.com',
   instagram: 'https://www.instagram.com/psicologosergiogregorio/',
   instagramUser: '@psicologosergiogregorio',
-  horarios: 'Horários a confirmar',
+  horarios: 'Presencial: segunda, 13h às 22h, e quarta, 7h às 12h. Online: terça, quinta e sexta, 8h às 20h.',
   site: 'https://www.psicologosergiogregorio.com.br',
 };
 
@@ -321,7 +321,7 @@ export const servicos: Servico[] = [
       'Encontros periódicos de orientação com a família.',
     ],
     faq: [
-      { p: 'A partir de que idade atende?', r: 'A idade é combinada no primeiro contato, conforme a demanda. Chame no WhatsApp para conversar.' },
+      { p: 'A partir de que idade atende?', r: 'A partir de 5 anos. Chame no WhatsApp para conversar sobre a demanda da criança.' },
       { p: 'Os pais participam das sessões?', r: 'A participação da família é combinada conforme a idade e a necessidade de cada caso.' },
       { p: 'Precisa de autorização dos responsáveis?', r: 'Sim. O atendimento de crianças e adolescentes começa com a autorização de pelo menos um responsável.' },
     ],
@@ -392,10 +392,11 @@ export const servicos: Servico[] = [
 
 export const faqGeral: Faq[] = [
   { p: 'Como agendar uma sessão?', r: 'Pelo WhatsApp (85) 99814-6550. Você tira dúvidas, conversa sobre a demanda e escolhe um horário.' },
-  { p: 'Onde é o consultório?', r: 'Na Av. Santos Dumont, 1267, Aldeota, Fortaleza-CE. Também há atendimento online.' },
-  { p: 'Atende crianças, adolescentes e adultos?', r: 'Sim. O acompanhamento é adaptado a cada fase da vida, com participação da família quando necessário.' },
+  { p: 'Onde é o consultório?', r: 'No Centro Comercial Barros Leal, Av. Santos Dumont, 1267, sala 807 (8º andar), Aldeota, Fortaleza-CE. A entrada é pela Rua Isac Meyer, 40, atrás da Drogasil, no início da Santos Dumont. Também há atendimento online.' },
+  { p: 'Quais são os horários?', r: 'Presencial na Aldeota: segunda, das 13h às 22h, e quarta, das 7h às 12h. Online: terça, quinta e sexta, das 8h às 20h. Os horários livres são combinados pelo WhatsApp.' },
+  { p: 'Atende crianças, adolescentes e adultos?', r: 'Sim, crianças a partir de 5 anos, adolescentes e adultos. O acompanhamento é adaptado a cada fase da vida, com participação da família quando necessário.' },
   { p: 'Como é a primeira sessão?', r: 'É um momento de acolhimento: você conta o que trouxe você até aqui e tira dúvidas sobre como o acompanhamento funciona.' },
-  { p: 'Atende por convênio?', r: 'Informações sobre valores e convênios são passadas pelo WhatsApp.' }, 
+  { p: 'Atende por convênio?', r: 'Não. O atendimento é particular, com pagamento por PIX, dinheiro ou cartão de débito e crédito. Os valores são informados pelo WhatsApp.' },
   { p: 'Qual abordagem é usada?', r: 'Psicoterapia de orientação analítica, TCC e DBT. A escolha considera a demanda e as características de cada pessoa.' },
   { p: 'A psicoterapia substitui o psiquiatra?', r: 'Não. São cuidados diferentes que podem caminhar juntos quando há indicação.' },
   { p: 'O que é falado na sessão fica em sigilo?', r: 'Sim. O sigilo é garantido pelo Código de Ética Profissional do Psicólogo, com exceções previstas para situações de risco.' },
@@ -403,9 +404,10 @@ export const faqGeral: Faq[] = [
 ];
 
 export const formacao = [
-  { ano: '', titulo: 'Graduação em Psicologia', local: 'Instituição a confirmar' },
+  { ano: '', titulo: 'Graduação em Psicologia', local: 'Universidade de Fortaleza (Unifor), 2019' },
   { ano: '', titulo: 'Graduação em Filosofia', local: 'Universidade Estadual do Ceará (UECE)' },
   { ano: '', titulo: 'Graduação em Ciências da Religião', local: 'Universidade Estadual Vale do Acaraú (UVA)' },
+  { ano: '', titulo: 'Pós-graduação em Neuropsicologia', local: 'UNESC, 360 h, 2023' },
   { ano: '', titulo: 'Estudos em DBT', local: 'Terapia Comportamental Dialética' },
 ];
 

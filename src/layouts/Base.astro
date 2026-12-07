@@ -29,7 +29,7 @@ const negocio = {
   url: new URL(import.meta.env.BASE_URL, Astro.site).href,
   telephone: '+55 85 99814-6550',
   email: pro.email,
-  address: { '@type': 'PostalAddress', streetAddress: 'Av. Santos Dumont, 1267', addressLocality: 'Fortaleza', addressRegion: 'CE', addressCountry: 'BR' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Av. Santos Dumont, 1267, sala 807', addressLocality: 'Fortaleza', postalCode: '60150-161', addressRegion: 'CE', addressCountry: 'BR' },
   areaServed: 'Fortaleza',
   sameAs: [pro.instagram],
   founder: { '@type': 'Person', name: pro.nome, jobTitle: 'Psicólogo clínico', identifier: pro.crp },
@@ -148,7 +148,7 @@ const cta = whatsapp();
           </nav>
           <div class="footer-column" {...f}>
             <h2 {...f}>Onde atendo</h2>
-            <a class="footer-contact-item" href={pro.mapsUrl} target="_blank" rel="noopener noreferrer" {...f}><Icon name="map-pin" cid="oenwriqq" /><span {...f}><strong {...f}>Consultório na Aldeota</strong>Av. Santos Dumont, 1267<br {...f} />Aldeota • Fortaleza/CE</span></a>
+            <a class="footer-contact-item" href={pro.mapsUrl} target="_blank" rel="noopener noreferrer" {...f}><Icon name="map-pin" cid="oenwriqq" /><span {...f}><strong {...f}>Consultório na Aldeota</strong>Av. Santos Dumont, 1267, sala 807<br {...f} />Aldeota • Fortaleza/CE</span></a>
             <h2 class="footer-sub-heading" {...f}>Agendamento</h2>
             <a class="footer-contact-item" href={cta} target="_blank" rel="noopener noreferrer" {...f}><Icon name="calendar-days" cid="oenwriqq" /><span {...f}><strong {...f}>WhatsApp</strong>{pro.whatsappExibicao}</span></a>
             <a class="footer-contact-item" href={`mailto:${pro.email}`} {...f}><Icon name="mail" cid="oenwriqq" /><span class="footer-email" {...f}>{pro.email}</span></a>

@@ -18,7 +18,7 @@ export const pro = {
   instagram: 'https://www.instagram.com/psicologosergiogregorio/',
   instagramUser: '@psicologosergiogregorio',
   horarios: 'Horários a confirmar',
-  site: 'https://psicologosergiogregorio.com.br',
+  site: 'https://www.psicologosergiogregorio.com.br',
 };
 
 export const whatsapp = (texto = 'Olá, Sérgio! Vim pelo site e gostaria de saber os horários disponíveis para atendimento.') =>

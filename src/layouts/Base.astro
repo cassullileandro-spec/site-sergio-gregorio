@@ -30,6 +30,10 @@ const negocio = {
   telephone: '+55 85 99814-6550',
   email: pro.email,
   address: { '@type': 'PostalAddress', streetAddress: 'Av. Santos Dumont, 1267, sala 807', addressLocality: 'Fortaleza', postalCode: '60150-161', addressRegion: 'CE', addressCountry: 'BR' },
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Monday', opens: '13:00', closes: '22:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Wednesday', opens: '07:00', closes: '12:00' },
+  ],
   areaServed: 'Fortaleza',
   sameAs: [pro.instagram],
   founder: { '@type': 'Person', name: pro.nome, jobTitle: 'Psicólogo clínico', identifier: pro.crp },

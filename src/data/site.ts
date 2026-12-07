@@ -4,9 +4,9 @@
 export const pro = {
   nome: 'Sérgio da Silva Gregório',
   nomeCurto: 'Sérgio Gregório',
-  titulo: 'Psicólogo Clínico | Neuropsicólogo',
+  titulo: 'Psicólogo clínico',
   crp: 'CRP 11/15165',
-  linha: 'Psicologia, Neuropsicologia e Desenvolvimento Humano',
+  linha: 'Psicologia clínica e desenvolvimento humano',
   frase: 'Compreender o ser humano é reconhecer que cada história importa.',
   cidade: 'Fortaleza',
   bairro: 'Aldeota',
@@ -35,7 +35,7 @@ export const marquee = [
 
 export const pilares = [
   { titulo: 'Escuta qualificada', texto: 'Cada atendimento começa pela sua história, seus contextos e suas relações.' },
-  { titulo: 'Base científica', texto: 'Psicologia clínica e neuropsicologia como fundamento do cuidado.' },
+  { titulo: 'Base científica', texto: 'Psicologia clínica e abordagens reconhecidas como fundamento do cuidado.' },
   { titulo: 'Olhar humano', texto: 'Formação em Filosofia e Ciências da Religião ampliando a compreensão da experiência humana.' },
   { titulo: 'Cuidado singular', texto: 'Abordagem e recursos escolhidos conforme a necessidade de cada pessoa.' },
 ];
@@ -385,25 +385,6 @@ export const servicos: Servico[] = [
       { p: 'O atendimento online tem a mesma qualidade?', r: 'O cuidado, o sigilo e a ética são os mesmos. A escolha entre online e presencial é conversada conforme cada caso.' },
     ],
   },
-  {
-    slug: 'neuropsicologia',
-    nome: 'Neuropsicologia',
-    curto: 'Formação que amplia a compreensão do comportamento.',
-    resumo: 'A Neuropsicologia estuda a relação entre o funcionamento do cérebro, as funções cognitivas e o comportamento. A formação do Sérgio em avaliação e reabilitação neuropsicológica pela UNESC amplia o olhar clínico sobre atenção, memória, funções executivas e desenvolvimento.',
-    paraQuem: [
-      { titulo: 'Funções cognitivas', texto: 'Atenção, memória, linguagem e funções executivas.' },
-      { titulo: 'Desenvolvimento', texto: 'Como o desenvolvimento cognitivo se relaciona com emoções e comportamento.' },
-      { titulo: 'Olhar integrado', texto: 'A clínica considerando aspectos emocionais e cognitivos juntos.' },
-      { titulo: 'Reabilitação', texto: 'Conhecimento sobre estratégias de reabilitação neuropsicológica.' },
-    ],
-    comoFunciona: [
-      'Na psicoterapia, o conhecimento em neuropsicologia ajuda a compreender cada caso de forma mais ampla.',
-      'A avaliação neuropsicológica não está disponível no momento.',
-    ],
-    faq: [
-      { p: 'Você faz avaliação neuropsicológica?', r: 'Não no momento. Hoje o atendimento é de psicoterapia. A formação em neuropsicologia faz parte do olhar clínico.' },
-    ],
-  },
 ];
 
 export const faqGeral: Faq[] = [
@@ -420,7 +401,6 @@ export const faqGeral: Faq[] = [
 
 export const formacao = [
   { ano: '', titulo: 'Graduação em Psicologia', local: 'Instituição a confirmar' }, // TODO
-  { ano: '', titulo: 'Especialização em Neuropsicologia', local: 'Avaliação e reabilitação neuropsicológica · UNESC' },
   { ano: '', titulo: 'Graduação em Filosofia', local: 'Universidade Estadual do Ceará (UECE)' },
   { ano: '', titulo: 'Graduação em Ciências da Religião', local: 'Universidade Estadual Vale do Acaraú (UVA)' },
   { ano: '', titulo: 'Formação em DBT', local: 'Terapia Comportamental Dialética' }, // TODO: nome do curso

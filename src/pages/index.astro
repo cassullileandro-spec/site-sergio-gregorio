@@ -26,13 +26,13 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
 const numeros = [
   { valor: '10+', rotulo: 'anos de trajetória' },
   { valor: '3', rotulo: 'abordagens' },
-  { valor: '4', rotulo: 'formações' },
+  { valor: '3', rotulo: 'formações' },
 ];
 const itensMarquee = [...marquee, ...marquee];
 ---
 <Base
   title="Sérgio Gregório · Psicólogo na Aldeota, Fortaleza | CRP 11/15165"
-  description="Psicoterapia para crianças, adolescentes e adultos na Aldeota, em Fortaleza, e online. Sérgio da Silva Gregório, psicólogo clínico e neuropsicólogo, CRP 11/15165."
+  description="Psicoterapia para crianças, adolescentes e adultos na Aldeota, em Fortaleza, e online. Sérgio da Silva Gregório, psicólogo clínico, CRP 11/15165."
   overlay
   mainClass="defer-rendering"
 >
@@ -52,7 +52,7 @@ const itensMarquee = [...marquee, ...marquee];
     </div>
     <div class="site-container hero-inner" {...hero}>
       <div class="hero-content" {...hero}>
-        <p class="hero-identification" {...hero}>{pro.nome} · PSICÓLOGO · {pro.crp} · Neuropsicologia</p>
+        <p class="hero-identification" {...hero}>{pro.nome} · Psicólogo clínico · {pro.crp}</p>
         <h1 id="hero-title" {...hero}>Psicólogo na Aldeota, para crianças, adolescentes e adultos.</h1>
         <p class="hero-subtitle" {...hero}>Psicoterapia com escuta qualificada e base científica. Atendimento presencial em Fortaleza (CE) e online, com abordagem escolhida conforme a necessidade de cada pessoa.</p>
         <div class="hero-actions" {...hero}>
@@ -112,7 +112,7 @@ const itensMarquee = [...marquee, ...marquee];
         <div class="about-content" {...ab}>
           <h2 id="about-title" class="about-title" {...ab}>{pro.nome}</h2>
           <h3 class="about-subtitle" {...ab}>{pro.titulo}</h3>
-          <p class="about-intro" {...ab}>Psicologia, neuropsicologia e desenvolvimento humano. Com formação também em Filosofia e Ciências da Religião, Sérgio olha para cada pessoa considerando sua história, seus contextos e suas relações. A abordagem é escolhida conforme a necessidade de cada caso, entre a psicoterapia de orientação analítica, a TCC e a DBT.</p>
+          <p class="about-intro" {...ab}>Psicologia clínica e desenvolvimento humano. Com formação também em Filosofia e Ciências da Religião, Sérgio olha para cada pessoa considerando sua história, seus contextos e suas relações. A abordagem é escolhida conforme a necessidade de cada caso, entre a psicoterapia de orientação analítica, a TCC e a DBT.</p>
           <div class="highlights-grid" {...ab}>
             {pilares.map((p, i) => (
               <article class="highlight-card" {...ab}>
@@ -122,7 +122,7 @@ const itensMarquee = [...marquee, ...marquee];
             ))}
           </div>
           <div class="about-footer" {...ab}>
-            <p class="credentials" {...ab}>PSICÓLOGO · {pro.crp} · Especialização em Neuropsicologia (UNESC)</p>
+            <p class="credentials" {...ab}>Psicólogo clínico · {pro.crp}</p>
             <Btn href="/sobre/" variant="secondary" cid="5gtlsymu">Conhecer a trajetória</Btn>
           </div>
         </div>

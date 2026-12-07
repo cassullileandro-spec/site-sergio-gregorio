@@ -10,14 +10,14 @@ export const pro = {
   frase: 'Compreender o ser humano é reconhecer que cada história importa.',
   cidade: 'Fortaleza',
   bairro: 'Aldeota',
-  endereco: 'Av. Santos Dumont, 1267 · Aldeota · Fortaleza-CE', // a confirmar: sala e CEP
+  endereco: 'Av. Santos Dumont, 1267 · Aldeota · Fortaleza-CE',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Santos+Dumont,+1267,+Aldeota,+Fortaleza-CE',
   whatsappNumero: '5585998146550',
   whatsappExibicao: '(85) 99814-6550',
   email: 'sergiogregoriopsi@gmail.com',
   instagram: 'https://www.instagram.com/psicologosergiogregorio/',
   instagramUser: '@psicologosergiogregorio',
-  horarios: 'Horários a confirmar', // TODO: pedir ao Sérgio
+  horarios: 'Horários a confirmar',
   site: 'https://psicologosergiogregorio.com.br',
 };
 
@@ -323,6 +323,7 @@ export const servicos: Servico[] = [
     faq: [
       { p: 'A partir de que idade atende?', r: 'A idade é combinada no primeiro contato, conforme a demanda. Chame no WhatsApp para conversar.' },
       { p: 'Os pais participam das sessões?', r: 'A participação da família é combinada conforme a idade e a necessidade de cada caso.' },
+      { p: 'Precisa de autorização dos responsáveis?', r: 'Sim. O atendimento de crianças e adolescentes começa com a autorização de pelo menos um responsável.' },
     ],
   },
   {
@@ -343,6 +344,7 @@ export const servicos: Servico[] = [
     ],
     faq: [
       { p: 'O que é conversado na sessão fica em sigilo?', r: 'Sim. O sigilo é garantido pelo Código de Ética, com exceções previstas em lei para situações de risco.' },
+      { p: 'Precisa de autorização dos responsáveis?', r: 'Sim. O atendimento de crianças e adolescentes começa com a autorização de pelo menos um responsável.' },
     ],
   },
   {
@@ -378,11 +380,12 @@ export const servicos: Servico[] = [
     ],
     comoFunciona: [
       'Agendamento pelo WhatsApp, como no presencial.',
-      'Sessão por videochamada em plataforma segura.',
+      'Sessão por videochamada, na plataforma informada a você antes da primeira sessão, junto com os cuidados de sigilo.',
       'Escolha um lugar reservado e com boa conexão.',
     ],
     faq: [
-      { p: 'O atendimento online tem a mesma qualidade?', r: 'O cuidado, o sigilo e a ética são os mesmos. A escolha entre online e presencial é conversada conforme cada caso.' },
+      { p: 'Como funciona o atendimento online?', r: 'O cuidado, o sigilo e a ética são os mesmos do presencial. A escolha entre online e presencial é conversada conforme cada caso.' },
+      { p: 'Crianças e adolescentes podem ser atendidos online?', r: 'Depende da idade e da demanda. A possibilidade é avaliada caso a caso, com o responsável.' },
     ],
   },
 ];
@@ -392,18 +395,18 @@ export const faqGeral: Faq[] = [
   { p: 'Onde é o consultório?', r: 'Na Av. Santos Dumont, 1267, Aldeota, Fortaleza-CE. Também há atendimento online.' },
   { p: 'Atende crianças, adolescentes e adultos?', r: 'Sim. O acompanhamento é adaptado a cada fase da vida, com participação da família quando necessário.' },
   { p: 'Como é a primeira sessão?', r: 'É um momento de acolhimento: você conta o que trouxe você até aqui e tira dúvidas sobre como o acompanhamento funciona.' },
-  { p: 'Atende por convênio?', r: 'Informações sobre valores e convênios são passadas pelo WhatsApp.' }, // TODO: confirmar com o Sérgio
+  { p: 'Atende por convênio?', r: 'Informações sobre valores e convênios são passadas pelo WhatsApp.' }, 
   { p: 'Qual abordagem é usada?', r: 'Psicoterapia de orientação analítica, TCC e DBT. A escolha considera a demanda e as características de cada pessoa.' },
   { p: 'A psicoterapia substitui o psiquiatra?', r: 'Não. São cuidados diferentes que podem caminhar juntos quando há indicação.' },
   { p: 'O que é falado na sessão fica em sigilo?', r: 'Sim. O sigilo é garantido pelo Código de Ética Profissional do Psicólogo, com exceções previstas para situações de risco.' },
-  { p: 'Estou em crise. O que faço?', r: 'Em situação de risco, procure ajuda imediata: CVV 188 (24 horas, gratuito), SAMU 192 ou o pronto-atendimento mais próximo.' },
+  { p: 'Estou em crise. O que faço?', r: 'Em situação de risco, procure ajuda imediata: CVV 188 (24 horas, gratuito), SAMU 192, um CAPS, a UPA 24h ou o pronto-socorro mais próximo.' },
 ];
 
 export const formacao = [
-  { ano: '', titulo: 'Graduação em Psicologia', local: 'Instituição a confirmar' }, // TODO
+  { ano: '', titulo: 'Graduação em Psicologia', local: 'Instituição a confirmar' },
   { ano: '', titulo: 'Graduação em Filosofia', local: 'Universidade Estadual do Ceará (UECE)' },
   { ano: '', titulo: 'Graduação em Ciências da Religião', local: 'Universidade Estadual Vale do Acaraú (UVA)' },
-  { ano: '', titulo: 'Formação em DBT', local: 'Terapia Comportamental Dialética' }, // TODO: nome do curso
+  { ano: '', titulo: 'Estudos em DBT', local: 'Terapia Comportamental Dialética' },
 ];
 
 export const areaPorSlug = (s: string) => areas.find((a) => a.slug === s)!;

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://psicologosergiogregorio.com.br/sitemap-index.xml

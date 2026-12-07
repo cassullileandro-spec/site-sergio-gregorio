@@ -1,29 +1,22 @@
 # Site · Sérgio Gregório
 
 O site novo do Sérgio, feito em Astro e estático.
-Copia a UI/UX do drmarcelopedrocardio.com.br: o CSS está em `src/styles/ref.css` (recolorido para #004E64 e #25A18E) e os scripts do menu, dos contadores, do carrossel, do botão flutuante e do mapa estão em `src/scripts/site.js`. Os seletores do CSS usam atributos `data-astro-cid-*`, então a marcação de cada seção repete esses atributos da referência. Para mexer numa seção, mantenha as classes e os atributos.
+O CSS está em `src/styles/ref.css` (com ajustes em `src/styles/mobile.css`) e os scripts do menu, dos contadores, do carrossel, do botão flutuante e do mapa estão em `src/scripts/site.js`. Os seletores do CSS usam atributos `data-astro-cid-*`: para mexer numa seção, mantenha as classes e os atributos.
 
 - Rodar: `npm run dev` (ou, na pasta do projeto, a configuração `site-sergio` em `.claude/launch.json`, porta 4329)
 - Gerar: `npm run build`, que cria a pasta `dist/`, pronta para Vercel, Netlify ou qualquer hospedagem estática
 - Conteúdo: tudo em `src/data/site.ts`
 
-## Pendências (todas dependem do Sérgio)
+## Pendências
 
-- Fotos: hoje o topo usa `public/img/hero.webp` (cabeça de vidro gerada por IA) e o bloco "sobre" usa `cerebro.webp`. Quando chegarem as fotos reais, trocar pelo retrato dele (topo da home, cartão do FAQ) e pensar na galeria do consultório, que ficou de fora.
-- Logotipo: `src/components/Logo.astro` é uma marca provisória em texto.
-- Link da videochamada do atendimento online "enviado pelo WhatsApp" (texto da página Consulta): confirmar.
-- Horários, convênios e valores (`horarios` e o `faqGeral` em `site.ts`).
-- Instituição da graduação em Psicologia, e o nome do curso de DBT.
-- Se "especialista em Neuropsicologia" pode ser usado (precisa de título registrado no CRP).
-- Sala e CEP do endereço.
-- Publicar e apontar o domínio psicologosergiogregorio.com.br (Fase 2).
+Ficam no controle interno do projeto, fora deste repositório.
 
-## Diferenças em relação ao site de referência (CFP)
+## Regras de conteúdo (CFP)
 
-- **Depoimentos:** a referência tem, este não. O CFP proíbe depoimento de paciente em propaganda.
-- **Números de satisfação:** saíram. A faixa de números usa só fatos (anos de trabalho, públicos atendidos, formatos de atendimento).
-- **Bloco de urgência:** em vez do SAMU sozinho, mostra o CVV 188 e o SAMU 192.
-- **Agendamento:** pelo WhatsApp, em vez do widget do Doctoralia.
+- **Depoimentos:** nenhum. O CFP proíbe depoimento de paciente em propaganda.
+- **Números de satisfação:** nenhum. A faixa de números usa só fatos (anos de trabalho, públicos atendidos, formatos de atendimento).
+- **Bloco de urgência:** mostra o CVV 188 e o SAMU 192.
+- **Agendamento:** pelo WhatsApp.
 - **Blog:** ainda não existe; fica para quando houver artigos de verdade.
 
 ## Publicar no GitHub Pages

@@ -1,0 +1,4 @@
+// robots.txt com o endereço do sitemap no host em que o site estiver publicado.
+import type { APIRoute } from 'astro';
+export const GET: APIRoute = ({ site }) =>
+  new Response(`User-agent: *\nAllow: /\n\nSitemap: ${new URL(`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}sitemap-index.xml`, site).href}\n`, { headers: { 'Content-Type': 'text/plain' } });

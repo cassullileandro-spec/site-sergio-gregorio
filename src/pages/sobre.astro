@@ -20,14 +20,14 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
 const imgPilares = ['area-autoconhecimento', 'pilar-base-cientifica', 'area-desenvolvimento-emocional', 'area-relacionamentos'];
 const itensMarquee = [...marquee, ...marquee];
 const numeros = [
-  { valor: '10+', rotulo: 'anos de trajetória' },
+  { valor: '10+', rotulo: 'anos no desenvolvimento humano' },
   { valor: '3', rotulo: 'abordagens' },
-  { valor: '3', rotulo: 'formações' },
+  { valor: '3', rotulo: 'graduações' },
 ];
 const imgAbordagens = [
   { src: '/img/cerebro.webp', w: 800, h: 800, alt: 'Ilustração de um cérebro, imagem ilustrativa' },
   { src: '/img/passos/passo-3.webp', w: 640, h: 640, alt: 'Caderno de anotações e xícara de chá, imagem ilustrativa' },
-  { src: '/img/passos/passo-2.webp', w: 640, h: 640, alt: 'Duas poltronas e uma xícara de chá, imagem ilustrativa' },
+  { src: '/img/passos/passo-2.webp', w: 640, h: 640, alt: 'Duas poltronas e duas xícaras numa sala clara, imagem ilustrativa' },
 ];
 const paraQuem = servicos;
 const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSlug);
@@ -123,6 +123,7 @@ const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSl
           {imgAbordagens.map((m, i) => (
             <div class:list={['experience-image', { 'is-active': i === 0 }]} data-experience-image={i} {...ex}>
               <img src={m.src} alt="" width={m.w} height={m.h} loading="lazy" decoding="async" {...ex} />
+              {m.src.includes('passo-2') && <span class="img-aviso img-aviso-sobre" {...ex}>Imagem ilustrativa</span>}
             </div>
           ))}
         </div>

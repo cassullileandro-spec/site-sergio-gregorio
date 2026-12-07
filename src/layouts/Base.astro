@@ -25,8 +25,8 @@ const mainAttrs = mainCid ? { [`data-astro-cid-${mainCid}`]: '' } : {};
 const negocio = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: `${pro.nome} · Psicólogo em ${pro.cidade}`,
-  url: pro.site,
+  name: pro.nome,
+  url: new URL(import.meta.env.BASE_URL, Astro.site).href,
   telephone: '+55 85 99814-6550',
   email: pro.email,
   address: { '@type': 'PostalAddress', streetAddress: 'Av. Santos Dumont, 1267', addressLocality: 'Fortaleza', addressRegion: 'CE', addressCountry: 'BR' },

@@ -27,7 +27,7 @@ const numeros = [
 const imgAbordagens = [
   { src: '/img/cerebro.webp', w: 800, h: 800, alt: 'Ilustração de um cérebro, imagem ilustrativa' },
   { src: '/img/passos/passo-3.webp', w: 640, h: 640, alt: 'Caderno de anotações e xícara de chá, imagem ilustrativa' },
-  { src: '/img/passos/passo-2.webp', w: 640, h: 640, alt: 'Duas poltronas e duas xícaras numa sala clara, imagem ilustrativa' },
+  { src: '/img/consulta-sergio.webp', w: 640, h: 640, alt: 'Sérgio Gregório conversando sentado numa poltrona de consultório, imagem ilustrativa' },
 ];
 const paraQuem = servicos;
 const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSlug);
@@ -40,7 +40,7 @@ const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSl
   <section class="about-section section-padding on-dark about-is-hero" id="sobre" aria-labelledby="about-title" {...ab}>
     <div class="about-bg-wrap" aria-hidden="true" {...ab}>
       <picture class="about-picture" {...ab}>
-        <img src="/img/hero.webp" alt="" width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async" class="about-bg-media sobre-hero-espelho" {...ab} />
+        <img src="/img/hero-sobre.webp" alt="" width="1600" height="1067" loading="eager" fetchpriority="high" decoding="async" class="about-bg-media" {...ab} />
       </picture>
     </div>
     <div class="site-container about-inner" {...ab}>
@@ -123,7 +123,7 @@ const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSl
           {imgAbordagens.map((m, i) => (
             <div class:list={['experience-image', { 'is-active': i === 0 }]} data-experience-image={i} {...ex}>
               <img src={m.src} alt="" width={m.w} height={m.h} loading="lazy" decoding="async" {...ex} />
-              {m.src.includes('passo-2') && <span class="img-aviso img-aviso-sobre" {...ex}>Imagem ilustrativa</span>}
+              {m.src.includes('consulta-sergio') && <span class="img-aviso img-aviso-sobre" {...ex}>Imagem ilustrativa</span>}
             </div>
           ))}
         </div>
@@ -218,8 +218,8 @@ const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSl
 </script>
 
 <style is:global>
-  /* A cabeça fica à esquerda olhando para o texto, como o retrato da referência. */
-  @media (min-width: 1024px) { .sobre-hero-espelho { transform: scaleX(-1); object-position: 70% center !important; }
+  /* Foto do Sérgio à esquerda, olhando para o texto. */
+  @media (min-width: 1024px) {
     /* sem corte reto onde a foto (52%) encontra o fundo preto */
     .about-is-hero .about-bg-wrap { -webkit-mask-image: linear-gradient(to right, #000 62%, transparent); mask-image: linear-gradient(to right, #000 62%, transparent); } }
 </style>

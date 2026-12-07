@@ -11,7 +11,8 @@ export const pro = {
   cidade: 'Fortaleza',
   bairro: 'Aldeota',
   endereco: 'Av. Santos Dumont, 1267, sala 807 (entrada pela Rua Isac Meyer, 40) · Aldeota · Fortaleza-CE',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Av.+Santos+Dumont,+1267,+Aldeota,+Fortaleza-CE',
+  // Perfil do Sérgio no Google (com as avaliações), não só o prédio.
+  mapsUrl: 'https://www.google.com/maps?cid=2404614694525486096',
   whatsappNumero: '5585998146550',
   whatsappExibicao: '(85) 99814-6550',
   email: 'sergiogregoriopsi@gmail.com',

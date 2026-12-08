@@ -26,7 +26,7 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
 ---
 <Base
   title={`${area.nome} em Fortaleza | Psicólogo Sérgio Gregório`}
-  description={`${area.resumo} Psicólogo na Aldeota, Fortaleza, presencial e online.`}
+  description={(() => { const suf = ' Psicólogo na Aldeota, Fortaleza, e online.'; const f = area.resumo.split(/(?<=\.)\s/)[0]; return f.length + suf.length <= 160 ? f + suf : f.slice(0, 158 - suf.length).replace(/\s+\S*$/, '') + '…' + suf; })()}
 >
   <article class="prevention-page" {...p}>
     <header class="service-hero on-dark" style="--hero-position:70% 12%;--hero-mobile-position:70% 0%;--hero-copy-width:55%" {...hx}>

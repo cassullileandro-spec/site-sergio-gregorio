@@ -17,7 +17,7 @@ const ca = { 'data-astro-cid-jhzwbbuy': '' };
 
 const iconesMarquee = ['users-round', 'cloud-sun', 'heart-handshake', 'brain', 'ear', 'laptop'];
 const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
-const imgPilares = ['area-autoconhecimento', 'pilar-base-cientifica', 'area-desenvolvimento-emocional', 'area-relacionamentos'];
+const imgPilares = ['area-autoconhecimento', 'servico-neuropsicologia', 'area-desenvolvimento-emocional', 'area-relacionamentos'];
 const itensMarquee = [...marquee, ...marquee];
 const numeros = [
   { valor: '10+', rotulo: 'anos no desenvolvimento humano' },
@@ -29,12 +29,12 @@ const imgAbordagens = [
   { src: '/img/passos/passo-3.webp', w: 640, h: 640, alt: 'Caderno de anotações e xícara de chá, imagem ilustrativa' },
   { src: '/img/consulta-sergio.webp', w: 640, h: 640, alt: 'Sérgio Gregório conversando sentado numa poltrona de consultório, imagem ilustrativa' },
 ];
-const paraQuem = servicos;
+const paraQuem = servicos.filter((s) => s.slug !== 'neuropsicologia');
 const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSlug);
 ---
 <Base
   title="Sobre Sérgio da Silva Gregório | Psicólogo em Fortaleza"
-  description="Conheça a trajetória de Sérgio da Silva Gregório, psicólogo clínico (CRP 11/15165), com formação em Psicologia, Filosofia e Ciências da Religião."
+  description="Conheça a trajetória de Sérgio da Silva Gregório, psicólogo clínico e neuropsicólogo (CRP 11/15165), com formação em Neuropsicologia, Filosofia e Ciências da Religião."
   mainCid="hr2hunob"
 >
   <section class="about-section section-padding on-dark about-is-hero" id="sobre" aria-labelledby="about-title" {...ab}>
@@ -50,10 +50,10 @@ const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSl
           <nav class="about-breadcrumb" aria-label="Você está em" {...ab}>
             <a href="/" {...ab}>Início</a><span {...ab}>/</span><span aria-current="page" {...ab}>Sobre</span>
           </nav>
-          <p class="hero-credentials" {...ab}>{pro.nome} · Psicólogo clínico · {pro.crp}</p>
+          <p class="hero-credentials" {...ab}>{pro.nome} · PSICÓLOGO · {pro.crp} · Neuropsicologia</p>
           <h1 id="about-title" class="about-title" {...ab}>{pro.nomeCurto}</h1>
           <h2 class="about-subtitle" {...ab}>Psicólogo em Fortaleza, com um olhar integrado sobre o ser humano</h2>
-          <p class="about-intro" {...ab}>Psicólogo clínico, com uma trajetória dedicada à compreensão do comportamento humano, da saúde mental e do desenvolvimento humano. {pro.frase}</p>
+          <p class="about-intro" {...ab}>Psicólogo clínico e neuropsicólogo, com uma trajetória dedicada à compreensão do comportamento humano, da saúde mental e do desenvolvimento humano. {pro.frase}</p>
           <div class="hero-schedule" {...ab}>
             <Btn href={whatsapp()} icon="calendar-days">Agendar sessão</Btn>
           </div>
@@ -97,7 +97,7 @@ const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSl
     <div class="site-container trajectory-layout" {...tr}>
       <div class="trajectory-heading" {...tr}>
         <h2 id="trajectory-title" {...tr}>Uma trajetória<br {...tr} /> dedicada à<br {...tr} /> <span {...tr}>compreensão do ser humano.</span></h2>
-        <p {...tr}>Psicologia, Filosofia e Ciências da Religião: mais de dez anos no campo do desenvolvimento humano.</p>
+        <p {...tr}>Psicologia, Neuropsicologia e Ciências Humanas: mais de dez anos no campo do desenvolvimento humano.</p>
         <a href="#abordagens" {...tr}>Conheça as abordagens <span aria-hidden="true" {...tr}>↓</span></a>
       </div>
       <ol class="trajectory-list" {...tr}>
@@ -140,7 +140,7 @@ const cuidados = ['ansiedade', 'depressao', 'regulacao-emocional'].map(areaPorSl
               </div>
             </details>
           ))}
-          <p class="experience-takeaway" {...ex}>A formação em Filosofia e Ciências da Religião amplia o olhar clínico em cada uma delas.</p>
+          <p class="experience-takeaway" {...ex}>A formação em Neuropsicologia, Filosofia e Ciências da Religião amplia o olhar clínico em cada uma delas.</p>
         </div>
       </div>
     </div>

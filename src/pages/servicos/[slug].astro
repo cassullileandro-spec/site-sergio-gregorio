@@ -11,9 +11,10 @@ export function getStaticPaths() {
   return servicos.map((s) => ({ params: { slug: s.slug }, props: { servico: s } }));
 }
 const { servico } = Astro.props as { servico: Servico };
+const ehNeuro = servico.slug === 'neuropsicologia';
 const msg = `Olá, Sérgio! Vim pelo site, pela página de ${servico.nome}, e gostaria de saber os horários disponíveis.`;
 const agendar = whatsapp(msg);
-const rotuloAgendar = 'Agendar sessão';
+const rotuloAgendar = ehNeuro ? 'Agendar psicoterapia' : 'Agendar sessão';
 const icone = `/img/icones/servico-${servico.slug}.webp`;
 
 const sh = { 'data-astro-cid-qjnkzyix': '' };
@@ -21,7 +22,14 @@ const pg = { 'data-astro-cid-ph2xne7k': '' };
 const card = { 'data-astro-cid-s6kczcl3': '' };
 
 const iconesParaQuem = ['heart-handshake', 'sprout', 'users-round', 'brain', 'ear', 'compass'];
-const resumo = [
+// Neuropsicologia: fala da formação e do olhar clínico, sem oferecer avaliação neuropsicológica.
+const resumo = ehNeuro
+  ? [
+      { t: 'O que é', d: servico.curto },
+      { t: 'Na prática', d: 'O conhecimento em neuropsicologia amplia o olhar dentro da psicoterapia.' },
+      { t: 'Importante', d: 'A avaliação neuropsicológica não está disponível no momento.' },
+    ]
+  : [
       { t: 'O objetivo', d: servico.curto },
       { t: 'A abordagem', d: 'Orientação analítica, TCC ou DBT, conforme a demanda de cada pessoa.' },
       { t: 'O formato', d: 'Presencial na Aldeota, em Fortaleza, ou online. Agendamento pelo WhatsApp.' },
@@ -46,12 +54,12 @@ const schema = [{
         <div class="hero-copy" {...sh}>
           <img src={icone} alt="" loading="eager" decoding="async" width="88" height="88" class="hero-emblem" {...sh} />
           <nav aria-label="Você está em" class="breadcrumb" {...sh}><a href="/" {...sh}>Início</a><span {...sh}>/</span><a href="/areas-de-atuacao/#servicos" {...sh}>Serviços</a></nav>
-          <p class="identification" {...sh}>{pro.nome}<br {...sh} />Psicólogo clínico · {pro.crp}</p>
+          <p class="identification" {...sh}>{pro.nome} · PSICÓLOGO<br {...sh} />{pro.crp} · Neuropsicologia</p>
           <h1 {...sh}>{servico.nome}<span {...sh}> em Fortaleza</span></h1>
           <p class="hero-description" {...sh}>{servico.resumo}</p>
           <div class="hero-actions" {...sh}>
             <Btn href={agendar} icon="calendar-days">{rotuloAgendar}</Btn>
-            <a href="#em-resumo" class="hero-more" {...sh}>Entenda o atendimento <Icon name="arrow-down" cid="qjnkzyix" /></a>
+            <a href="#em-resumo" class="hero-more" {...sh}>{ehNeuro ? 'Entenda a formação' : 'Entenda o atendimento'} <Icon name="arrow-down" cid="qjnkzyix" /></a>
           </div>
           <p class="hero-location" {...sh}>Presencial na Aldeota, Fortaleza · Online para outras cidades do Brasil</p>
         </div>
@@ -71,8 +79,8 @@ const schema = [{
     <section class="section-padding risk-section" aria-labelledby="risk-title" {...pg}>
       <div class="site-container" {...pg}>
         <div class="section-intro" {...pg}>
-          <h2 id="risk-title" {...pg}>Para quem é indicado.</h2>
-          <p {...pg}>Alguns motivos para procurar esse acompanhamento. Não é preciso esperar uma crise para buscar ajuda.</p>
+          <h2 id="risk-title" {...pg}>{ehNeuro ? 'O que a neuropsicologia estuda.' : 'Para quem é indicado.'}</h2>
+          <p {...pg}>{ehNeuro ? 'Alguns pontos que a formação em neuropsicologia ajuda a compreender na clínica.' : 'Alguns motivos para procurar esse acompanhamento. Não é preciso esperar uma crise para buscar ajuda.'}</p>
         </div>
         <div class="risk-grid" {...pg}>
           {servico.paraQuem.map((p, i) => (
@@ -91,8 +99,8 @@ const schema = [{
       <div class="site-container explained-grid" {...pg}>
         <div {...pg}>
           <img src={icone} alt="" loading="lazy" decoding="async" width="112" height="112" class="section-emblem" {...pg} />
-          <h2 id="prevention-title" {...pg}>Como funciona o acompanhamento</h2>
-          <p {...pg}>Cada etapa respeita o seu ritmo. A frequência e os caminhos são combinados com você.</p>
+          <h2 id="prevention-title" {...pg}>{ehNeuro ? 'Na prática clínica' : 'Como funciona o acompanhamento'}</h2>
+          <p {...pg}>{ehNeuro ? 'A formação faz parte do olhar clínico. O atendimento oferecido hoje é a psicoterapia.' : 'Cada etapa respeita o seu ritmo. A frequência e os caminhos são combinados com você.'}</p>
           <Btn href={agendar} icon="calendar-days">{rotuloAgendar}</Btn>
         </div>
         <div class="editorial-list" {...pg}>

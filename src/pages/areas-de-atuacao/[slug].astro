@@ -36,7 +36,7 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
           <nav aria-label="Você está em" class="breadcrumb" {...hx}>
             <a href="/" {...hx}>Início</a><span {...hx}>/</span><a href="/areas-de-atuacao/" {...hx}>Áreas de atuação</a>
           </nav>
-          <p class="identification" {...hx}>{pro.nome}<br {...hx} />Psicólogo clínico · {pro.crp}</p>
+          <p class="identification" {...hx}>{pro.nome} · PSICÓLOGO<br {...hx} />{pro.crp} · Neuropsicologia</p>
           <h1 {...hx}>{area.nome}<span {...hx}> em Fortaleza</span></h1>
           <p class="hero-description" {...hx}>{area.resumo}</p>
           <div class="hero-actions" {...hx}>
@@ -127,7 +127,7 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
           <div class="about-content" {...ab}>
             <h2 id="about-title" class="about-title" {...ab}>{pro.nome}</h2>
             <h3 class="about-subtitle" {...ab}>{pro.titulo}</h3>
-            <p class="about-intro" {...ab}>Psicologia clínica e desenvolvimento humano. Sérgio olha para cada pessoa considerando sua história, seus contextos e suas relações, e escolhe a abordagem conforme a necessidade de cada caso.</p>
+            <p class="about-intro" {...ab}>Psicologia, neuropsicologia e desenvolvimento humano. Sérgio olha para cada pessoa considerando sua história, seus contextos e suas relações, e escolhe a abordagem conforme a necessidade de cada caso.</p>
             <div class="highlights-grid" {...ab}>
               {pilares.map((x, i) => (
                 <article class="highlight-card" {...ab}>
@@ -137,7 +137,7 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
               ))}
             </div>
             <div class="about-footer" {...ab}>
-              <p class="credentials" {...ab}>Psicólogo clínico · {pro.crp}</p>
+              <p class="credentials" {...ab}>PSICÓLOGO · {pro.crp} · Especialização em Neuropsicologia (UNESC)</p>
               <Btn href="/sobre/" variant="secondary" cid="5gtlsymu">Conhecer a trajetória</Btn>
             </div>
           </div>

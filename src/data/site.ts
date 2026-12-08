@@ -406,8 +406,8 @@ export const faqGeral: Faq[] = [
 
 export const formacao = [
   { ano: '', titulo: 'Graduação em Psicologia', local: 'Universidade de Fortaleza (Unifor), 2019' },
-  { ano: '', titulo: 'Graduação em Filosofia', local: 'Universidade Estadual do Ceará (UECE)' },
-  { ano: '', titulo: 'Graduação em Ciências da Religião', local: 'Universidade Estadual Vale do Acaraú (UVA)' },
+  { ano: '', titulo: 'Licenciatura em Filosofia', local: 'Universidade Estadual do Ceará (UECE), 2017' },
+  { ano: '', titulo: 'Licenciatura em Ciências da Religião', local: 'Universidade Estadual Vale do Acaraú (UVA), 2007' },
   { ano: '', titulo: 'Pós-graduação em Neuropsicologia', local: 'UNESC, 360 h, 2023' },
   { ano: '', titulo: 'Estudos em DBT', local: 'Terapia Comportamental Dialética' },
 ];

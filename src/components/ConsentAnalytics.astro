@@ -1,0 +1,83 @@
+---
+// Aviso de cookies + Google Analytics só depois do "Aceitar" (LGPD; site de saúde).
+// Sem escolha ou com "Recusar", o gtag.js nem é baixado.
+const GA_ID = 'G-LM6BND4SJ9';
+---
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p>Este site usa cookies do Google Analytics só para contar visitas, se você permitir. Nenhum dado é usado para publicidade. <a href="/privacidade/">Saiba mais</a></p>
+  <div class="consent-acoes">
+    <button type="button" class="consent-btn consent-recusar" data-consent="recusar">Recusar</button>
+    <button type="button" class="consent-btn consent-aceitar" data-consent="aceitar">Aceitar</button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ GA_ID }}>
+  (function () {
+    var KEY = 'consent-analytics-v1';
+    var box = document.getElementById('consent');
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    window.gtag = gtag;
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+
+    function carregar() {
+      if (window.__gaCarregado) return;
+      window.__gaCarregado = true;
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false });
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+    }
+    function apagarCookiesGA() {
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (n.indexOf('_ga') === 0) {
+          var d = location.hostname.replace(/^www\./, '');
+          ['', '; domain=.' + d, '; domain=' + location.hostname].forEach(function (dom) {
+            document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + dom;
+          });
+        }
+      });
+    }
+
+    var escolha = null;
+    try { escolha = localStorage.getItem(KEY); } catch (e) {}
+    if (escolha === 'aceitar') carregar();
+    else if (escolha !== 'recusar') box.hidden = false;
+
+    box.addEventListener('click', function (ev) {
+      var v = ev.target.getAttribute && ev.target.getAttribute('data-consent');
+      if (!v) return;
+      try { localStorage.setItem(KEY, v); } catch (e) {}
+      box.hidden = true;
+      if (v === 'aceitar') carregar();
+    });
+
+    // Link "Preferências de cookies" (rodapé e privacidade): volta a perguntar.
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest && ev.target.closest('[data-consent-reabrir]');
+      if (!a) return;
+      ev.preventDefault();
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      if (window.__gaCarregado) { apagarCookiesGA(); location.reload(); return; }
+      box.hidden = false;
+    });
+  })();
+</script>
+
+<style is:global>
+  .consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1000; max-width: 560px; margin: 0 auto; background: #011217; color: #fff; border: 1px solid #ffffff38; border-radius: 16px; padding: 16px 18px; box-shadow: 0 18px 50px #021a2240; font-size: 14px; line-height: 1.5; }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0 0 12px; }
+  .consent a { color: #a6fff3; text-decoration: underline; text-underline-offset: 3px; }
+  .consent-acoes { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  .consent-btn { font: inherit; font-weight: 600; border-radius: 14px; padding: 10px 18px; cursor: pointer; min-height: 44px; }
+  .consent-recusar { background: transparent; color: #fff; border: 1px solid #ffffff38; }
+  .consent-aceitar { background: #2a9686; color: #fff; border: 1px solid #2a9686; }
+  .consent-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .footer-cookies-link { background: none; border: 0; padding: 0; font: inherit; color: #fff; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+</style>

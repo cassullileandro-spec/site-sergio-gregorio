@@ -5,6 +5,7 @@ import '../styles/mobile.css';
 import { pro, whatsapp, areas, servicos } from '../data/site';
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
+import ConsentAnalytics from '../components/ConsentAnalytics.astro';
 import { instagram, whatsappLogo } from '../components/marcas';
 
 interface Props {
@@ -163,6 +164,7 @@ const cta = whatsapp();
         <div class="footer-legal" {...f}>
           <span {...f}>Responsável técnico: {pro.nome}, Psicólogo · {pro.crp}. Em situação de crise, ligue para o CVV 188 ou o SAMU 192.</span>
           <a class="footer-legal-link" href="/privacidade/" {...f}>Política de privacidade</a>
+          <button type="button" class="footer-cookies-link" data-consent-reabrir>Preferências de cookies</button>
           <div class="footer-development" {...f}><span {...f}>Site desenvolvido pela LeanX</span></div>
         </div>
       </div>
@@ -173,6 +175,7 @@ const cta = whatsapp();
 
     <a class="floating-booking" href={cta} target="_blank" rel="noopener noreferrer" aria-label="Agendar sessão pelo WhatsApp" data-astro-cid-3lajmgsi><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d={whatsappLogo} /></svg></a>
 
+    <ConsentAnalytics />
     <script src="../scripts/site.js"></script>
   </body>
 </html>

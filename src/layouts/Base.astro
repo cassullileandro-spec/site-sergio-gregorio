@@ -33,6 +33,8 @@ const negocio = {
   openingHoursSpecification: [
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Monday', opens: '13:00', closes: '22:00' },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Wednesday', opens: '07:00', closes: '12:00' },
+    // ter, qui e sex: só online; aparecem como aberto, decisão do Leandro em 08/12 (igual ao Google)
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Tuesday', 'Thursday', 'Friday'], opens: '08:00', closes: '20:00' },
   ],
   areaServed: 'Fortaleza',
   sameAs: [pro.instagram],

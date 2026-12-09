@@ -1,0 +1,49 @@
+# Caddyfile do Railpack (StayCloud Deploy), baseado no template padrão
+# railwayapp/railpack core/providers/node/Caddyfile.template.
+# Diferença: sem o fallback de SPA para /index.html. Endereço que não existe
+# recebe a página 404.html do Astro com status 404.
+{
+	admin off
+	persist_config off
+	auto_https off
+
+	log {
+		format json
+	}
+
+	servers {
+		trusted_proxies static private_ranges 100.0.0.0/8
+	}
+}
+
+:{$PORT:80} {
+	log {
+		format json
+	}
+
+	respond /health 200
+
+	header {
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+
+	root * {{.DIST_DIR}}
+
+	file_server {
+		hide .git
+		hide .env*
+	}
+
+	encode {
+		gzip
+		zstd
+	}
+
+	try_files {path} {path}.html {path}/index.html
+
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+}

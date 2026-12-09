@@ -53,5 +53,7 @@ details[open] .faq-toggle .lucide-minus { display: block; }
 @media (width >= 1101px) {
   #inicio.hero-with-portrait .hero-media-wrap { left: 50%; right: auto; width: min(1400px, 100%); transform: translateX(-50%); }
   #inicio.hero-with-portrait .hero-media { object-position: right top; }
-  #inicio.hero-with-portrait .hero-overlay { background: linear-gradient(90deg, #03202a 0%, #03202aa6 10%, #0000 35%, #0000 86%, #03202a 100%), linear-gradient(#0000 65%, #03202a59); }
+  /* bordas com fade longo (máscara), sem corte duro */
+  #inicio.hero-with-portrait .hero-media-wrap { -webkit-mask-image: linear-gradient(90deg, #0000 0%, #0003 12%, #000a 26%, #000 40%, #000 62%, #000c 72%, #0006 84%, #0001 94%, #0000 100%); mask-image: linear-gradient(90deg, #0000 0%, #0003 12%, #000a 26%, #000 40%, #000 62%, #000c 72%, #0006 84%, #0001 94%, #0000 100%); }
+  #inicio.hero-with-portrait .hero-overlay { background: linear-gradient(#0000 60%, #03202a66); }
 }

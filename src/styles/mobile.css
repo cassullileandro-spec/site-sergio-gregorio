@@ -48,3 +48,10 @@ details[open] .faq-toggle .lucide-minus { display: block; }
 .img-aviso { display: block; margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--color-body, #5b6b70); text-align: center; }
 .img-aviso-sobre { position: absolute; left: 12px; bottom: 10px; margin: 0; padding: 2px 8px; border-radius: 9999px; background: #021a22a6; color: #ffffff; }
 .consultation-photo-wrap { margin: 0; }
+
+/* Home, telas largas: retrato inteiro numa faixa de até 1400px centralizada, com as bordas fundidas ao fundo. */
+@media (width >= 1101px) {
+  #inicio.hero-with-portrait .hero-media-wrap { left: 50%; right: auto; width: min(1400px, 100%); transform: translateX(-50%); }
+  #inicio.hero-with-portrait .hero-media { object-position: right top; }
+  #inicio.hero-with-portrait .hero-overlay { background: linear-gradient(90deg, #03202a 0%, #03202aa6 10%, #0000 35%, #0000 86%, #03202a 100%), linear-gradient(#0000 65%, #03202a59); }
+}

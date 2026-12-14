@@ -27,6 +27,12 @@ const GA_ID = 'G-LM6BND4SJ9';
       gtag('set', { allow_google_signals: false, allow_ad_personalization_signals: false });
       gtag('js', new Date());
       gtag('config', GA_ID);
+      // Conversão "clique_whatsapp": só registrada aqui, depois do consentimento.
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href]');
+        if (!a || !/^(https?:\/\/(wa\.me|api\.whatsapp\.com)\/|whatsapp:)/i.test(a.href)) return;
+        gtag('event', 'clique_whatsapp', { link_url: a.href, page_location: location.href, transport_type: 'beacon' });
+      });
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;

@@ -6,7 +6,7 @@ import { pro, whatsapp, areas, servicos } from '../data/site';
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
 import ConsentAnalytics from '../components/ConsentAnalytics.astro';
-import { instagram, whatsappLogo } from '../components/marcas';
+import { instagram, whatsappLogo, linkedin } from '../components/marcas';
 
 interface Props {
   title: string;
@@ -32,16 +32,14 @@ const negocio = {
   email: pro.email,
   address: { '@type': 'PostalAddress', streetAddress: 'Av. Santos Dumont, 1267, sala 807', addressLocality: 'Fortaleza', postalCode: '60150-161', addressRegion: 'CE', addressCountry: 'BR' },
   openingHoursSpecification: [
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Monday', opens: '13:00', closes: '22:00' },
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Wednesday', opens: '07:00', closes: '12:00' },
-    // ter, qui e sex: só online; aparecem como aberto, decisão do Leandro em 08/12 (igual ao Google)
-    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Tuesday', 'Thursday', 'Friday'], opens: '08:00', closes: '20:00' },
+    // Novo horário do Sérgio (21/12/2026): segunda a sexta, 8h às 20h, presencial e online.
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '20:00' },
   ],
   areaServed: 'Fortaleza',
   sameAs: [
     pro.instagram,
     'https://www.facebook.com/sergiogregoriopsi',
-    'https://www.linkedin.com/in/sergiogregoriopsi/',
+    pro.linkedin,
     'https://www.doctoralia.com.br/perfil/sergio-gregorio',
     pro.mapsUrl,
   ],
@@ -155,6 +153,7 @@ const cta = whatsapp();
               <a href={pro.instagram} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${pro.instagramUser}`} {...f}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" {...f}><path d={instagram} /></svg>Instagram</a>
               <a href={cta} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${pro.whatsappExibicao}`} {...f}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" {...f}><path d={whatsappLogo} /></svg>WhatsApp</a>
               <a href={pro.mapsUrl} target="_blank" rel="noopener noreferrer" aria-label="Localização no Google Maps" {...f}><Icon name="map-pin" size={18} cid="oenwriqq" />Google</a>
+              <a href={pro.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Sérgio Gregório" {...f}><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" {...f}><path d={linkedin} /></svg>LinkedIn</a>
             </nav>
             <small class="footer-copyright" {...f}>© {new Date().getFullYear()} {pro.nome}. Todos os direitos reservados.</small>
           </div>

@@ -1,0 +1,152 @@
+---
+// Páginas de TDAH e TEA (rastreio e avaliação): mesmo visual da página de serviço, texto do Sérgio (21/12/2026).
+// TEA: só rastreio e avaliação; nada de acompanhamento nesta página (pedido do Sérgio).
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import Btn from './Btn.astro';
+import Faq from './Faq.astro';
+import Localizacao from './Localizacao.astro';
+import { pro, servicos, whatsapp, faqGeral } from '../data/site';
+
+interface Props { slug: 'tdah' | 'tea' }
+const servico = servicos.find((s) => s.slug === Astro.props.slug)!;
+const inv = servico.investigacao!;
+const agendar = whatsapp(`Olá, Sérgio! Vim pelo site, pela página de ${servico.nome}, e gostaria de saber os horários disponíveis.`);
+const rotulo = 'Falar no WhatsApp';
+const icone = `/img/icones/servico-${servico.slug}.webp`;
+const sigla = servico.nome.split(':')[0];
+
+const sh = { 'data-astro-cid-qjnkzyix': '' };
+const pg = { 'data-astro-cid-ph2xne7k': '' };
+const card = { 'data-astro-cid-s6kczcl3': '' };
+
+// FAQ: as do Sérgio + gerais neutras (agendar, endereço, horários, convênio).
+const faq = [...servico.faq, ...[0, 1, 2, 5].map((i) => faqGeral[i])];
+const relacionados = ['tdah', 'tea', 'neuropsicologia', 'atendimento-online']
+  .filter((s) => s !== servico.slug).slice(0, 3)
+  .map((s) => servicos.find((x) => x.slug === s)!);
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: `${servico.nome} em Fortaleza | ${pro.nomeCurto}`,
+  description: `${servico.resumo} ${inv.paraQuemTexto}`,
+  inLanguage: 'pt-BR',
+}];
+---
+<Base title={inv.tituloSeo} description={`${sigla} em Fortaleza: ${servico.curto.toLowerCase().replace(/\.$/, '')}. ${servico.resumo}`.slice(0, 158)} schema={schema}>
+  <article class="prevention-page" {...pg}>
+    <header class="service-hero on-dark" style="--hero-position:70% 12%;--hero-mobile-position:70% 0%;--hero-copy-width:55%" {...sh}>
+      <div class="site-container hero-grid" {...sh}>
+        <div class="hero-copy" {...sh}>
+          <img src={icone} alt="" loading="eager" decoding="async" width="88" height="88" class="hero-emblem" {...sh} />
+          <nav aria-label="Você está em" class="breadcrumb" {...sh}><a href="/" {...sh}>Início</a><span {...sh}>/</span><a href="/areas-de-atuacao/#servicos" {...sh}>Serviços</a></nav>
+          <p class="identification" {...sh}>{pro.nome} · PSICÓLOGO<br {...sh} />{pro.crp} · Neuropsicologia</p>
+          <h1 class="inv-h1" {...sh}>{servico.nome}</h1>
+          <p class="hero-description" {...sh}>{servico.resumo}</p>
+          <div class="hero-actions" {...sh}>
+            <Btn href={agendar} icon="message-circle">{rotulo}</Btn>
+            <a href="#como-funciona" class="hero-more" {...sh}>Como eu trabalho <Icon name="arrow-down" cid="qjnkzyix" /></a>
+          </div>
+          <p class="hero-location" {...sh}>Presencial na Aldeota, Fortaleza, e online · {pro.horarios.split(',').slice(0, 2).join(',')}</p>
+        </div>
+        <div class="hero-photo" {...sh}>
+          <img src="/img/hero.webp" alt="" loading="eager" fetchpriority="high" decoding="async" width="1600" height="1067" {...sh} />
+        </div>
+      </div>
+    </header>
+
+    <section class="section-padding inv-intro" aria-labelledby="inv-intro-title" {...pg}>
+      <div class="site-container inv-texto" {...pg}>
+        <h2 id="inv-intro-title" {...pg}>{sigla}: por onde começar</h2>
+        {inv.texto.map((t) => <p {...pg}>{t}</p>)}
+      </div>
+    </section>
+
+    <section class="section-padding prevention-explained on-dark" id="como-funciona" aria-labelledby="como-title" {...pg}>
+      <div class="site-container explained-grid" {...pg}>
+        <div {...pg}>
+          <img src={icone} alt="" loading="lazy" decoding="async" width="112" height="112" class="section-emblem" {...pg} />
+          <h2 id="como-title" {...pg}>Como eu trabalho com {sigla}</h2>
+          <p {...pg}>{inv.devolutiva}</p>
+          <Btn href={agendar} icon="message-circle">{rotulo}</Btn>
+        </div>
+        <div class="editorial-list" {...pg}>
+          {inv.passos.map((p, i) => (
+            <article {...pg}>
+              <span {...pg}>{String(i + 1).padStart(2, '0')}</span>
+              <div {...pg}>
+                <h3 class="inv-passo" {...pg}>{p.titulo}</h3>
+                <p {...pg}>{p.texto}</p>
+                {p.lista && <ul class="inv-lista" {...pg}>{p.lista.map((l) => <li {...pg}>{l}</li>)}</ul>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="digest inv-digest" aria-label="O que saber antes de começar" {...pg}>
+      <div class="site-container inv-cards" {...pg}>
+        {inv.aviso && <div class="inv-card inv-aviso" {...pg}><h2 {...pg}>Importante, com transparência</h2><p {...pg}>{inv.aviso}</p></div>}
+        <div class="inv-card" {...pg}><h2 {...pg}>O que este trabalho não é</h2><p {...pg}>{inv.naoE}</p></div>
+        <div class="inv-card" {...pg}><h2 {...pg}>Para quem é</h2><p {...pg}>{inv.paraQuemTexto}</p><p {...pg}>Atendimento presencial na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h.</p></div>
+      </div>
+      <div class="center-action" {...pg}><Btn href={agendar} icon="message-circle">{rotulo} · {pro.whatsappExibicao}</Btn></div>
+    </section>
+
+    <Faq itens={faq} titulo={`Dúvidas sobre ${sigla}`} nome="servico-faq" />
+
+    <section class="crise-aviso" aria-labelledby="crise-title">
+      <div class="site-container">
+        <aside class="crise-box" role="note">
+          <Icon name="phone" size={22} />
+          <div>
+            <h2 id="crise-title">Em crise ou em risco agora?</h2>
+            <p>Este não é um atendimento de emergência. Procure ajuda imediata: <a href="tel:188">CVV 188</a> (24 horas, gratuito), <a href="tel:192">SAMU 192</a> ou o pronto-atendimento mais próximo.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-padding related-section" aria-labelledby="related-title" {...pg}>
+      <div class="site-container" {...pg}>
+        <div class="section-intro" {...pg}><h2 id="related-title" {...pg}>Veja também.</h2></div>
+        <div class="related-grid" {...pg}>
+          {relacionados.map((s) => (
+            <a class="area-card" href={`/servicos/${s.slug}/`} {...card}>
+              <div class="area-card-top" {...card}><span class="area-icon area-icon-render" {...card}><img src={`/img/icones/servico-${s.slug}.webp`} alt="" loading="lazy" decoding="async" width="80" height="80" {...card} /></span></div>
+              <h3 {...card}>{s.nome}</h3>
+              <p {...card}>{s.curto}</p>
+              <div class="area-card-cta" {...card}><span class="area-card-cta-label" {...card}>Saiba mais</span><span class="area-card-cta-icon" aria-hidden="true" {...card}><Icon name="arrow-right" cid="s6kczcl3" /></span></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+  <Localizacao />
+</Base>
+
+<style>
+  /* "acompanhamento" não cabe na largura do celular no tamanho padrão do título. */
+  @media (width < 480px) { .inv-h1 { font-size: 30px; } }
+  .inv-texto { max-width: 760px; }
+  .inv-texto h2 { margin-bottom: 20px; }
+  .inv-texto p { font-size: 18px; line-height: 1.7; color: var(--color-body); margin: 0 0 16px; }
+  .inv-passo { margin: 0 0 8px; font-size: 20px; }
+  .inv-lista { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+  .inv-lista li { line-height: 1.55; color: rgb(202, 226, 223); }
+  .inv-digest { padding-block: 64px; }
+  .inv-cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .inv-card { padding: 24px 28px; border: 1px solid var(--color-line); border-radius: 16px; background: #fff; }
+  .inv-card h2 { margin: 0 0 10px; font-size: 20px; }
+  .inv-card p { margin: 0 0 10px; line-height: 1.6; color: var(--color-body); }
+  .inv-aviso { border-left: 4px solid var(--brand-petrol, #004e64); background: #def6f3; }
+  .inv-digest .center-action { margin-top: 32px; }
+  .crise-aviso { padding-block: 0 48px; }
+  .crise-box { display: flex; gap: 16px; align-items: flex-start; padding: 24px 28px; border: 1px solid var(--color-line); border-left: 4px solid #c2410c; border-radius: 16px; background: #fff7ed; }
+  .crise-box svg { flex: 0 0 auto; margin-top: 4px; color: #c2410c; }
+  .crise-box h2 { margin: 0 0 6px; font-size: 18px; }
+  .crise-box p { margin: 0; font-size: 14px; color: var(--color-body); }
+  .crise-box a { font-weight: 600; color: inherit; }
+</style>

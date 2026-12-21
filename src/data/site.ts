@@ -18,7 +18,8 @@ export const pro = {
   email: 'sergiogregoriopsi@gmail.com',
   instagram: 'https://www.instagram.com/psicologosergiogregorio/',
   instagramUser: '@psicologosergiogregorio',
-  horarios: 'Presencial: segunda, 13h às 22h, e quarta, 7h às 12h. Online: terça, quinta e sexta, 8h às 20h.',
+  linkedin: 'https://www.linkedin.com/in/sergiogregoriopsi/',
+  horarios: 'Segunda a sexta, das 8h às 20h, presencial na Aldeota e online.',
   site: 'https://www.psicologosergiogregorio.com.br',
 };
 
@@ -302,6 +303,16 @@ export type Servico = {
   paraQuem: { titulo: string; texto: string }[];
   comoFunciona: string[];
   faq: Faq[];
+  // Páginas de rastreio e avaliação (TDAH, TEA), com o texto do Sérgio de 21/12/2026.
+  investigacao?: {
+    tituloSeo: string;
+    texto: string[];
+    passos: { titulo: string; texto: string; lista?: string[] }[];
+    devolutiva: string;
+    aviso?: string;
+    naoE: string;
+    paraQuemTexto: string;
+  };
 };
 
 export const servicos: Servico[] = [
@@ -392,28 +403,99 @@ export const servicos: Servico[] = [
   {
     slug: 'neuropsicologia',
     nome: 'Neuropsicologia',
-    curto: 'Formação que amplia a compreensão do comportamento.',
-    resumo: 'A Neuropsicologia estuda a relação entre o funcionamento do cérebro, as funções cognitivas e o comportamento. A formação do Sérgio em avaliação e reabilitação neuropsicológica pela UNESC amplia o olhar clínico sobre atenção, memória, funções executivas e desenvolvimento.',
+    curto: 'Rastreio e avaliação de TDAH e de TEA.',
+    resumo: 'A Neuropsicologia estuda a relação entre o funcionamento do cérebro, as funções cognitivas e o comportamento. Com especialização em Neuropsicologia pela UNESC, o Sérgio faz rastreio e avaliação de TDAH e de TEA, com escuta clínica e instrumentos simples.',
     paraQuem: [
       { titulo: 'Funções cognitivas', texto: 'Atenção, memória, linguagem e funções executivas.' },
       { titulo: 'Desenvolvimento', texto: 'Como o desenvolvimento cognitivo se relaciona com emoções e comportamento.' },
       { titulo: 'Olhar integrado', texto: 'A clínica considerando aspectos emocionais e cognitivos juntos.' },
-      { titulo: 'Reabilitação', texto: 'Conhecimento sobre estratégias de reabilitação neuropsicológica.' },
+      { titulo: 'Rastreio e avaliação', texto: 'Investigação de sinais de TDAH e de TEA, com instrumentos simples.' },
     ],
     comoFunciona: [
-      'Na psicoterapia, o conhecimento em neuropsicologia ajuda a compreender cada caso de forma mais ampla.',
-      'A avaliação neuropsicológica não está disponível no momento.',
+      'Rastreio: um primeiro olhar organizado sobre os sinais, a história e o impacto no dia a dia. Ajuda a decidir se vale aprofundar.',
+      'Avaliação: entrevistas, escalas e instrumentos psicológicos e neuropsicológicos simples, sempre relacionados com a história da pessoa.',
+      'Devolutiva: o que foi compreendido e os próximos passos, em linguagem clara.',
+      'A avaliação neuropsicológica abrangente ainda não é oferecida.',
     ],
     faq: [
-      { p: 'Você faz avaliação neuropsicológica?', r: 'Não no momento. Hoje o atendimento é de psicoterapia. A formação em neuropsicologia faz parte do olhar clínico.' },
+      { p: 'Você faz avaliação neuropsicológica?', r: 'Faço rastreio e avaliação de TDAH e de TEA, com escuta clínica e instrumentos simples. A avaliação neuropsicológica abrangente ainda não é oferecida.' },
+      { p: 'Rastreio é diagnóstico?', r: 'Não. Rastreio organiza sinais e indica se vale aprofundar. Diagnóstico pede avaliação completa.' },
     ],
+  },
+  {
+    slug: 'tdah',
+    nome: 'TDAH: rastreio, avaliação e acompanhamento',
+    curto: 'Rastreio, avaliação e acompanhamento com psicoterapia.',
+    resumo: 'Entender como sua atenção funciona é o primeiro passo para organizar a vida com menos culpa e mais estratégia.',
+    paraQuem: [],
+    comoFunciona: [],
+    faq: [
+      { p: 'Questionário de internet diz se eu tenho TDAH?', r: 'Não. Questionário é rastreio, um ponto de partida. Diagnóstico pede história, contexto e avaliação profissional.' },
+      { p: 'Preciso ter diagnóstico para fazer psicoterapia?', r: 'Não. Se a desatenção, a procrastinação ou a impulsividade atrapalham sua vida, já há o que trabalhar.' },
+      { p: 'Você prescreve remédio?', r: 'Não. Prescrição é ato médico. Se for o caso, oriento você a procurar psiquiatra ou neurologista e trabalho em conjunto.' },
+    ],
+    investigacao: {
+      tituloSeo: 'TDAH em Fortaleza: rastreio, avaliação e terapia | Sérgio Gregório',
+      texto: [
+        'Você começa muitas coisas e termina poucas? Esquece compromissos, perde objetos, adia tarefas importantes até o último momento e depois se cobra como se fosse falta de esforço? Para muita gente, isso não é preguiça. Pode ser o jeito como o cérebro lida com atenção, tempo e impulsos — e é aí que investigar o TDAH faz sentido.',
+        'O Transtorno do Déficit de Atenção com Hiperatividade (TDAH) é uma condição do neurodesenvolvimento que pode aparecer na infância e continuar na adolescência e na vida adulta. Ele pode afetar os estudos, o trabalho, os relacionamentos e a autoestima. Nem toda distração é TDAH, e nenhum questionário sozinho fecha diagnóstico. Por isso, o caminho é uma avaliação cuidadosa, com escuta clínica e instrumentos adequados.',
+      ],
+      passos: [
+        { titulo: 'Rastreio', texto: 'Um primeiro olhar organizado sobre os sinais: história de vida, rotina, escola ou trabalho, sono, emoções e o impacto real das dificuldades no dia a dia. O rastreio ajuda a decidir, com clareza, se vale aprofundar a investigação.' },
+        { titulo: 'Avaliação', texto: 'Quando o rastreio indica, aprofundamos com entrevistas, escalas e instrumentos psicológicos e neuropsicológicos simples, sempre relacionando os resultados com a sua história. O objetivo não é só um nome para o problema: é entender como você funciona, quais são suas forças e onde estão os pontos que mais travam sua vida.' },
+        {
+          titulo: 'Acompanhamento e psicoterapia',
+          texto: 'Com ou sem diagnóstico fechado, a psicoterapia ajuda a transformar entendimento em rotina. No acompanhamento, trabalhamos:',
+          lista: [
+            'Psicoeducação: entender o TDAH sem culpa, para você e, quando faz sentido, para sua família;',
+            'Organização da rotina e do tempo: agenda que você realmente usa, listas que cabem no dia, lembretes externos;',
+            'Procrastinação: baixar a barreira para começar, dividir tarefas grandes em passos pequenos;',
+            'Impulsividade: pausar antes de responder, comprar, interromper ou desistir;',
+            'Regulação emocional: lidar com frustração, irritação e a autocrítica que costuma acompanhar o TDAH;',
+            'Orientação aos pais, quando se trata de criança ou adolescente;',
+            'Diálogo com a escola, quando necessário e com autorização da família.',
+          ],
+        },
+      ],
+      devolutiva: 'Ao final do processo de avaliação, você recebe uma devolutiva clara, com orientações práticas para a vida real: estudos, trabalho, casa e relacionamentos.',
+      naoE: 'Não prometo cura e não faço diagnóstico só por questionário. Quando há indicação de acompanhamento médico, oriento a busca por psiquiatra ou neurologista, porque medicação, quando necessária, é decisão médica. Psicologia e medicina, juntas, costumam cuidar melhor.',
+      paraQuemTexto: 'Crianças a partir de 5 anos, adolescentes e adultos com suspeita de TDAH ou já diagnosticados, que querem entender o próprio funcionamento e construir estratégias possíveis.',
+    },
+  },
+  {
+    slug: 'tea',
+    nome: 'TEA: rastreio e avaliação',
+    curto: 'Rastreio e avaliação de sinais de autismo.',
+    resumo: 'Sinais de autismo merecem um olhar cuidadoso, sem pressa e sem rótulo apressado.',
+    paraQuem: [],
+    comoFunciona: [],
+    faq: [
+      { p: 'Rastreio é diagnóstico?', r: 'Não. Rastreio organiza sinais e indica se vale aprofundar. Diagnóstico pede avaliação completa e, muitas vezes, outros profissionais junto.' },
+      { p: 'Adulto também pode investigar TEA?', r: 'Pode. Muita gente só percebe os sinais na vida adulta, depois de anos se adaptando sem saber o porquê de certas dificuldades.' },
+      { p: 'Depois da avaliação, você acompanha o caso?', r: 'Meu trabalho é rastreio e avaliação. Na devolutiva, oriento os próximos passos e, quando necessário, indico o tipo de acompanhamento adequado.' },
+    ],
+    investigacao: {
+      tituloSeo: 'TEA em Fortaleza: rastreio e avaliação | Psicólogo Sérgio Gregório',
+      texto: [
+        'Você percebe, em você ou no seu filho, dificuldades persistentes na comunicação e na interação social, necessidade intensa de rotina, interesses muito específicos ou sensibilidade maior a sons, luzes, texturas e mudanças? Esses sinais podem estar relacionados ao Transtorno do Espectro Autista (TEA) — e merecem ser investigados com calma, respeito e método.',
+        'O TEA é uma condição do neurodesenvolvimento. Cada pessoa no espectro funciona de um jeito único: não existe um único retrato do autismo. Por isso, rastrear e avaliar bem é tão importante quanto não tirar conclusões a partir de um único sinal ou de um questionário isolado.',
+      ],
+      passos: [
+        { titulo: 'Rastreio', texto: 'Escuta da história do desenvolvimento, da comunicação, do comportamento, da escola ou do trabalho e da vida social, com instrumentos simples de rastreio quando indicados. O rastreio organiza os sinais e ajuda a decidir se uma avaliação mais aprofundada é o próximo passo.' },
+        { titulo: 'Avaliação', texto: 'Aprofundamento com entrevistas, observação clínica e instrumentos psicológicos e neuropsicológicos simples, buscando compreender o perfil da pessoa: comunicação, interação social, comportamento, interesses, sensibilidades e funcionamento no dia a dia. Quando o caso pede, oriento a participação de outros profissionais, como neuropediatra, psiquiatra ou fonoaudiólogo, porque o diagnóstico do TEA é clínico e muitas vezes construído em conjunto.' },
+      ],
+      devolutiva: 'Ao final, a devolutiva apresenta, em linguagem clara, o que foi compreendido e quais caminhos práticos fazem sentido a partir dali: escola, família, trabalho e próximos cuidados.',
+      aviso: 'Meu trabalho com TEA é de rastreio e avaliação. Eu não faço acompanhamento contínuo de TEA. Se, depois da avaliação, houver necessidade de acompanhamento, oriento a família ou a pessoa sobre os próximos passos e os profissionais adequados. Dizer isso desde o início é uma forma de respeito com você.',
+      naoE: 'Não faço diagnóstico só por questionário, não prometo resultado e não anuncio avaliação neuropsicológica abrangente. O que ofereço é rastreio e avaliação com escuta clínica, instrumentos simples e devolutiva responsável.',
+      paraQuemTexto: 'Crianças a partir de 5 anos, adolescentes e adultos com suspeita de TEA, incluindo adultos que nunca foram avaliados e querem compreender o próprio funcionamento.',
+    },
   },
 ];
 
 export const faqGeral: Faq[] = [
   { p: 'Como agendar uma sessão?', r: 'Pelo WhatsApp (85) 99814-6550. Você tira dúvidas, conversa sobre a demanda e escolhe um horário.' },
   { p: 'Onde é o consultório?', r: 'No Centro Comercial Barros Leal, Av. Santos Dumont, 1267, sala 807 (8º andar), Aldeota, Fortaleza-CE. A entrada é pela Rua Isac Meyer, 40, atrás da Drogasil, no início da Santos Dumont. Também há atendimento online.' },
-  { p: 'Quais são os horários?', r: 'Presencial na Aldeota: segunda, das 13h às 22h, e quarta, das 7h às 12h. Online: terça, quinta e sexta, das 8h às 20h. Os horários livres são combinados pelo WhatsApp.' },
+  { p: 'Quais são os horários?', r: 'De segunda a sexta, das 8h às 20h, presencial na Aldeota e online. Os horários livres são combinados pelo WhatsApp.' },
   { p: 'Atende crianças, adolescentes e adultos?', r: 'Sim, crianças a partir de 5 anos, adolescentes e adultos. O acompanhamento é adaptado a cada fase da vida, com participação da família quando necessário.' },
   { p: 'Como é a primeira sessão?', r: 'É um momento de acolhimento: você conta o que trouxe você até aqui e tira dúvidas sobre como o acompanhamento funciona.' },
   { p: 'Atende por convênio?', r: 'Não. O atendimento é particular, com pagamento por PIX, dinheiro ou cartão de débito e crédito. Os valores são informados pelo WhatsApp.' },

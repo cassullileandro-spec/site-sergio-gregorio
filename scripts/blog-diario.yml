@@ -1,0 +1,29 @@
+# DESLIGADO. Proposta de publicação diária do blog, aguardando o ok do Leandro.
+# Para ligar: mover este arquivo para .github/workflows/blog-diario.yml e fazer push.
+# Como funciona: todo dia às 00:10 de Fortaleza (03:10 UTC), se existir artigo com a data de hoje,
+# faz um commit vazio no main. O push dispara o build da StayCloud, que inclui o artigo do dia.
+# Em dias sem artigo, não faz nada.
+name: Publicação diária do blog
+on:
+  schedule:
+    - cron: '10 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Artigo de hoje?
+        id: hoje
+        run: |
+          HOJE=$(TZ=America/Fortaleza date +%F)
+          if grep -lq "^data: $HOJE$" src/content/blog/*.md; then echo "tem=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Disparar o build
+        if: steps.hoje.outputs.tem == '1'
+        run: |
+          git config user.name "publicacao-blog"
+          git config user.email "publicacao-blog@users.noreply.github.com"
+          git commit --allow-empty -m "chore: publicação do artigo do dia $(TZ=America/Fortaleza date +%F)"
+          git push

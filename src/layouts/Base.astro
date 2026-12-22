@@ -7,6 +7,7 @@ import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
 import ConsentAnalytics from '../components/ConsentAnalytics.astro';
 import { instagram, whatsappLogo, linkedin } from '../components/marcas';
+import { postsPublicados } from '../data/blog';
 
 interface Props {
   title: string;
@@ -59,6 +60,8 @@ const drops = {
   servicos: { itens: servicos.map((s) => ({ href: `/servicos/${s.slug}/`, nome: s.nome, texto: s.curto, img: `/img/icones/servico-${s.slug}.webp` })), todos: { href: '/areas-de-atuacao/#servicos', rotulo: 'Ver todos os serviços' } },
 };
 const cta = whatsapp();
+// Link do blog no rodapé só depois do primeiro artigo publicado.
+const temBlog = (await postsPublicados()).length > 0;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -160,7 +163,7 @@ const cta = whatsapp();
           <nav class="footer-column" aria-label="Navegação do rodapé" {...f}>
             <h2 {...f}>Navegação</h2>
             <ul {...f}>
-              {[['/', 'Início'], ['/sobre/', 'Sobre'], ['/areas-de-atuacao/', 'Áreas de atuação'], ['/areas-de-atuacao/#servicos', 'Serviços'], ['/consulta/', 'Consulta'], ['/contato/', 'Contato'], ['/consulta/#faq', 'Perguntas frequentes']].map(([href, r]) => <li {...f}><a href={href} {...f}>{r}</a></li>)}
+              {[['/', 'Início'], ['/sobre/', 'Sobre'], ['/areas-de-atuacao/', 'Áreas de atuação'], ['/areas-de-atuacao/#servicos', 'Serviços'], ['/consulta/', 'Consulta'], ['/contato/', 'Contato'], ...(temBlog ? [['/blog/', 'Blog']] : []), ['/consulta/#faq', 'Perguntas frequentes']].map(([href, r]) => <li {...f}><a href={href} {...f}>{r}</a></li>)}
             </ul>
           </nav>
           <div class="footer-column" {...f}>

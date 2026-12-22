@@ -1,8 +1,10 @@
 // llms.txt: resumo em texto puro para IAs, gerado dos mesmos dados do site.
 import type { APIRoute } from 'astro';
 import { pro, areas, servicos, abordagens } from '../data/site';
+import { postsPublicados } from '../data/blog';
 
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = async ({ site }) => {
+  const posts = await postsPublicados();
   const u = (p: string) => new URL(p, site).href;
   const linhas = [
     `# ${pro.nome} · Psicólogo clínico e neuropsicólogo · ${pro.crp}`,
@@ -27,6 +29,7 @@ export const GET: APIRoute = ({ site }) => {
     '## Áreas de atuação',
     ...areas.map((a) => `- [${a.nome}](${u(`/areas-de-atuacao/${a.slug}/`)})`),
     '',
+    ...(posts.length ? ['## Blog', ...posts.map((p) => `- [${p.data.titulo}](${u(`/blog/${p.data.slug}/`)}): ${p.data.meta}`), ''] : []),
     '## Perfis oficiais',
     `- Google: ${pro.mapsUrl}`,
     '- Doctoralia: https://www.doctoralia.com.br/perfil/sergio-gregorio',

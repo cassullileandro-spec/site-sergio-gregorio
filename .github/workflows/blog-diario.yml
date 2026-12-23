@@ -1,6 +1,7 @@
 # Publicação diária do blog, ligada com o ok do Leandro em 23/12/2026.
 # Como funciona: todo dia às 00:10 de Fortaleza (03:10 UTC), se existir artigo com a data de hoje,
-# faz um commit vazio no main. O push dispara o build da StayCloud, que inclui o artigo do dia.
+# grava a data em public/publicacao.txt e faz push no main (commit vazio não serve: a StayCloud
+# reaproveita o build anterior quando nenhum arquivo muda). O push dispara o build da StayCloud, que inclui o artigo do dia.
 # Em dias sem artigo, não faz nada. Disparo manual (Run workflow) sempre gera o site de novo.
 name: Publicação diária do blog
 on:
@@ -24,5 +25,7 @@ jobs:
         run: |
           git config user.name "publicacao-blog"
           git config user.email "publicacao-blog@users.noreply.github.com"
-          git commit --allow-empty -m "chore: publicação do blog $(TZ=America/Fortaleza date +%F)"
+          date -u +%FT%TZ > public/publicacao.txt
+          git add public/publicacao.txt
+          git commit -m "chore: publicação do blog $(TZ=America/Fortaleza date +%F)"
           git push

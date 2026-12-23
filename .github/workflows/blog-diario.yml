@@ -1,5 +1,4 @@
-# DESLIGADO. Proposta de publicação diária do blog, aguardando o ok do Leandro.
-# Para ligar: mover este arquivo para .github/workflows/blog-diario.yml e fazer push.
+# Publicação diária do blog, ligada com o ok do Leandro em 23/12/2026.
 # Como funciona: todo dia às 00:10 de Fortaleza (03:10 UTC), se existir artigo com a data de hoje,
 # faz um commit vazio no main. O push dispara o build da StayCloud, que inclui o artigo do dia.
 # Em dias sem artigo, não faz nada.

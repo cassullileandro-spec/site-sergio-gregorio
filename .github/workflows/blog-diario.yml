@@ -1,7 +1,7 @@
 # Publicação diária do blog, ligada com o ok do Leandro em 23/12/2026.
 # Como funciona: todo dia às 00:10 de Fortaleza (03:10 UTC), se existir artigo com a data de hoje,
 # faz um commit vazio no main. O push dispara o build da StayCloud, que inclui o artigo do dia.
-# Em dias sem artigo, não faz nada.
+# Em dias sem artigo, não faz nada. Disparo manual (Run workflow) sempre gera o site de novo.
 name: Publicação diária do blog
 on:
   schedule:
@@ -20,9 +20,9 @@ jobs:
           HOJE=$(TZ=America/Fortaleza date +%F)
           if grep -lq "^data: $HOJE$" src/content/blog/*.md; then echo "tem=1" >> "$GITHUB_OUTPUT"; fi
       - name: Disparar o build
-        if: steps.hoje.outputs.tem == '1'
+        if: steps.hoje.outputs.tem == '1' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "publicacao-blog"
           git config user.email "publicacao-blog@users.noreply.github.com"
-          git commit --allow-empty -m "chore: publicação do artigo do dia $(TZ=America/Fortaleza date +%F)"
+          git commit --allow-empty -m "chore: publicação do blog $(TZ=America/Fortaleza date +%F)"
           git push

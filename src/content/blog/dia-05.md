@@ -5,6 +5,8 @@ slug: tea-adulto-rastreio-avaliacao
 meta: "Adultos que sempre se sentiram diferentes podem buscar rastreio de TEA. Entenda sinais, limites do rastreio e próximos passos."
 palavraChave: "TEA adulto rastreio Fortaleza"
 data: 2027-01-08
+capa: ./capas/dia-05.jpg
+capaAlt: "Adulto com fones de ouvido em ambiente tranquilo, olhando pela janela"
 ---
 
 Há adultos que passam a vida com a sensação de ter perdido o manual das relações sociais. Entendem o trabalho, dominam assuntos complexos, mas saem exaustos de uma festa, precisam de silêncio depois de um dia com muita gente e percebem que conversas “simples” exigem um esforço que os outros parecem não fazer.

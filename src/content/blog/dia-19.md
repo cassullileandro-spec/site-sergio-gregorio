@@ -5,6 +5,8 @@ slug: vergonha-do-corpo-e-autoestima
 meta: "Evitar praia, foto e espelho por vergonha do corpo cobra um preço alto. Entenda essa dor e caminhos para voltar a habitar o corpo."
 palavraChave: "vergonha do corpo"
 data: 2027-01-22
+capa: ./capas/dia-19.jpg
+capaAlt: "Pessoa caminhando na praia em direção ao mar no fim da tarde, representando liberdade e reconciliação com o próprio corpo"
 ---
 
 Você recusa o convite para a praia. Apaga a foto antes de ver direito. Escolhe a roupa pelo que esconde, não pelo que gosta. Na intimidade, apaga a luz e torce para não ser olhado. Aos poucos, sem perceber, a vida vai ficando menor: menos encontros, menos registros, menos prazer, menos presença. A vergonha do corpo raramente grita; ela sussurra “melhor não ir”, “melhor não aparecer”, “quando eu emagrecer, eu vivo”. E a vida, que não espera o corpo ideal, vai passando do lado de fora.

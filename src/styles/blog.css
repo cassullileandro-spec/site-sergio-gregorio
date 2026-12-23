@@ -21,3 +21,11 @@
 .blog-mais { margin-top: 56px; }
 .blog-mais > h2 { font-size: 24px; margin: 0 0 16px; }
 .blog-intro { font-size: 18px; line-height: 1.6; color: var(--color-body); margin: 0 0 32px; }
+.blog-capa { margin: 0 0 32px; }
+.blog-capa img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.blog-item .blog-com-capa { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: center; }
+.blog-com-capa img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+@media (width <= 640px) { .blog-item .blog-com-capa { grid-template-columns: 1fr; gap: 16px; } }
+/* mobile.css centraliza os textos no celular; em artigo longo a leitura pede alinhamento à esquerda. */
+.blog-pagina :is(h1, h2, h3, p, li, .blog-item a, .blog-contato) { text-align: left !important; }
+.blog-pagina .img-aviso { text-align: center !important; }

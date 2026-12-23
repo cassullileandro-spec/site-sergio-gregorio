@@ -1,5 +1,6 @@
 ---
 // Lista do blog. Só é gerada quando já existe artigo publicado (antes disso, /blog/ não existe).
+import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { pro } from '../../data/site';
 import { postsPublicados, dataIso, dataExtenso } from '../../data/blog';
@@ -26,10 +27,13 @@ const schema = [{
       <ul class="blog-lista">
         {posts.map((p) => (
           <li class="blog-item">
-            <a href={`/blog/${p.data.slug}/`}>
+            <a href={`/blog/${p.data.slug}/`} class:list={{ 'blog-com-capa': p.data.capa }}>
+              {p.data.capa && <Image src={p.data.capa} alt="" widths={[400, 720]} sizes="(max-width: 640px) 100vw, 240px" />}
+              <div>
               <time datetime={dataIso(p)}>{dataExtenso(p)}</time>
               <h2>{p.data.titulo}</h2>
               <p>{p.data.meta}</p>
+              </div>
             </a>
           </li>
         ))}

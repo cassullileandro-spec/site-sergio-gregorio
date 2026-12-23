@@ -5,6 +5,8 @@ slug: comer-emocional-sem-culpa
 meta: "Nem sempre é fome: às vezes é cansaço, ansiedade ou solidão. Entenda o comer emocional sem culpa e sem dieta prescrita."
 palavraChave: "comer emocional"
 data: 2027-01-21
+capa: ./capas/dia-18.jpg
+capaAlt: "Prato de comida colorida sobre mesa com luz natural, representando uma relação mais calma e sem culpa com a alimentação"
 ---
 
 Tem uma fome que não nasce no estômago. Ela aparece depois de um dia puxado, no meio de uma preocupação, na solidão da noite, na raiva engolida que não pôde ser dita. Você abre a geladeira sem saber exatamente o que procura, come em pé, rápido, quase sem sentir o gosto — e, minutos depois, em vez de alívio, vem a culpa. “De novo. Eu não tenho controle.” Se essa cena é familiar, quero propor outro olhar: talvez o problema não seja falta de controle. Talvez a comida esteja fazendo um trabalho que não é dela.
@@ -15,7 +17,7 @@ Comer é, desde o começo da vida, mais do que nutrir. É colo, é festa, é mem
 
 A fome física costuma chegar aos poucos, aceita vários alimentos e se satisfaz quando você come o suficiente. A fome emocional costuma chegar de repente, pede algo específico — geralmente doce, salgado, crocante — e não se satisfaz com facilidade, porque o que ela procura não está no prato. Perceber essa diferença não é para se policiar com rigidez, e sim para se escutar com curiosidade: o que aconteceu hoje? Estou cansado, magoado, ansioso, entediado? Às vezes, a resposta muda tudo, porque nomeia a necessidade real.
 
-Também pesa a relação de guerra com a comida. Quem vive entre restrição severa e perda de controle conhece o ciclo: proíbe tudo, aguenta por dias, “escorrega”, sente que estragou tudo e come como se não houvesse amanhã. A culpa, então, promete começar de novo na segunda- feira, com mais rigidez — e o ciclo se repete. Culpa não educa; culpa esgota. E pessoa esgotada busca consolo onde encontra. Por isso, aqui, não vou prescrever dieta: meu trabalho é com a relação que você tem com a comida, com o corpo e com as emoções que aparecem entre uma refeição e outra.
+Também pesa a relação de guerra com a comida. Quem vive entre restrição severa e perda de controle conhece o ciclo: proíbe tudo, aguenta por dias, “escorrega”, sente que estragou tudo e come como se não houvesse amanhã. A culpa, então, promete começar de novo na segunda-feira, com mais rigidez — e o ciclo se repete. Culpa não educa; culpa esgota. E pessoa esgotada busca consolo onde encontra. Por isso, aqui, não vou prescrever dieta: meu trabalho é com a relação que você tem com a comida, com o corpo e com as emoções que aparecem entre uma refeição e outra.
 
 ## O que ajuda a sair do automático
 

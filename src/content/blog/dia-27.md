@@ -5,6 +5,8 @@ slug: celular-e-atencao
 meta: "O celular fragmenta a atenção e aumenta a sensação de cansaço mental. Entenda o mecanismo e ajustes simples para recuperar foco."
 palavraChave: "celular e atenção"
 data: 2027-01-30
+capa: ./capas/dia-27.jpg
+capaAlt: "Celular virado sobre a mesa ao lado de um caderno de anotações"
 ---
 
 Você pega o celular para ver as horas e, dez minutos depois, está assistindo a um vídeo sobre um assunto que nem te interessa. Abre o documento do trabalho e, sem perceber, já conferiu as mensagens três vezes. No fim do dia, a sensação é de ter feito muita coisa e, ao mesmo tempo, de não ter terminado nada importante. A atenção parece ter ficado mais curta, e a cabeça, mais cansada.

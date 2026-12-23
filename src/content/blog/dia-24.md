@@ -5,6 +5,8 @@ slug: ansiedade-financeira-quando-o-dinheiro-nao-sai-da-cabeca
 meta: "Ansiedade financeira vai além das contas: é o pensamento que não desliga. Entenda o ciclo e como recuperar clareza para decidir."
 palavraChave: "ansiedade financeira"
 data: 2027-01-27
+capa: ./capas/dia-24.jpg
+capaAlt: "Pessoa organizando contas e boletos sobre a mesa de casa"
 ---
 
 Você fecha o aplicativo do banco, mas a cabeça continua aberta. No banho, calcula. No trânsito, recalcula. De madrugada, acorda pensando no boleto, no cartão, no que vai faltar no fim do mês. Mesmo quando nada de novo aconteceu, a preocupação com dinheiro ocupa o fundo de todas as outras coisas, como um barulho que não desliga.

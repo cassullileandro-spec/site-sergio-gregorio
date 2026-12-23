@@ -5,6 +5,8 @@ slug: relacionamento-pisando-em-ovos
 meta: "Medir cada palavra para evitar conflito desgasta e adoece. Entenda sinais de um relacionamento com medo e caminhos de cuidado."
 palavraChave: "relacionamento psicólogo Fortaleza"
 data: 2027-01-12
+capa: ./capas/dia-09.jpg
+capaAlt: "Duas xícaras sobre a mesa e uma cadeira vazia em luz natural"
 ---
 
 Você ensaia a frase três vezes antes de falar. Escolhe a hora, o tom, a palavra menos perigosa. Mesmo assim, basta uma pergunta simples, “você vai demorar?”, para o clima fechar e você passar o resto do dia tentando consertar algo que nem sabe se quebrou.

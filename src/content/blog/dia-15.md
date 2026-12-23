@@ -5,6 +5,8 @@ slug: limites-com-a-familia-sem-culpa
 meta: "Dizer não para a família não é ingratidão. Veja como colocar limites com respeito, sem culpa e sem romper o que importa."
 palavraChave: "limites com a família"
 data: 2027-01-18
+capa: ./capas/dia-15.jpg
+capaAlt: "Porta entreaberta com luz suave, simbolizando limites saudáveis com a família: presença com respeito, sem invasão"
 ---
 
 Tem gente que consegue dizer não no trabalho, negociar com cliente, recusar convite de amigo. Mas basta a mãe ligar, o pai pedir, o irmão aparecer com um problema, e a palavra trava na garganta. A pessoa diz sim querendo dizer não, resolve o que não podia, empresta o que não tinha, cancela o próprio descanso — e depois fica irritada, cansada e culpada por estar irritada. Se você se reconhece aqui, talvez o problema não seja falta de amor. Talvez seja falta de limite.

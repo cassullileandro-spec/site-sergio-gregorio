@@ -5,6 +5,8 @@ slug: trauma-e-memoria-do-corpo
 meta: "Às vezes a cabeça sabe que passou, mas o corpo reage como se fosse agora. Entenda o trauma com cuidado e caminhos de recuperação."
 palavraChave: "trauma e memória do corpo"
 data: 2027-01-23
+capa: ./capas/dia-20.jpg
+capaAlt: "Mãos apoiadas com calma sobre uma mesa iluminada pela janela, representando segurança e aterramento no cuidado com o trauma"
 ---
 
 Às vezes, a cabeça sabe que acabou, mas o corpo ainda não sabe. Um barulho parecido, um cheiro, um tom de voz, uma rua específica — e, de repente, o coração dispara, a respiração encurta, as mãos suam, vem uma vontade de fugir ou um congelamento estranho, como se o perigo estivesse de volta. Quem vive isso costuma se perguntar: “por que eu reajo assim, se já passou tanto tempo?”. A resposta, em parte, está no modo como experiências muito intensas podem ficar guardadas: não só como lembrança que se conta, mas como reação que se repete.

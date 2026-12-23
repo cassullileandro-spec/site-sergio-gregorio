@@ -5,6 +5,8 @@ slug: adolescente-e-telas-para-pais
 meta: "Adolescente grudado nas telas preocupa muitos pais. Veja sinais de alerta, combinados possíveis e como conversar sem virar guerra."
 palavraChave: "adolescente e telas"
 data: 2027-01-31
+capa: ./capas/dia-28.jpg
+capaAlt: "Duas poltronas frente a frente na sala, com duas canecas, um celular virado para baixo e uma mochila escolar"
 ---
 
 A cena se repete em muitas casas: o adolescente chega, larga a mochila, pega o celular e some para o quarto. Na mesa, responde com monossílabos sem tirar os olhos da tela. À noite, o aparelho continua aceso madrugada adentro, e de manhã ele acorda exausto, irritado, atrasado para a escola. Os pais oscilam entre preocupação e raiva, e cada tentativa de conversa parece virar discussão.

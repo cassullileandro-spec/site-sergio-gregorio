@@ -5,6 +5,8 @@ slug: depressao-perda-de-prazer
 meta: "Perder o prazer no que antes fazia bem é um sinal importante da depressão. Entenda a anedonia e quando procurar ajuda psicológica."
 palavraChave: "depressão Fortaleza psicólogo"
 data: 2027-01-07
+capa: ./capas/dia-04.jpg
+capaAlt: "Pessoa sentada junto à janela segurando uma xícara, em luz suave"
 ---
 
 A música que você amava toca e não mexe com nada. O almoço de domingo, que antes era o melhor momento da semana, vira uma obrigação cansativa. Os amigos chamam, você inventa uma desculpa, fica em casa e, mesmo assim, não descansa. Não é exatamente tristeza o tempo todo. É uma espécie de apagamento.

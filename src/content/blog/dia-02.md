@@ -5,6 +5,8 @@ slug: ansiedade-corpo-em-alerta
 meta: "Coração acelerado, tensão e preocupação constante podem ser sinais de ansiedade. Entenda o corpo em alerta e quando buscar ajuda em Fortaleza."
 palavraChave: "ansiedade em Fortaleza"
 data: 2027-01-05
+capa: ./capas/dia-02.jpg
+capaAlt: "Pessoa sentada junto à janela com a mão no peito, respirando com calma em luz natural"
 ---
 
 Você acorda e, antes mesmo de pegar o celular, já sente o peito apertado. O café desce com dificuldade, o ombro está duro, a cabeça revisa a agenda como se alguma coisa fosse dar errado a qualquer momento. Nada grave aconteceu. Ainda assim, o corpo se comporta como se precisasse fugir.

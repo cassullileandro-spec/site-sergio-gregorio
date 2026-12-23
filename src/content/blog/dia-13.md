@@ -5,6 +5,8 @@ slug: sono-mente-que-nao-desliga
 meta: "Deita exausto e a cabeça acelera? Entenda o que mantém a mente ligada à noite e caminhos gentis para voltar a descansar."
 palavraChave: "mente que não desliga para dormir"
 data: 2027-01-16
+capa: ./capas/dia-13.jpg
+capaAlt: "Quarto escuro e calmo com abajur aceso e caderno ao lado da cama, representando o descanso e a mente que tenta desligar para dormir"
 ---
 
 Você apaga a luz, ajeita o travesseiro e, em vez de apagar junto, a cabeça abre todas as abas de uma vez. A conversa que ficou atravessada, a conta que vence amanhã, a resposta que você deveria ter dado, o medo de não dar conta. O corpo pede descanso, mas por dentro parece que alguém aumentou o volume justamente quando a casa ficou em silêncio. Se isso acontece com você, não é falta de força de vontade.

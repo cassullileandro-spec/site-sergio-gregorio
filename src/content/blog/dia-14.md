@@ -5,6 +5,8 @@ slug: ciume-quando-o-medo-de-perder-aperta
 meta: "Ciúme não é prova de amor nem sinal de loucura. Entenda o que ele tenta proteger e como cuidar da relação sem virar vigilância."
 palavraChave: "ciúme no relacionamento"
 data: 2027-01-17
+capa: ./capas/dia-14.jpg
+capaAlt: "Casal sentado com distância no sofá, representando o ciúme e a dificuldade de conversar sobre insegurança no relacionamento"
 ---
 
 O celular vibra, o outro sorri para a tela, e alguma coisa aperta no seu peito antes mesmo de você pensar. Quem é? Por que demorou a responder? Será que estou perdendo meu lugar? O ciúme raramente chega como uma ideia organizada; ele chega como calor no rosto, nó no estômago, vontade de conferir, de perguntar de novo, de controlar para, enfim, respirar. E depois, muitas vezes, vem a vergonha: “eu não queria ser assim”.

@@ -5,6 +5,8 @@ slug: procrastinacao-quando-adiar-doi
 meta: "Adiar o importante, sentir culpa e repetir o ciclo: entenda a procrastinação, suas causas emocionais e como sair dela com estratégia."
 palavraChave: "procrastinação psicólogo Fortaleza"
 data: 2027-01-13
+capa: ./capas/dia-10.jpg
+capaAlt: "Pessoa começando a escrever em caderno aberto sobre a mesa"
 ---
 
 O prazo é amanhã. Você sabe exatamente o que precisa fazer, já abriu o arquivo duas vezes, respondeu mensagens, arrumou a mesa, viu um vídeo “rapidinho” e, quando percebe, são onze da noite. A tarefa continua ali, agora acompanhada de culpa e de uma promessa conhecida: amanhã eu começo cedo.

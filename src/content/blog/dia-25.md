@@ -5,6 +5,8 @@ slug: sindrome-do-impostor
 meta: "Você conquista, mas sente que foi sorte e que vão descobrir. Entenda a síndrome do impostor e como lidar com essa voz interna."
 palavraChave: "síndrome do impostor"
 data: 2027-01-28
+capa: ./capas/dia-25.jpg
+capaAlt: "Profissional pensativo diante do computador no trabalho"
 ---
 
 A promoção chegou, o elogio foi público, o trabalho foi entregue e aprovado. Por fora, tudo indica que você é competente. Por dentro, uma voz comenta: foi sorte, foi porque pegaram leve, uma hora vão perceber que você não sabe tanto assim. Em vez de comemorar, você já está se preparando para a próxima prova, com medo de ser descoberto.

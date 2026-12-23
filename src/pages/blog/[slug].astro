@@ -1,6 +1,7 @@
 ---
-// Artigo do blog: texto do Sérgio sem alteração, autor e CRP no topo, BlogPosting. Sem imagem (não há foto adequada).
+// Artigo do blog: texto do Sérgio sem alteração, autor e CRP no topo, BlogPosting.
 import { render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Btn from '../../components/Btn.astro';
 import { pro, whatsapp } from '../../data/site';
@@ -13,6 +14,8 @@ export async function getStaticPaths() {
 }
 const { post, outros } = Astro.props as { post: Post; outros: Post[] };
 const { Content } = await render(post);
+const { capa, capaAlt = '' } = post.data;
+const og = capa && { src: (await getImage({ src: capa, format: 'jpg', width: 1200 })).src, width: 1200, height: 675, alt: capaAlt };
 const url = new URL(`/blog/${post.data.slug}/`, Astro.site).href;
 const schema = [{
   '@context': 'https://schema.org',
@@ -20,6 +23,7 @@ const schema = [{
   headline: post.data.titulo,
   description: post.data.meta,
   keywords: post.data.palavraChave,
+  ...(og && { image: new URL(og.src, Astro.site).href }),
   datePublished: dataIso(post),
   inLanguage: 'pt-BR',
   mainEntityOfPage: url,
@@ -28,12 +32,18 @@ const schema = [{
   publisher: { '@type': 'Person', name: pro.nome },
 }];
 ---
-<Base title={post.data.titulo} description={post.data.meta} schema={schema}>
+<Base title={post.data.titulo} description={post.data.meta} schema={schema} ogImage={og}>
   <article class="section-padding blog-pagina">
     <div class="site-container">
       <nav aria-label="Você está em" class="blog-trilha"><a href="/">Início</a><span>/</span><a href="/blog/">Blog</a></nav>
       <h1>{post.data.titulo}</h1>
       <p class="blog-autor">Por <a href="/sobre/"><strong>{pro.nome}</strong></a>, psicólogo clínico e neuropsicólogo · {pro.crp}<br /><time datetime={dataIso(post)}>{dataExtenso(post)}</time></p>
+      {capa && (
+        <figure class="blog-capa">
+          <Image src={capa} alt={capaAlt} widths={[400, 800, 1200]} sizes="(max-width: 800px) 100vw, 800px" loading="eager" fetchpriority="high" />
+          {post.data.dia !== 1 && <figcaption class="img-aviso">Imagem ilustrativa</figcaption>}
+        </figure>
+      )}
       <div class="blog-corpo"><Content /></div>
       <aside class="blog-contato">
         <h2>Quer conversar?</h2>

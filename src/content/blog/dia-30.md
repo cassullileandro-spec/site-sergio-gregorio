@@ -5,6 +5,8 @@ slug: memoria-e-esquecimento-quando-investigar
 meta: "Esquecer nomes e compromissos preocupa. Saiba diferenciar lapsos comuns de sinais que pedem investigação e rastreio cognitivo."
 palavraChave: "memória e esquecimento quando investigar"
 data: 2027-02-02
+capa: ./capas/dia-30.jpg
+capaAlt: "Pessoa anotando lembretes em um caderno sobre a mesa"
 ---
 
 Entrar num cômodo e esquecer o que foi fazer lá. Perder a palavra no meio da frase. Procurar o celular que está na própria mão. Lapsos assim acontecem com quase todo mundo e, na maioria das vezes, têm explicação simples: cansaço, pressa, atenção dividida, noite mal dormida. Ainda assim, quando os esquecimentos se repetem, muita gente sente um frio na barriga e se pergunta se há algo mais sério acontecendo.

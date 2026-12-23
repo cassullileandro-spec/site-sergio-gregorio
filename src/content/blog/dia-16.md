@@ -5,6 +5,8 @@ slug: termino-de-relacionamento-e-luto
 meta: "Terminar dói mesmo quando foi a decisão certa. Entenda o luto do fim, as fases da dor e como atravessar sem se abandonar."
 palavraChave: "término de relacionamento"
 data: 2027-01-19
+capa: ./capas/dia-16.jpg
+capaAlt: "Duas xícaras sobre a mesa, uma afastada e vazia, representando o luto e a ausência após o término de um relacionamento"
 ---
 
 Ninguém termina só com uma pessoa. Termina também com os planos que fez com ela, com a casa imaginada, com a viagem adiada, com a versão de si que existia naquele “nós”. Por isso, um término pode doer tanto, mesmo quando a decisão foi sua, mesmo quando a relação já não fazia bem. Não é fraqueza chorar por algo que você mesmo escolheu encerrar. É luto. E luto não pede lógica; pede tempo, verdade e cuidado.

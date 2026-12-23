@@ -5,6 +5,8 @@ slug: autoestima-voz-interna-critica
 meta: "Uma voz interna que só aponta defeitos corrói a autoestima. Entenda de onde ela vem e como construir uma relação mais justa consigo."
 palavraChave: "autoestima psicólogo Fortaleza"
 data: 2027-01-15
+capa: ./capas/dia-12.jpg
+capaAlt: "Pessoa diante do espelho com expressão serena em luz natural"
 ---
 
 Você entrega o trabalho, recebe um elogio e, em vez de aproveitar, pensa: “se soubessem como foi difícil, não elogiariam”. Comete um erro pequeno e a sentença vem imediata: “você sempre estraga tudo”. Se um amigo falasse com você do jeito que você fala consigo mesmo, provavelmente essa amizade não duraria.

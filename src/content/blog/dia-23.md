@@ -5,6 +5,8 @@ slug: sentir-tudo-em-volume-maximo-regulacao-emocional
 meta: "Sentir emoções muito intensas não define quem você é. Entenda a regulação emocional e caminhos práticos para lidar com o volume alto."
 palavraChave: "regulação emocional intensa"
 data: 2027-01-26
+capa: ./capas/dia-23.jpg
+capaAlt: "Pessoa em pé junto à janela, com as mãos sobre o abdômen, respirando com calma"
 ---
 
 Uma mensagem sem resposta e o peito aperta. Uma crítica no trabalho e o dia inteiro desanda. Uma discussão pequena em casa e, de repente, vem uma onda de raiva, vergonha ou vontade de chorar que parece maior do que a situação. Depois, quando a intensidade baixa, surge outra dor: a de se perguntar por que você reage assim, enquanto outras pessoas parecem atravessar as mesmas coisas com mais calma.

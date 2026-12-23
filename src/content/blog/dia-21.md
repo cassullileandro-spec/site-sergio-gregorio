@@ -5,6 +5,8 @@ slug: raiva-como-pedido-de-limite
 meta: "Raiva não é só explosão: muitas vezes é um limite pedindo passagem. Aprenda a escutar essa emoção sem machucar quem você ama."
 palavraChave: "raiva como pedido de limite"
 data: 2027-01-24
+capa: ./capas/dia-21.jpg
+capaAlt: "Pessoa respirando diante de janela aberta com luz natural, representando a pausa para escutar a raiva e colocar limites com calma"
 ---
 
 A raiva costuma ter má fama. Muita gente aprendeu que sentir raiva é feio, que pessoa boa não se irrita, que o certo é engolir, sorrir e seguir. O resultado, porém, raramente é paz. É um acúmulo silencioso que, um dia, transborda numa explosão desproporcional — ou vira sintoma: dor de cabeça, tensão no corpo, insônia, ressentimento que corrói a relação por dentro. E se a raiva, antes de ser um problema, for uma informação? Muitas vezes, ela é um pedido de limite que ainda não encontrou palavras.

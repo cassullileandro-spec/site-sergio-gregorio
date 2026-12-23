@@ -5,6 +5,8 @@ slug: burnout-descansar-nao-resolve
 meta: "Exaustão, cinismo com o trabalho e queda de rendimento podem indicar burnout. Entenda os sinais e como a psicoterapia pode ajudar."
 palavraChave: "burnout psicólogo Fortaleza"
 data: 2027-01-10
+capa: ./capas/dia-07.jpg
+capaAlt: "Pessoa com notebook fechado respirando fundo ao fim do dia de trabalho"
 ---
 
 Você dorme o sábado inteiro e acorda na segunda como se não tivesse descansado nada. Abre o e-mail com um peso no estômago. Aquilo que antes era só uma tarefa vira motivo de irritação, e você percebe que está falando do trabalho com um cinismo que não combina com quem você era.

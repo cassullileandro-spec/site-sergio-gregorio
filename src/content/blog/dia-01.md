@@ -5,6 +5,8 @@ slug: anedonia-quando-a-vida-perde-o-gosto
 meta: "Anedonia é perder o prazer nas coisas de que você gostava. Entenda esse sintoma, por que não é preguiça e quando procurar ajuda."
 palavraChave: "anedonia"
 data: 2027-01-04
+capa: ./capas/dia-01.jpg
+capaAlt: "Sérgio Gregório, psicólogo em Fortaleza, em seu consultório na Aldeota"
 ---
 
 Tem uma cena que muita gente reconhece sem saber nomear. A música de que você gostava toca e não mexe com você. O convite para sair chega e a resposta interna é um tanto faz. A comida preferida está no prato, você come, mas parece que o sabor ficou do lado de fora. A vida continua acontecendo, só que como se fosse atrás de um vidro.

@@ -5,6 +5,8 @@ slug: comparacao-nas-redes-sociais
 meta: "Você abre o celular e sai menor do que entrou? Entenda a comparação nas redes e como recuperar o olhar para a própria vida."
 palavraChave: "comparação nas redes sociais"
 data: 2027-01-20
+capa: ./capas/dia-17.jpg
+capaAlt: "Celular com tela desfocada diante de uma janela iluminada, representando a comparação nas redes sociais e a pausa para olhar a própria vida"
 ---
 
 Você pega o celular “só por cinco minutos” e, quando percebe, já viu a viagem de um, o corpo de outra, a promoção de um terceiro, o casal que parece não brigar nunca. Fecha o aplicativo com uma sensação estranha: sua casa ficou menor, seu trabalho ficou medíocre, seu corpo ficou errado, sua vida ficou atrasada. Nada mudou de verdade naqueles cinco minutos. Mas, por dentro, mudou tudo. Se isso acontece com você, não é vaidade boba. É comparação — e as redes foram desenhadas para alimentá-la.

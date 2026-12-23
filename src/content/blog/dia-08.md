@@ -5,6 +5,8 @@ slug: solidao-rodeado-de-gente
 meta: "Sentir-se só mesmo entre amigos e família é mais comum do que parece. Entenda essa solidão e como reconstruir vínculos com presença."
 palavraChave: "solidão psicoterapia Fortaleza"
 data: 2027-01-11
+capa: ./capas/dia-08.jpg
+capaAlt: "Pessoa em primeiro plano junto à janela enquanto um grupo conversa ao fundo"
 ---
 
 A mesa está cheia, a conversa anda, alguém conta uma história engraçada e todo mundo ri. Você ri também, um segundo atrasado, com a sensação estranha de estar assistindo à cena de fora. Volta para casa acompanhado de gente e, ainda assim, com um vazio que não sabe explicar.

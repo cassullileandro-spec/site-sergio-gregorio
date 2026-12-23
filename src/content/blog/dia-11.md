@@ -5,6 +5,8 @@ slug: luto-sem-prazo
 meta: "O luto não tem prazo certo e não é igual para ninguém. Entenda as ondas da perda e quando o acompanhamento psicológico pode ajudar."
 palavraChave: "luto psicólogo Fortaleza"
 data: 2027-01-14
+capa: ./capas/dia-11.jpg
+capaAlt: "Mãos segurando uma fotografia antiga em luz suave de janela"
 ---
 
 Passaram-se meses e, numa tarde comum, uma música no mercado faz você chorar entre as prateleiras. Alguém, bem-intencionado, diz que já era tempo de estar melhor. Você enxuga o rosto e se pergunta se há algo errado com a sua forma de sentir.

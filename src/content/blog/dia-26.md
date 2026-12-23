@@ -5,6 +5,8 @@ slug: quem-cuida-de-quem-cuida
 meta: "Cuidar de um idoso ou familiar doente esgota corpo e emoções. Falar do cansaço do cuidador não é ingratidão: é necessidade."
 palavraChave: "cansaço do cuidador familiar"
 data: 2027-01-29
+capa: ./capas/dia-26.jpg
+capaAlt: "Cuidadora segurando a mão de familiar idosa em casa"
 ---
 
 Quem cuida de um pai idoso, de uma mãe com doença crônica ou de um familiar que perdeu autonomia conhece uma rotina que quase ninguém vê. É remédio na hora certa, banho, comida, consulta, fralda, noite interrompida, preocupação constante com queda. E, junto de tudo isso, um sentimento difícil de confessar: o cansaço de cuidar de quem a gente ama.

@@ -5,6 +5,8 @@ slug: culpa-e-exaustao-de-maes-e-pais
 meta: "Culpa e exaustão na parentalidade: por que mães e pais se cobram tanto e como cuidar de si sem deixar de cuidar dos filhos."
 palavraChave: "culpa e exaustão de mães e pais"
 data: 2027-01-25
+capa: ./capas/dia-22.jpg
+capaAlt: "Pessoa descansando no sofá de casa, com brinquedos guardados em um cesto ao lado"
 ---
 
 Tem dias em que o amor pelo filho e o cansaço ocupam o mesmo lugar, e isso confunde. A pessoa acorda já devendo: devendo paciência, devendo presença, devendo uma versão melhor de si mesma. Se perde a calma no café da manhã, passa o dia remoendo. Se trabalha até tarde, sente que falhou em casa. Se descansa no sofá por vinte minutos, uma voz interna pergunta se não deveria estar fazendo algo mais útil. A culpa vira uma espécie de companhia permanente, e a exaustão vai se acumulando por baixo dela.

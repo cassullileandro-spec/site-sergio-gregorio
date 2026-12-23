@@ -5,6 +5,8 @@ slug: tdah-adulto-sinais-rastreio
 meta: "Esquecimento, distração e impulsividade em adultos podem ter várias causas. Veja sinais de TDAH e como funciona o rastreio psicológico."
 palavraChave: "TDAH adulto Fortaleza"
 data: 2027-01-06
+capa: ./capas/dia-03.jpg
+capaAlt: "Pessoa organizando agenda e objetos sobre a mesa de trabalho"
 ---
 
 “Eu sempre fui assim.” Muita gente adulta chega a essa frase depois de anos ouvindo que é distraída, desorganizada ou preguiçosa. Perde prazos que eram importantes, começa três tarefas e termina nenhuma, interrompe conversas sem perceber, esquece onde colocou as chaves pela terceira vez no dia. E, ao mesmo tempo, consegue passar horas mergulhada em algo que desperta interesse.

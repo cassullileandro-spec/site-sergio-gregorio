@@ -1,4 +1,5 @@
 # Publicação diária do blog, ligada com o ok do Leandro em 23/12/2026.
+# É a rede de segurança: os artigos já abrem sozinhos na data (scripts/build-por-data.mjs + Caddyfile).
 # Como funciona: algumas vezes por dia, vê qual é o artigo mais recente que já devia estar no ar
 # (horário de Fortaleza) e abre o endereço dele no site. Se abrir, não faz nada. Se não abrir, roda
 # scripts/publicar-blog.sh, que dispara o build da StayCloud, confere o site e tenta de novo.

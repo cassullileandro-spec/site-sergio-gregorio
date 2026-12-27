@@ -1,6 +1,5 @@
 // Publicação por data: o artigo só entra no build (página, lista, sitemap, llms.txt) a partir do dia dele,
-// no horário de Fortaleza. Site estático: precisa de um build por dia para o artigo do dia aparecer.
-// Quem dispara esse build é .github/workflows/blog-diario.yml (scripts/publicar-blog.sh).
+// no horário de Fortaleza. O site é estático: scripts/build-por-data.mjs gera uma versão para cada data futura.
 // BLOG_HOJE=2027-02-02 npm run build mostra tudo até essa data (só para conferir localmente).
 import { getCollection, type CollectionEntry } from 'astro:content';
 

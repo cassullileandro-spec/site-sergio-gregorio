@@ -11,13 +11,21 @@ O CSS está em `src/styles/ref.css` (com ajustes em `src/styles/mobile.css`) e o
 
 Ficam no controle interno do projeto, fora deste repositório.
 
+## Blog
+
+Cada artigo em `src/content/blog/` abre sozinho na data dele (00:00 de Fortaleza), sem depender de um build por dia:
+`npm run build` já gera o site de cada data futura em `dist/_dias/`, e o `Caddyfile` escolhe pela hora do servidor.
+
+- Artigo novo ou data trocada: rode `node scripts/build-por-data.mjs --caddyfile` antes do commit.
+- `.github/workflows/blog-diario.yml` confere todo dia se o artigo do dia abriu e só envia o site de novo se não abriu.
+- Não faça dois envios seguidos: a StayCloud ignora o que chega durante outro deploy, e às vezes diz "Deploy concluído" sem trocar o site. Confira `https://www.psicologosergiogregorio.com.br/publicacao.txt`.
+
 ## Regras de conteúdo (CFP)
 
 - **Depoimentos:** nenhum. O CFP proíbe depoimento de paciente em propaganda.
 - **Números de satisfação:** nenhum. A faixa de números usa só fatos (anos de trabalho, públicos atendidos, formatos de atendimento).
 - **Bloco de urgência:** mostra o CVV 188 e o SAMU 192.
 - **Agendamento:** pelo WhatsApp.
-- **Blog:** ainda não existe; fica para quando houver artigos de verdade.
 
 ## Publicar no GitHub Pages
 

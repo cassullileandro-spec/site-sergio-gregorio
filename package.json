@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/build-por-data.mjs",
+    "build": "astro build",
     "preview": "astro preview",
     "build:pages": "SITE_URL=https://cassullileandro-spec.github.io BASE_PATH=/site-sergio-gregorio astro build && BASE_PATH=/site-sergio-gregorio node scripts/base-path.mjs && touch dist/.nojekyll"
   },

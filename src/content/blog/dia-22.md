@@ -33,6 +33,6 @@ Também ajuda rever a régua. Seu filho não precisa de um pai ou de uma mãe pe
 
 Se a culpa e o cansaço vêm acompanhados de tristeza persistente, perda de interesse pelo que antes fazia sentido, ansiedade constante ou dificuldade de dormir por semanas, vale procurar ajuda profissional. A psicoterapia pode ser um espaço para entender de onde vem tanta cobrança, reorganizar limites e recuperar fôlego sem que você precise se anular para ser um bom pai ou uma boa mãe.
 
-Atendo adultos presencialmente na Aldeota, em Fortaleza, e também online, de segunda a sexta, das 8h às 20h. Se quiser conversar sobre como funciona o acompanhamento, pode me chamar no WhatsApp (85) 99814-6550.
+Atendo crianças, adolescentes e adultos presencialmente na Aldeota, em Fortaleza, e também online, de segunda a sexta, das 8h às 20h. Se quiser conversar sobre como funciona o acompanhamento, pode me chamar no WhatsApp (85) 99814-6550.
 
 Sérgio da Silva Gregório — Psicólogo clínico e neuropsicólogo — CRP 11-15165.

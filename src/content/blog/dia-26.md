@@ -33,6 +33,6 @@ Nem sempre a família responde como deveria, e lidar com essa frustração tamb�
 
 ## Um espaço para você
 
-A psicoterapia pode ser o lugar onde o cuidador volta a ser pessoa, não só função. Um espaço para falar da culpa, do luto, da raiva e do amor sem precisar se justificar, e para construir limites possíveis dentro da sua realidade. Atendo adultos presencialmente na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h, o que facilita para quem tem dificuldade de sair de casa. Se quiser saber como funciona, chame no WhatsApp (85) 99814-6550.
+A psicoterapia pode ser o lugar onde o cuidador volta a ser pessoa, não só função. Um espaço para falar da culpa, do luto, da raiva e do amor sem precisar se justificar, e para construir limites possíveis dentro da sua realidade. Atendo crianças, adolescentes e adultos presencialmente na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h, o que facilita para quem tem dificuldade de sair de casa. Se quiser saber como funciona, chame no WhatsApp (85) 99814-6550.
 
 Sérgio da Silva Gregório — Psicólogo clínico e neuropsicólogo — CRP 11-15165.

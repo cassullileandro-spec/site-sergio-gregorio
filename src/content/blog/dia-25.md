@@ -35,6 +35,6 @@ Também ajuda nomear o pensamento como pensamento. Em vez de eu sou uma fraude, 
 
 Se esse padrão trava sua carreira, faz você recusar oportunidades, trabalhar até a exaustão ou viver com ansiedade constante de ser descoberto, a psicoterapia pode ajudar a entender de onde vem essa régua e a construir uma relação mais justa com a própria competência. Não se trata de virar uma pessoa arrogante, e sim de conseguir enxergar o que já é verdade sobre o seu percurso.
 
-Atendo adultos presencialmente na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h. Se quiser conversar sobre o acompanhamento, chame no WhatsApp (85) 99814-6550.
+Atendo crianças, adolescentes e adultos presencialmente na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h. Se quiser conversar sobre o acompanhamento, chame no WhatsApp (85) 99814-6550.
 
 Sérgio da Silva Gregório — Psicólogo clínico e neuropsicólogo — CRP 11-15165.

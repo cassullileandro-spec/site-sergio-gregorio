@@ -29,7 +29,7 @@ A partir daí, o acompanhamento psicológico trabalha o manejo prático do dia a
 
 Há ainda um ganho que muitos pais relatam: ao se entenderem melhor, passam a olhar para o filho com menos irritação e mais compreensão. Quem sabe na pele o que é querer prestar atenção e não conseguir tende a trocar a bronca automática por estratégias. Isso não significa deixar de colocar limites, e sim colocá-los de um jeito que a criança consiga acompanhar.
 
-Se você se reconheceu na avaliação do seu filho e quer investigar a sua própria história, atendo adultos presencialmente na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h, com rastreio, avaliação e acompanhamento voltados ao TDAH em adultos. Para saber como funciona, chame no WhatsApp (85) 99814-6550.
+Se você se reconheceu na avaliação do seu filho e quer investigar a sua própria história, atendo presencialmente na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h, com rastreio, avaliação e acompanhamento voltados ao TDAH em adultos. Para saber como funciona, chame no WhatsApp (85) 99814-6550.
 
 Outro cuidado é não transformar a identificação em culpa pelo que o filho herdou. Ninguém escolhe a própria genética, e reconhecer características semelhantes pode virar ponte de compreensão entre vocês, desde que cada um receba o cuidado de que precisa, no seu tempo e do seu jeito.
 

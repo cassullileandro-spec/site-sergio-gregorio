@@ -35,6 +35,6 @@ Também é justo olhar para o outro lado: ambientes muito críticos, relações 
 
 Na psicoterapia, esse aprendizado é gradual. A gente entende seus disparadores, constrói estratégias para os momentos críticos e trabalha as crenças que alimentam a intensidade, como a ideia de que sentir muito é ser demais para os outros. Não é uma promessa de nunca mais se abalar; é a construção de uma relação diferente com o que você sente.
 
-Atendo adultos presencialmente na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h. Se quiser saber como esse acompanhamento funciona, chame no WhatsApp (85) 99814-6550.
+Atendo crianças, adolescentes e adultos presencialmente na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h. Se quiser saber como esse acompanhamento funciona, chame no WhatsApp (85) 99814-6550.
 
 Sérgio da Silva Gregório — Psicólogo clínico e neuropsicólogo — CRP 11-15165.

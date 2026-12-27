@@ -35,6 +35,6 @@ Também ajuda cuidar do corpo e da rotina. Ansiedade financeira rouba sono, e so
 
 Se o pensamento sobre dinheiro ocupa quase todo o dia, interfere no sono, no trabalho e nas relações, e vem acompanhado de irritabilidade, tensão no corpo ou sensação de desespero, buscar apoio psicológico faz sentido. Na terapia, trabalhamos tanto o manejo da ansiedade quanto as crenças que ligam valor pessoal a desempenho financeiro, e a forma como você lida com decisões sob pressão.
 
-Atendo adultos presencialmente na Aldeota, em Fortaleza, e também online, de segunda a sexta, das 8h às 20h. Para saber como funciona o acompanhamento, chame no WhatsApp (85) 99814-6550.
+Atendo crianças, adolescentes e adultos presencialmente na Aldeota, em Fortaleza, e também online, de segunda a sexta, das 8h às 20h. Para saber como funciona o acompanhamento, chame no WhatsApp (85) 99814-6550.
 
 Sérgio da Silva Gregório — Psicólogo clínico e neuropsicólogo — CRP 11-15165.

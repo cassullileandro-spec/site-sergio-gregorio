@@ -29,7 +29,7 @@ Para familiares, esse processo também traz alívio. Muitas vezes, a família vi
 
 Enquanto investiga, vale cuidar dos fatores que sustentam a cognição: sono regular, atividade física, controle da pressão e do diabetes quando presentes, vida social ativa e desafios mentais prazerosos, como leitura, música e aprendizado de algo novo. Também ajuda reduzir a multitarefa e usar apoios externos sem vergonha: agenda, listas e lembretes não são sinal de fraqueza, são ferramentas que liberam a cabeça para o que importa.
 
-Se os esquecimentos têm preocupado você ou alguém da sua família, atendo adultos presencialmente na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h, e posso explicar como funciona o rastreio. Chame no WhatsApp (85) 99814-6550 para conversar.
+Se os esquecimentos têm preocupado você ou alguém da sua família, atendo presencialmente na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h, e posso explicar como funciona o rastreio. Chame no WhatsApp (85) 99814-6550 para conversar.
 
 Se a preocupação é com um familiar mais velho, anote exemplos concretos do que tem acontecido, com datas aproximadas, antes da consulta. Essas observações ajudam os profissionais a entender a evolução do quadro e evitam que a conversa fique só na impressão geral de que a memória piorou.
 

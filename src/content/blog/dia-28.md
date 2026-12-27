@@ -33,6 +33,6 @@ Também ajuda oferecer alternativas reais de prazer e pertencimento: esporte, m�
 
 ## Quando buscar apoio profissional
 
-Se o uso das telas vem acompanhado de tristeza persistente, ansiedade, queda escolar importante ou conflitos familiares constantes, buscar orientação profissional é um cuidado com toda a família. Atendo adultos, e muitos pais me procuram justamente para pensar estratégias, lidar com a própria ansiedade e fortalecer a comunicação em casa. O atendimento é presencial na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h. Para conversar, chame no WhatsApp (85) 99814-6550.
+Se o uso das telas vem acompanhado de tristeza persistente, ansiedade, queda escolar importante ou conflitos familiares constantes, buscar orientação profissional é um cuidado com toda a família. Atendo crianças, adolescentes e adultos, e muitos pais me procuram justamente para pensar estratégias, lidar com a própria ansiedade e fortalecer a comunicação em casa. O atendimento é presencial na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h. Para conversar, chame no WhatsApp (85) 99814-6550.
 
 Sérgio da Silva Gregório — Psicólogo clínico e neuropsicólogo — CRP 11-15165.

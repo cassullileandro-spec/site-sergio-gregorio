@@ -29,7 +29,7 @@ Desligar notificações que não são de pessoas, por exemplo, reduz interrupç�
 
 Nem toda distração é culpa do celular. Se a dificuldade de concentração é antiga, aparece em vários contextos, vem acompanhada de esquecimentos frequentes, desorganização e prejuízo no trabalho ou nos estudos, pode valer a pena investigar outras causas, como ansiedade, depressão, sono de má qualidade ou TDAH. Nesse caso, o rastreio psicológico e neuropsicológico, com escuta clínica e instrumentos simples, pode ajudar a entender o que está acontecendo e quais são os próximos passos. Ele é diferente de uma avaliação neuropsicológica abrangente, e essa diferença eu explico com calma a quem me procura.
 
-Atendo adultos presencialmente na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h. Se quiser conversar sobre atenção, ansiedade ou rastreio, chame no WhatsApp (85) 99814-6550.
+Atendo crianças, adolescentes e adultos presencialmente na Aldeota, em Fortaleza, e online, de segunda a sexta, das 8h às 20h. Se quiser conversar sobre atenção, ansiedade ou rastreio, chame no WhatsApp (85) 99814-6550.
 
 Um teste simples pode revelar muito: passe uma refeição inteira sem olhar o aparelho e observe a inquietação que aparece. Ela mostra o tamanho do hábito e, ao mesmo tempo, que a vontade de checar diminui quando não é alimentada a cada minuto.
 

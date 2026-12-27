@@ -1,31 +1,31 @@
 # Publicação diária do blog, ligada com o ok do Leandro em 23/12/2026.
-# Como funciona: todo dia às 00:10 de Fortaleza (03:10 UTC), se existir artigo com a data de hoje,
-# grava a data em public/publicacao.txt e faz push no main (commit vazio não serve: a StayCloud
-# reaproveita o build anterior quando nenhum arquivo muda). O push dispara o build da StayCloud, que inclui o artigo do dia.
-# Em dias sem artigo, não faz nada. Disparo manual (Run workflow) sempre gera o site de novo.
+# Como funciona: algumas vezes por dia, vê qual é o artigo mais recente que já devia estar no ar
+# (horário de Fortaleza) e abre o endereço dele no site. Se abrir, não faz nada. Se não abrir, roda
+# scripts/publicar-blog.sh, que dispara o build da StayCloud, confere o site e tenta de novo.
+# São vários horários porque o GitHub costuma atrasar horas os agendamentos e a StayCloud às vezes
+# recusa ou ignora um envio. Se nada resolver, a tarefa falha e o GitHub avisa por e-mail.
+# Disparo manual (Run workflow) sempre gera o site de novo.
 name: Publicação diária do blog
 on:
   schedule:
     - cron: '10 3 * * *'
+    - cron: '40 5 * * *'
+    - cron: '20 9 * * *'
+    - cron: '50 12 * * *'
+    - cron: '20 17 * * *'
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: blog-diario
 jobs:
   publicar:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Artigo de hoje?
-        id: hoje
-        run: |
-          HOJE=$(TZ=America/Fortaleza date +%F)
-          if grep -lq "^data: $HOJE$" src/content/blog/*.md; then echo "tem=1" >> "$GITHUB_OUTPUT"; fi
-      - name: Disparar o build
-        if: steps.hoje.outputs.tem == '1' || github.event_name == 'workflow_dispatch'
-        run: |
-          git config user.name "publicacao-blog"
-          git config user.email "publicacao-blog@users.noreply.github.com"
-          date -u +%FT%TZ > public/publicacao.txt
-          git add public/publicacao.txt
-          git commit -m "chore: publicação do blog $(TZ=America/Fortaleza date +%F)"
-          git push
+        with:
+          ref: main
+      - run: bash scripts/publicar-blog.sh
+        env:
+          FORCAR: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}

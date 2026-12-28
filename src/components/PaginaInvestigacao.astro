@@ -5,6 +5,8 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import Btn from './Btn.astro';
 import Faq from './Faq.astro';
+import TextoPagina from './TextoPagina.astro';
+import TextosDoTema from './TextosDoTema.astro';
 import Localizacao from './Localizacao.astro';
 import { pro, servicos, whatsapp, faqGeral } from '../data/site';
 
@@ -33,7 +35,7 @@ const schema = [{
   inLanguage: 'pt-BR',
 }];
 ---
-<Base title={inv.tituloSeo} description={`${sigla} em Fortaleza: ${servico.curto.toLowerCase().replace(/\.$/, '')}. ${servico.resumo}`.slice(0, 158)} schema={schema}>
+<Base title={inv.tituloSeo} description={`${sigla} em Fortaleza: ${servico.curto.toLowerCase().replace(/\.$/, '')}. ${servico.resumo}`.replace(/^(.{0,157})\s.*$/, (t, c) => (t.length <= 158 ? t : `${c}…`))} schema={schema}>
   <article class="prevention-page" {...pg}>
     <header class="service-hero on-dark" style="--hero-position:70% 12%;--hero-mobile-position:70% 0%;--hero-copy-width:55%" {...sh}>
       <div class="site-container hero-grid" {...sh}>
@@ -41,7 +43,7 @@ const schema = [{
           <img src={icone} alt="" loading="eager" decoding="async" width="88" height="88" class="hero-emblem" {...sh} />
           <nav aria-label="Você está em" class="breadcrumb" {...sh}><a href="/" {...sh}>Início</a><span {...sh}>/</span><a href="/areas-de-atuacao/#servicos" {...sh}>Serviços</a></nav>
           <p class="identification" {...sh}>{pro.nome} · PSICÓLOGO<br {...sh} />{pro.crp} · Neuropsicologia</p>
-          <h1 class="inv-h1" {...sh}>{servico.nome}</h1>
+          <h1 class="inv-h1" {...sh}>{servico.busca ?? servico.nome}</h1>
           <p class="hero-description" {...sh}>{servico.resumo}</p>
           <div class="hero-actions" {...sh}>
             <Btn href={agendar} icon="message-circle">{rotulo}</Btn>
@@ -85,6 +87,8 @@ const schema = [{
       </div>
     </section>
 
+    {servico.blocos && <TextoPagina blocos={servico.blocos} />}
+
     <section class="digest inv-digest" aria-label="O que saber antes de começar" {...pg}>
       <div class="site-container inv-cards" {...pg}>
         {inv.aviso && <div class="inv-card inv-aviso" {...pg}><h2 {...pg}>Importante, com transparência</h2><p {...pg}>{inv.aviso}</p></div>}
@@ -95,6 +99,8 @@ const schema = [{
     </section>
 
     <Faq itens={faq} titulo={`Dúvidas sobre ${sigla}`} nome="servico-faq" />
+
+    <TextosDoTema pagina={`/servicos/${servico.slug}/`} />
 
     <section class="crise-aviso" aria-labelledby="crise-title">
       <div class="site-container">

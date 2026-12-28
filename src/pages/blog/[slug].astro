@@ -5,7 +5,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Btn from '../../components/Btn.astro';
 import { pro, whatsapp } from '../../data/site';
-import { postsPublicados, dataIso, dataExtenso, type Post } from '../../data/blog';
+import { postsPublicados, paginasDoPost, dataIso, dataExtenso, type Post } from '../../data/blog';
 import '../../styles/blog.css';
 
 export async function getStaticPaths() {
@@ -13,6 +13,7 @@ export async function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post, outros: posts.filter((o) => o.id !== post.id).slice(0, 3) } }));
 }
 const { post, outros } = Astro.props as { post: Post; outros: Post[] };
+const paginas = paginasDoPost(post);
 const { Content } = await render(post);
 const { capa, capaAlt = '' } = post.data;
 const og = capa && { src: (await getImage({ src: capa, format: 'jpg', width: 1200 })).src, width: 1200, height: 675, alt: capaAlt };
@@ -45,6 +46,12 @@ const schema = [{
         </figure>
       )}
       <div class="blog-corpo"><Content /></div>
+      {paginas.length > 0 && (
+        <nav class="blog-paginas" aria-label="Páginas sobre este tema">
+          <h2>Sobre este tema no consultório</h2>
+          <ul>{paginas.map((x) => <li><a href={x.href}>{x.rotulo}</a></li>)}</ul>
+        </nav>
+      )}
       <aside class="blog-contato">
         <h2>Quer conversar?</h2>
         <p>Atendimento presencial na Aldeota, em Fortaleza, e online, {pro.horarios.split(',').slice(0, 2).join(',').toLowerCase()}.</p>

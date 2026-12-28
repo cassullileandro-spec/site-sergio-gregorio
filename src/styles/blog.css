@@ -9,6 +9,10 @@
 .blog-corpo h2 { font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -.02em; line-height: 1.2; margin: 40px 0 12px; }
 .blog-corpo p { font-size: 18px; line-height: 1.75; margin: 0 0 18px; color: var(--color-body); }
 .blog-corpo ul, .blog-corpo ol { padding-left: 22px; margin: 0 0 18px; font-size: 18px; line-height: 1.7; color: var(--color-body); }
+.blog-paginas { margin: 40px 0 0; }
+.blog-paginas h2 { margin: 0 0 12px; font-size: 22px; }
+.blog-paginas ul { margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.7; }
+.blog-paginas a { color: var(--brand-petrol, #004e64); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .blog-contato { margin: 48px 0 0; padding: 28px; border: 1px solid var(--color-line); border-radius: 16px; background: #def6f3; }
 .blog-contato h2 { margin: 0 0 8px; font-size: 22px; }
 .blog-contato p { margin: 0 0 18px; line-height: 1.6; color: var(--color-body); }

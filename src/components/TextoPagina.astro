@@ -1,0 +1,20 @@
+---
+// Bloco de texto corrido das páginas de área e de serviço (mesmo visual da abertura das páginas de TDAH e TEA).
+import type { Bloco } from '../data/site';
+interface Props { blocos: Bloco[] }
+const pg = { 'data-astro-cid-ph2xne7k': '' };
+---
+<section class="section-padding texto-pagina" {...pg}>
+  <div class="site-container texto-corpo" {...pg}>
+    {Astro.props.blocos.map((b) => (<Fragment><h2 {...pg}>{b.titulo}</h2>{b.paragrafos.map((t) => <p {...pg}>{t}</p>)}</Fragment>))}
+  </div>
+</section>
+
+<style>
+  .texto-corpo { max-width: 760px; }
+  .texto-corpo h2 { margin: 40px 0 16px; font-size: clamp(24px, 2.6vw, 32px); }
+  .texto-corpo h2:first-child { margin-top: 0; }
+  .texto-corpo p { margin: 0 0 16px; font-size: 18px; line-height: 1.7; color: var(--color-body); }
+  /* mobile.css centraliza os textos no celular; em texto longo a leitura pede alinhamento à esquerda. */
+  .texto-corpo :is(h2, p) { text-align: left !important; }
+</style>

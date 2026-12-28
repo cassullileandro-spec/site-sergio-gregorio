@@ -4,6 +4,8 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Btn from '../../components/Btn.astro';
 import Faq from '../../components/Faq.astro';
+import TextoPagina from '../../components/TextoPagina.astro';
+import TextosDoTema from '../../components/TextosDoTema.astro';
 import Localizacao from '../../components/Localizacao.astro';
 import { pro, servicos, whatsapp, faqGeral, type Servico } from '../../data/site';
 
@@ -46,8 +48,8 @@ const schema = [{
 }];
 ---
 <Base
-  title={`${servico.nome} em Fortaleza | Psicólogo Sérgio Gregório`}
-  description={`${servico.resumo.slice(0, 136).replace(/\s+\S*$/, '')}… Aldeota, Fortaleza.`}
+  title={servico.busca ? `${servico.busca} | Sérgio Gregório, Aldeota` : `${servico.nome} em Fortaleza | Psicólogo Sérgio Gregório`}
+  description={ehNeuro ? 'Neuropsicólogo na Aldeota, em Fortaleza: rastreio e avaliação de TDAH e de autismo (TEA) em crianças a partir de 5 anos, adolescentes e adultos.' : `${servico.resumo.slice(0, 136).replace(/\s+\S*$/, '')}… Aldeota, Fortaleza.`}
   schema={schema}
 >
   <article class="prevention-page" {...pg}>
@@ -57,7 +59,7 @@ const schema = [{
           <img src={icone} alt="" loading="eager" decoding="async" width="88" height="88" class="hero-emblem" {...sh} />
           <nav aria-label="Você está em" class="breadcrumb" {...sh}><a href="/" {...sh}>Início</a><span {...sh}>/</span><a href="/areas-de-atuacao/#servicos" {...sh}>Serviços</a></nav>
           <p class="identification" {...sh}>{pro.nome} · PSICÓLOGO<br {...sh} />{pro.crp} · Neuropsicologia</p>
-          <h1 {...sh}>{servico.nome}<span {...sh}> em Fortaleza</span></h1>
+          <h1 {...sh}>{servico.busca?.replace(' em Fortaleza', '') ?? servico.nome}<span {...sh}> em Fortaleza</span></h1>
           <p class="hero-description" {...sh}>{servico.resumo}</p>
           <div class="hero-actions" {...sh}>
             <Btn href={agendar} icon="calendar-days">{rotuloAgendar}</Btn>
@@ -97,6 +99,8 @@ const schema = [{
       </div>
     </section>
 
+    {servico.blocos && <TextoPagina blocos={servico.blocos} />}
+
     <section class="section-padding prevention-explained on-dark" id="como-funciona" aria-labelledby="prevention-title" {...pg}>
       <div class="site-container explained-grid" {...pg}>
         <div {...pg}>
@@ -116,6 +120,8 @@ const schema = [{
     </section>
 
     <Faq itens={[...servico.faq, ...faqGeral]} titulo={`Dúvidas sobre ${servico.nome.toLowerCase()}`} nome="servico-faq" />
+
+    <TextosDoTema pagina={`/servicos/${servico.slug}/`} />
 
     <section class="crise-aviso" aria-labelledby="crise-title">
       <div class="site-container">

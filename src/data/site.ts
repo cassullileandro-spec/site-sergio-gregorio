@@ -78,6 +78,9 @@ export const abordagens: Abordagem[] = [
 
 export type Faq = { p: string; r: string };
 
+// Texto corrido de uma página: título e parágrafos.
+export type Bloco = { titulo: string; paragrafos: string[] };
+
 export type Area = {
   slug: string;
   nome: string;
@@ -89,6 +92,9 @@ export type Area = {
   abordagens: string[];
   faq: Faq[];
   relacionadas: string[];
+  // Como o paciente procura no Google: vai no título da aba e no H1. Sem ele, fica "{nome} em Fortaleza".
+  busca?: string;
+  blocos?: Bloco[];
 };
 
 // Áreas de atuação = demandas clínicas que o Sérgio listou.
@@ -96,6 +102,21 @@ export const areas: Area[] = [
   {
     slug: 'ansiedade',
     nome: 'Ansiedade',
+    busca: 'Psicólogo para ansiedade em Fortaleza',
+    blocos: [
+      { titulo: 'O que é a ansiedade e quando ela merece cuidado', paragrafos: [
+        'A ansiedade é uma reação natural do corpo diante do que parece ameaça: uma prova, uma conversa difícil, uma conta que vai vencer. Ela prepara você para agir e costuma diminuir quando a situação passa.',
+        'O cuidado faz sentido quando o alerta não desliga. A preocupação ocupa o dia, o sono fica leve, o corpo vive tenso e a pessoa começa a evitar lugares, conversas ou decisões para não sentir de novo o desconforto. Nesse ponto, a ansiedade deixa de proteger e passa a limitar a vida.',
+      ] },
+      { titulo: 'Crise de ansiedade: o que costuma acontecer', paragrafos: [
+        'Na crise, o medo ou o desconforto cresce em pouco tempo. Coração acelerado, falta de ar, tremor, suor e sensação de que algo grave vai acontecer são relatos comuns. É uma experiência assustadora, e muita gente procura primeiro um pronto-atendimento.',
+        'Sintomas físicos novos ou intensos, como dor no peito, precisam de avaliação médica, porque podem ter outras causas. Com essa parte esclarecida, a psicoterapia ajuda a entender o que vem antes da crise, o que acontece durante e o que mantém o medo de ela voltar.',
+      ] },
+      { titulo: 'Como a ansiedade é trabalhada na psicoterapia', paragrafos: [
+        'O trabalho começa pela escuta: quando a ansiedade apareceu, em que situações ela aumenta, o que você já tentou e o que ela tirou da sua rotina. A partir daí, a abordagem é escolhida conforme a sua necessidade.',
+        'A Terapia Cognitivo-Comportamental olha para a relação entre pensamentos, emoções e comportamentos. A DBT traz habilidades de regulação emocional e de tolerância ao mal-estar. A psicoterapia de orientação analítica busca compreender os conflitos e a história por trás do sintoma. O ritmo é combinado com você, e nenhum caminho é igual para todas as pessoas.',
+      ] },
+    ],
     curto: 'Preocupação constante, tensão e crises de ansiedade.',
     resumo: 'Acompanhamento psicológico para quem convive com preocupação excessiva, tensão, crises de ansiedade ou medo que atrapalha a rotina.',
     objetivo: 'Entender como a ansiedade aparece na sua vida, o que a mantém e quais caminhos ajudam você a lidar melhor com ela.',
@@ -119,6 +140,7 @@ export const areas: Area[] = [
   {
     slug: 'depressao',
     nome: 'Depressão',
+    busca: 'Psicólogo para depressão em Fortaleza',
     curto: 'Tristeza persistente, desânimo e perda de interesse.',
     resumo: 'Acompanhamento psicológico para quem vive tristeza persistente, desânimo, perda de interesse ou sensação de vazio.',
     objetivo: 'Oferecer um espaço de escuta para compreender o sofrimento, sua história e os fatores que contribuem para ele, construindo caminhos de cuidado.',
@@ -303,6 +325,8 @@ export type Servico = {
   paraQuem: { titulo: string; texto: string }[];
   comoFunciona: string[];
   faq: Faq[];
+  busca?: string;
+  blocos?: Bloco[];
   // Páginas de rastreio e avaliação (TDAH, TEA), com o texto do Sérgio de 21/12/2026.
   investigacao?: {
     tituloSeo: string;
@@ -403,6 +427,20 @@ export const servicos: Servico[] = [
   {
     slug: 'neuropsicologia',
     nome: 'Neuropsicologia',
+    busca: 'Neuropsicólogo em Fortaleza',
+    blocos: [
+      { titulo: 'O que faz um neuropsicólogo', paragrafos: [
+        'O neuropsicólogo é o psicólogo com formação para compreender como funções como atenção, memória, linguagem e planejamento se relacionam com as emoções e o comportamento. Ele observa como essas funções aparecem na vida real: na escola, no trabalho, em casa e nas relações.',
+        'Isso ajuda a diferenciar situações que se parecem por fora. Dificuldade de concentração, por exemplo, pode ter relação com TDAH, mas também com ansiedade, depressão, noites mal dormidas ou sobrecarga. Por isso, a história da pessoa pesa tanto quanto o resultado de qualquer instrumento.',
+      ] },
+      { titulo: 'Quando procurar', paragrafos: [
+        'Alguns motivos comuns são desatenção que atrapalha os estudos ou o trabalho, suspeita de TDAH ou de autismo em crianças, adolescentes e adultos, orientação da escola para investigar e esquecimentos que preocupam.',
+        'Se a queixa for de memória que piora com o passar dos meses, a avaliação médica é indispensável. O rastreio pode ajudar a organizar os sinais, e o encaminhamento a neurologista ou geriatra faz parte do cuidado quando há indicação.',
+      ] },
+      { titulo: 'O que você encontra aqui, com transparência', paragrafos: [
+        'O trabalho em Neuropsicologia é de rastreio e avaliação de TDAH e de TEA, a partir de 5 anos, com escuta clínica, instrumentos simples e devolutiva. A avaliação neuropsicológica abrangente, com bateria extensa de testes, ainda não é oferecida. Se for esse o seu caso, isso é dito logo na primeira conversa.',
+      ] },
+    ],
     curto: 'Rastreio e avaliação de TDAH e de TEA.',
     resumo: 'A Neuropsicologia estuda a relação entre o funcionamento do cérebro, as funções cognitivas e o comportamento. Com especialização em Neuropsicologia pela UNESC, o Sérgio faz rastreio e avaliação de TDAH e de TEA, com escuta clínica e instrumentos simples.',
     paraQuem: [
@@ -425,6 +463,17 @@ export const servicos: Servico[] = [
   {
     slug: 'tdah',
     nome: 'TDAH: rastreio, avaliação e acompanhamento',
+    busca: 'Avaliação de TDAH em Fortaleza',
+    blocos: [
+      { titulo: 'Sinais de TDAH em adultos', paragrafos: [
+        'No adulto, o TDAH nem sempre aparece como agitação visível. Costuma aparecer como prazos que estouram, contas esquecidas, muitas tarefas abertas ao mesmo tempo, dificuldade de esperar e uma inquietação que fica por dentro. É comum a pessoa ter passado anos ouvindo que era desorganizada ou que não se esforçava.',
+        'Na avaliação, interessa saber se esses sinais vêm desde a infância, se aparecem em mais de um lugar da vida e quanto atrapalham de verdade. Ansiedade, depressão, sono ruim e excesso de trabalho também afetam a atenção e precisam ser considerados.',
+      ] },
+      { titulo: 'Sinais de TDAH em crianças e adolescentes', paragrafos: [
+        'Na infância, a família ou a escola costuma notar distração frequente, dificuldade de terminar atividades, material perdido, impulsividade ou agitação acima do esperado para a idade. Há crianças mais quietas, que parecem estar no mundo da lua, e por isso demoram mais a chamar atenção.',
+        'A escuta inclui os responsáveis e, quando necessário e com autorização, informações da escola. Um comportamento isolado ou uma fase difícil não significa TDAH.',
+      ] },
+    ],
     curto: 'Rastreio, avaliação e acompanhamento com psicoterapia.',
     resumo: 'Entender como sua atenção funciona é o primeiro passo para organizar a vida com menos culpa e mais estratégia.',
     paraQuem: [],
@@ -433,9 +482,10 @@ export const servicos: Servico[] = [
       { p: 'Questionário de internet diz se eu tenho TDAH?', r: 'Não. Questionário é rastreio, um ponto de partida. Diagnóstico pede história, contexto e avaliação profissional.' },
       { p: 'Preciso ter diagnóstico para fazer psicoterapia?', r: 'Não. Se a desatenção, a procrastinação ou a impulsividade atrapalham sua vida, já há o que trabalhar.' },
       { p: 'Você prescreve remédio?', r: 'Não. Prescrição é ato médico. Se for o caso, oriento você a procurar psiquiatra ou neurologista e trabalho em conjunto.' },
+      { p: 'Adulto pode fazer avaliação de TDAH?', r: 'Pode. A avaliação atende crianças a partir de 5 anos, adolescentes e adultos, e considera a história desde a infância.' },
     ],
     investigacao: {
-      tituloSeo: 'TDAH em Fortaleza: rastreio, avaliação e terapia | Sérgio Gregório',
+      tituloSeo: 'Avaliação de TDAH em Fortaleza: adultos e crianças | Sérgio Gregório',
       texto: [
         'Você começa muitas coisas e termina poucas? Esquece compromissos, perde objetos, adia tarefas importantes até o último momento e depois se cobra como se fosse falta de esforço? Para muita gente, isso não é preguiça. Pode ser o jeito como o cérebro lida com atenção, tempo e impulsos — e é aí que investigar o TDAH faz sentido.',
         'O Transtorno do Déficit de Atenção com Hiperatividade (TDAH) é uma condição do neurodesenvolvimento que pode aparecer na infância e continuar na adolescência e na vida adulta. Ele pode afetar os estudos, o trabalho, os relacionamentos e a autoestima. Nem toda distração é TDAH, e nenhum questionário sozinho fecha diagnóstico. Por isso, o caminho é uma avaliação cuidadosa, com escuta clínica e instrumentos adequados.',
@@ -465,6 +515,17 @@ export const servicos: Servico[] = [
   {
     slug: 'tea',
     nome: 'TEA: rastreio e avaliação',
+    busca: 'Rastreio e avaliação de autismo (TEA) em Fortaleza',
+    blocos: [
+      { titulo: 'Sinais de autismo em adultos', paragrafos: [
+        'Muitos adultos chegam à investigação depois de anos se adaptando. Relatam cansaço após encontros sociais, dificuldade de entender o que não é dito de forma direta, necessidade de previsibilidade, interesses muito intensos e incômodo com barulho, luz ou toque. Alguns começam a se perguntar sobre si quando um filho ou parente é avaliado.',
+        'Esses sinais podem ter outras explicações, como ansiedade social ou TDAH, e também podem existir juntos. Por isso, a história de vida, desde a infância, é parte central da avaliação.',
+      ] },
+      { titulo: 'Sinais de autismo em crianças e adolescentes', paragrafos: [
+        'A família pode notar diferenças na forma de brincar e de se comunicar, pouco interesse em compartilhar o que faz, sofrimento com mudanças pequenas, movimentos repetitivos ou reações intensas a sons e texturas. Na adolescência, a dificuldade em fazer e manter amizades costuma ficar mais visível.',
+        'Nenhum sinal sozinho indica autismo. O atendimento é a partir de 5 anos. Para crianças menores, o caminho é conversar com o pediatra ou o neuropediatra.',
+      ] },
+    ],
     curto: 'Rastreio e avaliação de sinais de autismo.',
     resumo: 'Sinais de autismo merecem um olhar cuidadoso, sem pressa e sem rótulo apressado.',
     paraQuem: [],
@@ -475,7 +536,7 @@ export const servicos: Servico[] = [
       { p: 'Depois da avaliação, você acompanha o caso?', r: 'Meu trabalho é rastreio e avaliação. Na devolutiva, oriento os próximos passos e, quando necessário, indico o tipo de acompanhamento adequado.' },
     ],
     investigacao: {
-      tituloSeo: 'TEA em Fortaleza: rastreio e avaliação | Psicólogo Sérgio Gregório',
+      tituloSeo: 'Autismo (TEA) em Fortaleza: rastreio e avaliação | Sérgio Gregório',
       texto: [
         'Você percebe, em você ou no seu filho, dificuldades persistentes na comunicação e na interação social, necessidade intensa de rotina, interesses muito específicos ou sensibilidade maior a sons, luzes, texturas e mudanças? Esses sinais podem estar relacionados ao Transtorno do Espectro Autista (TEA) — e merecem ser investigados com calma, respeito e método.',
         'O TEA é uma condição do neurodesenvolvimento. Cada pessoa no espectro funciona de um jeito único: não existe um único retrato do autismo. Por isso, rastrear e avaliar bem é tão importante quanto não tirar conclusões a partir de um único sinal ou de um questionário isolado.',

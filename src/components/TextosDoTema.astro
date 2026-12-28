@@ -1,0 +1,27 @@
+---
+// Artigos do blog ligados a esta página (mapa em src/data/blog.ts). Só entram os já publicados na data do build.
+import { postsPublicados, paginasDoPost, dataIso, dataExtenso, type Post } from '../data/blog';
+import '../styles/blog.css';
+interface Props { pagina: string }
+const posicao = (p: Post) => paginasDoPost(p).findIndex((x) => x.href === Astro.props.pagina);
+// Primeiro os textos em que esta é a página principal; depois, os mais novos.
+const posts = (await postsPublicados()).filter((p) => posicao(p) >= 0).sort((a, b) => posicao(a) - posicao(b)).slice(0, 4);
+const pg = { 'data-astro-cid-ph2xne7k': '' };
+---
+{posts.length > 0 && (
+  <section class="section-padding" aria-labelledby="textos-title" {...pg}>
+    <div class="site-container textos-tema" {...pg}>
+      <h2 id="textos-title" {...pg}>Textos sobre o tema</h2>
+      <ul class="blog-lista">
+        {posts.map((o) => (
+          <li class="blog-item"><a href={`/blog/${o.data.slug}/`}><time datetime={dataIso(o)}>{dataExtenso(o)}</time><h3>{o.data.titulo}</h3></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .textos-tema { max-width: 800px; }
+  .textos-tema h2 { margin-bottom: 24px; }
+</style>

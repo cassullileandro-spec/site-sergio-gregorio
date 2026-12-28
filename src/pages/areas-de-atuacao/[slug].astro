@@ -6,6 +6,8 @@ import Cerebro from '../../components/Cerebro.astro';
 import Icon from '../../components/Icon.astro';
 import Btn from '../../components/Btn.astro';
 import Faq from '../../components/Faq.astro';
+import TextoPagina from '../../components/TextoPagina.astro';
+import TextosDoTema from '../../components/TextosDoTema.astro';
 import Localizacao from '../../components/Localizacao.astro';
 import { pro, areas, areaPorSlug, abordagemPorSlug, whatsapp, faqGeral, processo, pilares, type Area } from '../../data/site';
 
@@ -25,7 +27,7 @@ const iconesSinais = ['circle-alert', 'activity', 'cloud-rain', 'moon', 'users-r
 const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
 ---
 <Base
-  title={`${area.nome} em Fortaleza | Psicólogo Sérgio Gregório`}
+  title={area.busca ? `${area.busca} | Sérgio Gregório` : `${area.nome} em Fortaleza | Psicólogo Sérgio Gregório`}
   description={(() => { const suf = ' Psicólogo na Aldeota, Fortaleza, e online.'; const f = area.resumo.split(/(?<=\.)\s/)[0]; return f.length + suf.length <= 160 ? f + suf : f.slice(0, 158 - suf.length).replace(/\s+\S*$/, '') + '…' + suf; })()}
 >
   <article class="prevention-page" {...p}>
@@ -37,7 +39,7 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
             <a href="/" {...hx}>Início</a><span {...hx}>/</span><a href="/areas-de-atuacao/" {...hx}>Áreas de atuação</a>
           </nav>
           <p class="identification" {...hx}>{pro.nome} · PSICÓLOGO<br {...hx} />{pro.crp} · Neuropsicologia</p>
-          <h1 {...hx}>{area.nome}<span {...hx}> em Fortaleza</span></h1>
+          <h1 {...hx}>{area.busca?.replace(' em Fortaleza', '') ?? area.nome}<span {...hx}> em Fortaleza</span></h1>
           <p class="hero-description" {...hx}>{area.resumo}</p>
           <div class="hero-actions" {...hx}>
             <Btn href={agendar} icon="calendar-days">Agendar sessão</Btn>
@@ -78,6 +80,8 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
         <div class="center-action" {...p}><Btn href={agendar} icon="message-circle">Quero conversar sobre isso</Btn></div>
       </div>
     </section>
+
+    {area.blocos && <TextoPagina blocos={area.blocos} />}
 
     <section class="section-padding prevention-explained on-dark" aria-labelledby="explained-title" {...p}>
       <div class="site-container explained-grid" {...p}>
@@ -146,6 +150,8 @@ const iconesPilares = ['ear', 'microscope', 'book-open-text', 'sprout'];
     </section>
 
     <Faq itens={[...area.faq, ...faqGeral.slice(0, 2)]} titulo={`Dúvidas sobre ${area.nome.toLowerCase()}`} nome="area-faq" />
+
+    <TextosDoTema pagina={`/areas-de-atuacao/${area.slug}/`} />
 
     <aside class="emergency" {...p}>
       <div class="site-container emergency-grid" {...p}>

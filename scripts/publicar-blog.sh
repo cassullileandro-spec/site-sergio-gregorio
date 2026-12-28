@@ -20,7 +20,7 @@ artigo_devido() {
 }
 
 codigo() { curl -sS -o /dev/null -m 30 -w '%{http_code}' "$1?v=$(date +%s)" || true; }
-marca_no_ar() { curl -sS -f -m 30 "$SITE/publicacao.txt?v=$(date +%s)" || true; }
+marca_no_ar() { curl -sS -f -m 30 "$SITE/publicacao.txt?v=$(date +%s)" | tail -1 || true; }
 
 no_ar() { [[ -z "$slug" || "$(codigo "$SITE/blog/$slug/")" == 200 ]]; }
 
@@ -39,7 +39,9 @@ git config user.email "publicacao-blog@users.noreply.github.com"
 for ((t = 1; t <= TENTATIVAS; t++)); do
   git pull -q --rebase
   marca=$(date -u +%FT%TZ)
-  echo "$marca" > public/publicacao.txt
+  # Acrescenta uma linha em vez de trocar o texto: a StayCloud compara os arquivos pelo tamanho,
+  # e uma data nova com o mesmo tamanho não gera site novo.
+  echo "$marca" >> public/publicacao.txt
   git add public/publicacao.txt
   git commit -q -m "chore: publicação do blog $(TZ=America/Fortaleza date +%F)"
   git push -q

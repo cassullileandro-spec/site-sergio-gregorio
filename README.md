@@ -18,7 +18,8 @@ Cada artigo em `src/content/blog/` abre sozinho na data dele (00:00 de Fortaleza
 
 - Artigo novo ou data trocada: rode `node scripts/build-por-data.mjs --caddyfile` antes do commit.
 - `.github/workflows/blog-diario.yml` confere todo dia se o artigo do dia abriu e só envia o site de novo se não abriu.
-- Não faça dois envios seguidos: a StayCloud ignora o que chega durante outro deploy, e às vezes diz "Deploy concluído" sem trocar o site. Confira `https://www.psicologosergiogregorio.com.br/publicacao.txt`.
+- A StayCloud reaproveita arquivos do envio anterior e compara só o tamanho: uma edição que não muda o tamanho do arquivo não vai para o ar. Mude também o tamanho (um espaço ou comentário serve).
+- Ela também ignora o que chega durante outro deploy. A última linha de `https://www.psicologosergiogregorio.com.br/publicacao.txt` mostra o último envio da tarefa que entrou no ar.
 
 ## Regras de conteúdo (CFP)
 

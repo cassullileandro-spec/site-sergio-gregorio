@@ -1,7 +1,8 @@
 // Gera o site com todos os artigos do blog num build só, cada um abrindo na sua data.
-// Motivo: a StayCloud às vezes diz "Deploy concluído" sem trocar o site, então não dá para depender
-// de um build por dia. Aqui o build normal (o site de hoje) fica em dist/, e para cada data futura
-// de artigo vai para dist/_dias/AAAA-MM-DD/ só o que muda naquele dia. O Caddyfile escolhe pela hora
+// Motivo: assim o blog não depende de um build por dia na StayCloud.
+// O script "build" do package.json precisa conter `astro build`: é por ele que a StayCloud reconhece
+// um site estático e usa o Caddyfile. Sem isso o app não inicia (CrashLoopBackOff).
+// Roda depois do `astro build`, que deixa em dist/ o site de hoje. Para cada data futura de artigo, vai para dist/_dias/AAAA-MM-DD/ só o que muda naquele dia. O Caddyfile escolhe pela hora
 // do servidor e responde 404 a quem tentar abrir /_dias/ direto.
 // Com artigo novo ou data trocada, rode: node scripts/build-por-data.mjs --caddyfile
 import { execFileSync } from 'node:child_process';
@@ -45,7 +46,6 @@ const hash = (f) => createHash('sha1').update(readFileSync(f)).digest('hex');
 
 const hoje = process.env.BLOG_HOJE ?? new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Fortaleza' });
 const TMP = '.build-data';
-gerar('dist', hoje);
 const atual = new Map(arquivos('dist').map((f) => [f, hash(join('dist', f))]));
 for (const d of datas.filter((x) => x > hoje)) {
   gerar(TMP, d);

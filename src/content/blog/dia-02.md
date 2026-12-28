@@ -4,7 +4,7 @@ titulo: "Ansiedade: quando o corpo vive em alerta mesmo sem perigo"
 slug: ansiedade-corpo-em-alerta
 meta: "Coração acelerado, tensão e preocupação constante podem ser sinais de ansiedade. Entenda o corpo em alerta e quando buscar ajuda em Fortaleza."
 palavraChave: "ansiedade em Fortaleza"
-data: 2027-01-05
+data: 2026-12-29 
 capa: ./capas/dia-02.jpg
 capaAlt: "Pessoa sentada junto à janela com a mão no peito, respirando com calma em luz natural"
 ---

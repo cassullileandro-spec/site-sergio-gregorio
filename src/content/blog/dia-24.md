@@ -4,7 +4,7 @@ titulo: "Ansiedade financeira: quando o dinheiro não sai da cabeça"
 slug: ansiedade-financeira-quando-o-dinheiro-nao-sai-da-cabeca
 meta: "Ansiedade financeira vai além das contas: é o pensamento que não desliga. Entenda o ciclo e como recuperar clareza para decidir."
 palavraChave: "ansiedade financeira"
-data: 2027-01-27
+data: 2027-01-20 
 capa: ./capas/dia-24.jpg
 capaAlt: "Pessoa organizando contas e boletos sobre a mesa de casa"
 ---

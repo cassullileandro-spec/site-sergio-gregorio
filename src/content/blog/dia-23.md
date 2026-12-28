@@ -4,7 +4,7 @@ titulo: "Sentir tudo em volume máximo: regulação emocional sem rótulos"
 slug: sentir-tudo-em-volume-maximo-regulacao-emocional
 meta: "Sentir emoções muito intensas não define quem você é. Entenda a regulação emocional e caminhos práticos para lidar com o volume alto."
 palavraChave: "regulação emocional intensa"
-data: 2027-01-26
+data: 2027-01-19 
 capa: ./capas/dia-23.jpg
 capaAlt: "Pessoa em pé junto à janela, com as mãos sobre o abdômen, respirando com calma"
 ---

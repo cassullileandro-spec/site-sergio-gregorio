@@ -4,7 +4,7 @@ titulo: "Depressão: quando as coisas boas perdem o gosto"
 slug: depressao-perda-de-prazer
 meta: "Perder o prazer no que antes fazia bem é um sinal importante da depressão. Entenda a anedonia e quando procurar ajuda psicológica."
 palavraChave: "depressão Fortaleza psicólogo"
-data: 2027-01-07
+data: 2026-12-31 
 capa: ./capas/dia-04.jpg
 capaAlt: "Pessoa sentada junto à janela segurando uma xícara, em luz suave"
 ---

@@ -4,7 +4,7 @@ titulo: "Anedonia: quando a vida perde o gosto e nada mais dá prazer"
 slug: anedonia-quando-a-vida-perde-o-gosto
 meta: "Anedonia é perder o prazer nas coisas de que você gostava. Entenda esse sintoma, por que não é preguiça e quando procurar ajuda."
 palavraChave: "anedonia"
-data: 2027-01-04
+data: 2026-12-28 
 capa: ./capas/dia-01.jpg
 capaAlt: "Sérgio Gregório, psicólogo em Fortaleza, em seu consultório na Aldeota"
 ---

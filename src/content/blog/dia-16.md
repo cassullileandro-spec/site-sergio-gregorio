@@ -4,7 +4,7 @@ titulo: "Término de relacionamento: o luto de quem perde um futuro imaginado"
 slug: termino-de-relacionamento-e-luto
 meta: "Terminar dói mesmo quando foi a decisão certa. Entenda o luto do fim, as fases da dor e como atravessar sem se abandonar."
 palavraChave: "término de relacionamento"
-data: 2027-01-19
+data: 2027-01-12 
 capa: ./capas/dia-16.jpg
 capaAlt: "Duas xícaras sobre a mesa, uma afastada e vazia, representando o luto e a ausência após o término de um relacionamento"
 ---

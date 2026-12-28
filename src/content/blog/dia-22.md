@@ -4,7 +4,7 @@ titulo: "Culpa e exaustão de mães e pais: quando amar também cansa"
 slug: culpa-e-exaustao-de-maes-e-pais
 meta: "Culpa e exaustão na parentalidade: por que mães e pais se cobram tanto e como cuidar de si sem deixar de cuidar dos filhos."
 palavraChave: "culpa e exaustão de mães e pais"
-data: 2027-01-25
+data: 2027-01-18 
 capa: ./capas/dia-22.jpg
 capaAlt: "Pessoa descansando no sofá de casa, com brinquedos guardados em um cesto ao lado"
 ---

@@ -4,7 +4,7 @@ titulo: "O que é a mente? De Aristóteles a Lacan e o que a ciência sabe hoje"
 slug: o-que-e-a-mente-de-aristoteles-a-lacan
 meta: "Como filósofos e pensadores entenderam a mente, de Aristóteles a Lacan, e o que a ciência sabe hoje sobre como ela funciona e nos engana."
 palavraChave: "o que é a mente"
-data: 2027-01-09
+data: 2027-01-02 
 ---
 
 Há mais de dois mil anos a humanidade faz a mesma pergunta: o que é a mente? Ninguém acertou sozinho. Cada época olhou com as ferramentas que tinha e enxergou um pedaço. Juntando os pedaços, o retrato fica mais claro, e entender esse caminho ajuda a entender a si mesmo.

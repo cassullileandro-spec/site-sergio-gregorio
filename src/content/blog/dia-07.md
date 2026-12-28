@@ -4,7 +4,7 @@ titulo: "Burnout: quando descansar no fim de semana já não resolve"
 slug: burnout-descansar-nao-resolve
 meta: "Exaustão, cinismo com o trabalho e queda de rendimento podem indicar burnout. Entenda os sinais e como a psicoterapia pode ajudar."
 palavraChave: "burnout psicólogo Fortaleza"
-data: 2027-01-10
+data: 2027-01-03 
 capa: ./capas/dia-07.jpg
 capaAlt: "Pessoa com notebook fechado respirando fundo ao fim do dia de trabalho"
 ---

@@ -4,7 +4,7 @@ titulo: "TEA em adultos: rastreio, avaliação e o alívio de se compreender"
 slug: tea-adulto-rastreio-avaliacao
 meta: "Adultos que sempre se sentiram diferentes podem buscar rastreio de TEA. Entenda sinais, limites do rastreio e próximos passos."
 palavraChave: "TEA adulto rastreio Fortaleza"
-data: 2027-01-08
+data: 2027-01-01 
 capa: ./capas/dia-05.jpg
 capaAlt: "Adulto com fones de ouvido em ambiente tranquilo, olhando pela janela"
 ---

@@ -4,7 +4,7 @@ titulo: "Adolescente e telas: um guia calmo para pais preocupados"
 slug: adolescente-e-telas-para-pais
 meta: "Adolescente grudado nas telas preocupa muitos pais. Veja sinais de alerta, combinados possíveis e como conversar sem virar guerra."
 palavraChave: "adolescente e telas"
-data: 2027-01-31
+data: 2027-01-24 
 capa: ./capas/dia-28.jpg
 capaAlt: "Duas poltronas frente a frente na sala, com duas canecas, um celular virado para baixo e uma mochila escolar"
 ---

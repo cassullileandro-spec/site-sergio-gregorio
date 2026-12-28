@@ -4,7 +4,7 @@ titulo: "Luto sem prazo: por que a dor da perda não segue calendário"
 slug: luto-sem-prazo
 meta: "O luto não tem prazo certo e não é igual para ninguém. Entenda as ondas da perda e quando o acompanhamento psicológico pode ajudar."
 palavraChave: "luto psicólogo Fortaleza"
-data: 2027-01-14
+data: 2027-01-07 
 capa: ./capas/dia-11.jpg
 capaAlt: "Mãos segurando uma fotografia antiga em luz suave de janela"
 ---

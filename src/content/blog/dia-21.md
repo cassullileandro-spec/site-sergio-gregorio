@@ -4,7 +4,7 @@ titulo: "Raiva como pedido de limite: o que essa emoção está tentando dizer"
 slug: raiva-como-pedido-de-limite
 meta: "Raiva não é só explosão: muitas vezes é um limite pedindo passagem. Aprenda a escutar essa emoção sem machucar quem você ama."
 palavraChave: "raiva como pedido de limite"
-data: 2027-01-24
+data: 2027-01-17 
 capa: ./capas/dia-21.jpg
 capaAlt: "Pessoa respirando diante de janela aberta com luz natural, representando a pausa para escutar a raiva e colocar limites com calma"
 ---

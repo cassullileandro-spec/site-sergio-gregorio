@@ -4,7 +4,7 @@ titulo: "Autoestima: quando a voz interna critica mais do que qualquer pessoa"
 slug: autoestima-voz-interna-critica
 meta: "Uma voz interna que só aponta defeitos corrói a autoestima. Entenda de onde ela vem e como construir uma relação mais justa consigo."
 palavraChave: "autoestima psicólogo Fortaleza"
-data: 2027-01-15
+data: 2027-01-08 
 capa: ./capas/dia-12.jpg
 capaAlt: "Pessoa diante do espelho com expressão serena em luz natural"
 ---

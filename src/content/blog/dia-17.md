@@ -4,7 +4,7 @@ titulo: "Comparação nas redes sociais: por que a vida dos outros parece sempre
 slug: comparacao-nas-redes-sociais
 meta: "Você abre o celular e sai menor do que entrou? Entenda a comparação nas redes e como recuperar o olhar para a própria vida."
 palavraChave: "comparação nas redes sociais"
-data: 2027-01-20
+data: 2027-01-13 
 capa: ./capas/dia-17.jpg
 capaAlt: "Celular com tela desfocada diante de uma janela iluminada, representando a comparação nas redes sociais e a pausa para olhar a própria vida"
 ---

@@ -4,7 +4,7 @@ titulo: "Vergonha do corpo: quando você começa a se esconder da própria vida"
 slug: vergonha-do-corpo-e-autoestima
 meta: "Evitar praia, foto e espelho por vergonha do corpo cobra um preço alto. Entenda essa dor e caminhos para voltar a habitar o corpo."
 palavraChave: "vergonha do corpo"
-data: 2027-01-22
+data: 2027-01-15 
 capa: ./capas/dia-19.jpg
 capaAlt: "Pessoa caminhando na praia em direção ao mar no fim da tarde, representando liberdade e reconciliação com o próprio corpo"
 ---

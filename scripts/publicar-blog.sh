@@ -13,7 +13,7 @@ artigo_devido() {
   local hoje f data slug
   hoje=${BLOG_HOJE:-$(TZ=America/Fortaleza date +%F)}
   for f in src/content/blog/*.md; do
-    data=$(sed -n 's/^data: *//p' "$f" | head -1)
+    data=$(sed -nE 's/^data: *([0-9-]{10}).*/\1/p' "$f" | head -1)
     slug=$(sed -n 's/^slug: *//p' "$f" | head -1 | tr -d "\"'")
     if [[ ! "$data" > "$hoje" ]]; then echo "$data $slug"; fi
   done | sort | tail -1

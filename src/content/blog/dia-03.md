@@ -4,7 +4,7 @@ titulo: "TDAH em adultos: sinais que passam despercebidos e o papel do rastreio"
 slug: tdah-adulto-sinais-rastreio
 meta: "Esquecimento, distração e impulsividade em adultos podem ter várias causas. Veja sinais de TDAH e como funciona o rastreio psicológico."
 palavraChave: "TDAH adulto Fortaleza"
-data: 2027-01-06
+data: 2026-12-30 
 capa: ./capas/dia-03.jpg
 capaAlt: "Pessoa organizando agenda e objetos sobre a mesa de trabalho"
 ---

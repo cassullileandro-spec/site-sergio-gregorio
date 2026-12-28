@@ -46,48 +46,7 @@
 		error @futuro 404
 		uri strip_suffix /
 	# >>> datas do blog (gerado por scripts/build-por-data.mjs --caddyfile)
-		@d20270202 {
-			not path /_dias/*
-			expression `int({time.now.unix}) >= 1801537200`
-			file /_dias/2027-02-02{path} /_dias/2027-02-02{path}/index.html
-		}
-		rewrite @d20270202 {file_match.relative}
-		@d20270201 {
-			not path /_dias/*
-			expression `int({time.now.unix}) >= 1801450800`
-			file /_dias/2027-02-01{path} /_dias/2027-02-01{path}/index.html
-		}
-		rewrite @d20270201 {file_match.relative}
-		@d20270131 {
-			not path /_dias/*
-			expression `int({time.now.unix}) >= 1801364400`
-			file /_dias/2027-01-31{path} /_dias/2027-01-31{path}/index.html
-		}
-		rewrite @d20270131 {file_match.relative}
-		@d20270130 {
-			not path /_dias/*
-			expression `int({time.now.unix}) >= 1801278000`
-			file /_dias/2027-01-30{path} /_dias/2027-01-30{path}/index.html
-		}
-		rewrite @d20270130 {file_match.relative}
-		@d20270129 {
-			not path /_dias/*
-			expression `int({time.now.unix}) >= 1801191600`
-			file /_dias/2027-01-29{path} /_dias/2027-01-29{path}/index.html
-		}
-		rewrite @d20270129 {file_match.relative}
-		@d20270128 {
-			not path /_dias/*
-			expression `int({time.now.unix}) >= 1801105200`
-			file /_dias/2027-01-28{path} /_dias/2027-01-28{path}/index.html
-		}
-		rewrite @d20270128 {file_match.relative}
-		@d20270127 {
-			not path /_dias/*
-			expression `int({time.now.unix}) >= 1801018800`
-			file /_dias/2027-01-27{path} /_dias/2027-01-27{path}/index.html
-		}
-		rewrite @d20270127 {file_match.relative}
+	# 30 artigos, de 2026-12-28 a 2027-01-26
 		@d20270126 {
 			not path /_dias/*
 			expression `int({time.now.unix}) >= 1800932400`
@@ -226,6 +185,48 @@
 			file /_dias/2027-01-04{path} /_dias/2027-01-04{path}/index.html
 		}
 		rewrite @d20270104 {file_match.relative}
+		@d20270103 {
+			not path /_dias/*
+			expression `int({time.now.unix}) >= 1798945200`
+			file /_dias/2027-01-03{path} /_dias/2027-01-03{path}/index.html
+		}
+		rewrite @d20270103 {file_match.relative}
+		@d20270102 {
+			not path /_dias/*
+			expression `int({time.now.unix}) >= 1798858800`
+			file /_dias/2027-01-02{path} /_dias/2027-01-02{path}/index.html
+		}
+		rewrite @d20270102 {file_match.relative}
+		@d20270101 {
+			not path /_dias/*
+			expression `int({time.now.unix}) >= 1798772400`
+			file /_dias/2027-01-01{path} /_dias/2027-01-01{path}/index.html
+		}
+		rewrite @d20270101 {file_match.relative}
+		@d20261231 {
+			not path /_dias/*
+			expression `int({time.now.unix}) >= 1798686000`
+			file /_dias/2026-12-31{path} /_dias/2026-12-31{path}/index.html
+		}
+		rewrite @d20261231 {file_match.relative}
+		@d20261230 {
+			not path /_dias/*
+			expression `int({time.now.unix}) >= 1798599600`
+			file /_dias/2026-12-30{path} /_dias/2026-12-30{path}/index.html
+		}
+		rewrite @d20261230 {file_match.relative}
+		@d20261229 {
+			not path /_dias/*
+			expression `int({time.now.unix}) >= 1798513200`
+			file /_dias/2026-12-29{path} /_dias/2026-12-29{path}/index.html
+		}
+		rewrite @d20261229 {file_match.relative}
+		@d20261228 {
+			not path /_dias/*
+			expression `int({time.now.unix}) >= 1798426800`
+			file /_dias/2026-12-28{path} /_dias/2026-12-28{path}/index.html
+		}
+		rewrite @d20261228 {file_match.relative}
 	# <<< datas do blog
 		try_files {path} {path}.html {path}/index.html
 	}

@@ -4,7 +4,7 @@ titulo: "Meu filho tem TDAH… e eu? Quando o diagnóstico dos pais aparece"
 slug: diagnostico-de-tdah-do-filho-e-identificacao-dos-pais
 meta: "Após o diagnóstico de TDAH do filho, muitos pais se reconhecem nos sintomas. Entenda o rastreio em adultos e os próximos passos."
 palavraChave: "TDAH em adultos diagnóstico dos pais"
-data: 2027-02-01
+data: 2027-01-25 
 capa: ./capas/dia-29.jpg
 capaAlt: "Mão de adulto apontando para um caderno escolar aberto, ao lado de lápis de cor"
 ---

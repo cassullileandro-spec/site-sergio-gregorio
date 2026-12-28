@@ -4,7 +4,7 @@ titulo: "Ciúme: quando o medo de perder começa a apertar a relação"
 slug: ciume-quando-o-medo-de-perder-aperta
 meta: "Ciúme não é prova de amor nem sinal de loucura. Entenda o que ele tenta proteger e como cuidar da relação sem virar vigilância."
 palavraChave: "ciúme no relacionamento"
-data: 2027-01-17
+data: 2027-01-10 
 capa: ./capas/dia-14.jpg
 capaAlt: "Casal sentado com distância no sofá, representando o ciúme e a dificuldade de conversar sobre insegurança no relacionamento"
 ---

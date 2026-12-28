@@ -4,7 +4,7 @@ titulo: "Trauma e memória do corpo: quando o passado continua reagindo no prese
 slug: trauma-e-memoria-do-corpo
 meta: "Às vezes a cabeça sabe que passou, mas o corpo reage como se fosse agora. Entenda o trauma com cuidado e caminhos de recuperação."
 palavraChave: "trauma e memória do corpo"
-data: 2027-01-23
+data: 2027-01-16 
 capa: ./capas/dia-20.jpg
 capaAlt: "Mãos apoiadas com calma sobre uma mesa iluminada pela janela, representando segurança e aterramento no cuidado com o trauma"
 ---

@@ -4,7 +4,7 @@ titulo: "Solidão rodeado de gente: por que estar acompanhado nem sempre basta"
 slug: solidao-rodeado-de-gente
 meta: "Sentir-se só mesmo entre amigos e família é mais comum do que parece. Entenda essa solidão e como reconstruir vínculos com presença."
 palavraChave: "solidão psicoterapia Fortaleza"
-data: 2027-01-11
+data: 2027-01-04 
 capa: ./capas/dia-08.jpg
 capaAlt: "Pessoa em primeiro plano junto à janela enquanto um grupo conversa ao fundo"
 ---

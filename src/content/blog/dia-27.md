@@ -4,7 +4,7 @@ titulo: "Celular e atenção: por que está tão difícil se concentrar?"
 slug: celular-e-atencao
 meta: "O celular fragmenta a atenção e aumenta a sensação de cansaço mental. Entenda o mecanismo e ajustes simples para recuperar foco."
 palavraChave: "celular e atenção"
-data: 2027-01-30
+data: 2027-01-23 
 capa: ./capas/dia-27.jpg
 capaAlt: "Celular virado sobre a mesa ao lado de um caderno de anotações"
 ---

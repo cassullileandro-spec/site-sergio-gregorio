@@ -4,7 +4,7 @@ titulo: "Memória e esquecimento: quando é hora de investigar?"
 slug: memoria-e-esquecimento-quando-investigar
 meta: "Esquecer nomes e compromissos preocupa. Saiba diferenciar lapsos comuns de sinais que pedem investigação e rastreio cognitivo."
 palavraChave: "memória e esquecimento quando investigar"
-data: 2027-02-02
+data: 2027-01-26 
 capa: ./capas/dia-30.jpg
 capaAlt: "Pessoa anotando lembretes em um caderno sobre a mesa"
 ---

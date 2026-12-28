@@ -4,7 +4,7 @@ titulo: "Comer emocional: quando a comida vira consolo, pausa e companhia"
 slug: comer-emocional-sem-culpa
 meta: "Nem sempre é fome: às vezes é cansaço, ansiedade ou solidão. Entenda o comer emocional sem culpa e sem dieta prescrita."
 palavraChave: "comer emocional"
-data: 2027-01-21
+data: 2027-01-14 
 capa: ./capas/dia-18.jpg
 capaAlt: "Prato de comida colorida sobre mesa com luz natural, representando uma relação mais calma e sem culpa com a alimentação"
 ---

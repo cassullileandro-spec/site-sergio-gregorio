@@ -4,7 +4,7 @@ titulo: "Síndrome do impostor: quando a conquista não convence você"
 slug: sindrome-do-impostor
 meta: "Você conquista, mas sente que foi sorte e que vão descobrir. Entenda a síndrome do impostor e como lidar com essa voz interna."
 palavraChave: "síndrome do impostor"
-data: 2027-01-28
+data: 2027-01-21 
 capa: ./capas/dia-25.jpg
 capaAlt: "Profissional pensativo diante do computador no trabalho"
 ---

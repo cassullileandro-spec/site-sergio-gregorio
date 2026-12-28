@@ -18,7 +18,7 @@ const datas = [...new Set(
 // Trecho do Caddyfile: a data mais nova que já chegou e tem o arquivo pedido ganha.
 const INICIO = '\t# >>> datas do blog (gerado por scripts/build-por-data.mjs --caddyfile)';
 const FIM = '\t# <<< datas do blog';
-const trecho = [INICIO, ...[...datas].reverse().flatMap((d) => {
+const trecho = [INICIO, `\t# ${datas.length} artigos, de ${datas[0]} a ${datas.at(-1)}`, ...[...datas].reverse().flatMap((d) => {
   const m = `@d${d.replaceAll('-', '')}`;
   return [
     `\t\t${m} {`,

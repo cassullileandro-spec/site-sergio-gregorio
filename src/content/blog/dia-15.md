@@ -4,7 +4,7 @@ titulo: "Limites com a família: como dizer não sem deixar de amar"
 slug: limites-com-a-familia-sem-culpa
 meta: "Dizer não para a família não é ingratidão. Veja como colocar limites com respeito, sem culpa e sem romper o que importa."
 palavraChave: "limites com a família"
-data: 2027-01-18
+data: 2027-01-11 
 capa: ./capas/dia-15.jpg
 capaAlt: "Porta entreaberta com luz suave, simbolizando limites saudáveis com a família: presença com respeito, sem invasão"
 ---

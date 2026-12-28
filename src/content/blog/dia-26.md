@@ -4,7 +4,7 @@ titulo: "Quem cuida de quem cuida? O cansaço de cuidar de um familiar"
 slug: quem-cuida-de-quem-cuida
 meta: "Cuidar de um idoso ou familiar doente esgota corpo e emoções. Falar do cansaço do cuidador não é ingratidão: é necessidade."
 palavraChave: "cansaço do cuidador familiar"
-data: 2027-01-29
+data: 2027-01-22 
 capa: ./capas/dia-26.jpg
 capaAlt: "Cuidadora segurando a mão de familiar idosa em casa"
 ---

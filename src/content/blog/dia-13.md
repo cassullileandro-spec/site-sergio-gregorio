@@ -4,7 +4,7 @@ titulo: "Sono e mente que não desliga: por que você deita cansado e continua p
 slug: sono-mente-que-nao-desliga
 meta: "Deita exausto e a cabeça acelera? Entenda o que mantém a mente ligada à noite e caminhos gentis para voltar a descansar."
 palavraChave: "mente que não desliga para dormir"
-data: 2027-01-16
+data: 2027-01-09 
 capa: ./capas/dia-13.jpg
 capaAlt: "Quarto escuro e calmo com abajur aceso e caderno ao lado da cama, representando o descanso e a mente que tenta desligar para dormir"
 ---

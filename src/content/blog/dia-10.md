@@ -4,7 +4,7 @@ titulo: "Procrastinação: quando adiar deixa de ser preguiça e vira sofrimento
 slug: procrastinacao-quando-adiar-doi
 meta: "Adiar o importante, sentir culpa e repetir o ciclo: entenda a procrastinação, suas causas emocionais e como sair dela com estratégia."
 palavraChave: "procrastinação psicólogo Fortaleza"
-data: 2027-01-13
+data: 2027-01-06 
 capa: ./capas/dia-10.jpg
 capaAlt: "Pessoa começando a escrever em caderno aberto sobre a mesa"
 ---

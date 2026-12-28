@@ -1,6 +1,6 @@
 // Publicação por data: o artigo só entra no build (página, lista, sitemap, llms.txt) a partir do dia dele,
 // no horário de Fortaleza. O site é estático: scripts/build-por-data.mjs gera uma versão para cada data futura.
-// BLOG_HOJE=2027-02-02 npm run build mostra tudo até essa data (só para conferir localmente).
+// BLOG_HOJE=2027-01-26 npm run build mostra tudo até essa data (só para conferir no computador).
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
